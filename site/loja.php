@@ -13,11 +13,10 @@ if ($dados === false) {
 }
 if (empty($_SESSION['loja_csrf'])) $_SESSION['loja_csrf'] = bin2hex(random_bytes(32));
 $pacotes = [
-    5000 => 2.00,
-    10000 => 4.00,
-    15000 => 6.00,
-    20000 => 8.00,
-    30000 => 12.00,
+    5000 => 1.00,
+    10000 => 2.00,
+    15000 => 3.00,
+    20000 => 4.00,
 ];
 function hLoja($v) { return htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8'); }
 ?>
@@ -26,6 +25,7 @@ function hLoja($v) { return htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8'); }
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#07131d">
+<link rel="icon" type="image/x-icon" href="../img/ico.ico">
 <title>Apoie o projeto · Virtual Boost RP</title>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -38,7 +38,7 @@ function hLoja($v) { return htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8'); }
 <canvas id="vbParticles" aria-hidden="true"></canvas>
 <main class="wrap">
 <a class="back" href="dashboard.php">← VOLTAR AO PAINEL</a>
-<header class="head"><div class="tag">VIRTUAL BOOST ROLEPLAY</div><h1>APOIE O PROJETO</h1><p>Escolha seu pacote de Coins. Após a confirmação do pagamento,<br>as moedas ficarão agendadas para resgate dentro do servidor.</p></header>
+<header class="head"><div class="tag">VIRTUAL BOOST ROLEPLAY</div><h1>APOIE O PROJETO</h1><p>Escolha seu pacote de Coins. Após a confirmação do pagamento,<br>as moedas ficarão prontas para resgate dentro do servidor automaticamente.</p></header>
 <div class="grid">
 <?php foreach ($pacotes as $coins => $valor): ?>
 <article class="pack">
@@ -54,4 +54,40 @@ function hLoja($v) { return htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8'); }
 </div>
 <p class="note">Pagamento processado em ambiente seguro do Mercado Pago. O resgate é feito no servidor.</p>
 </main><script src="visual.js?v=1" defer></script>
+<script>
+  // 1. Bloqueia o clique com o botão direito do mouse
+  document.addEventListener('contextmenu', function (e) {
+    e.preventDefault();
+  });
+
+  // 2. Bloqueia atalhos de teclado (F12, Ctrl+Shift+I, Ctrl+Shift+J, Ctrl+U)
+  document.addEventListener('keydown', function (e) {
+    // F12
+    if (e.key === 'F12' || e.keyCode === 123) {
+      e.preventDefault();
+      return false;
+    }
+    // Ctrl + Shift + I (Inspecionar)
+    if (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'i')) {
+      e.preventDefault();
+      return false;
+    }
+    // Ctrl + Shift + J (Console)
+    if (e.ctrlKey && e.shiftKey && (e.key === 'J' || e.key === 'j')) {
+      e.preventDefault();
+      return false;
+    }
+    // Ctrl + Shift + C (Selecionar elemento)
+    if (e.ctrlKey && e.shiftKey && (e.key === 'C' || e.key === 'c')) {
+      e.preventDefault();
+      return false;
+    }
+    // Ctrl + U (Ver código-fonte)
+    if (e.ctrlKey && (e.key === 'U' || e.key === 'u')) {
+      e.preventDefault();
+      return false;
+    }
+  });
+</script>
+
 </body></html>
