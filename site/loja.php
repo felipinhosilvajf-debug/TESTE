@@ -29,7 +29,40 @@ function hLoja($v) { return htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8'); }
 <title>Apoie o projeto · Virtual Boost RP</title>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 0,rgba(30,180,205,.14),transparent 38%),#07131d;color:#edf8fb;font-family:Inter,Arial,sans-serif}.wrap{width:min(980px,92%);margin:auto;padding:42px 0 70px}.back{color:#8af4ff;text-decoration:none;font-size:11px;font-weight:800}.head{text-align:center;margin:35px 0}.tag{color:#e9c879;font-size:10px;font-weight:800;letter-spacing:2px}.head h1{font:900 clamp(42px,8vw,68px)/.95 'Barlow Condensed';margin:10px 0;text-transform:uppercase}.head p{color:#91aab4;font-size:13px;line-height:1.7}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}.pack{padding:23px;border:1px solid rgba(112,207,222,.2);border-radius:9px;background:linear-gradient(145deg,#102936,#0b1d29);text-align:center}.pack strong{display:block;font:900 34px 'Barlow Condensed';color:#e9c879}.pack small{color:#9db5bd;font-size:10px;letter-spacing:1px}.price{font:800 25px 'Barlow Condensed';margin:15px 0}.pack button{width:100%;padding:13px;border:0;border-radius:5px;background:linear-gradient(100deg,#e9c879,#fff0b2);color:#241d0b;font-weight:900;cursor:pointer}.pack button:hover{filter:brightness(1.08)}.note{text-align:center;color:#78939e;font-size:10px;margin-top:24px}.pack form{margin:0}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 12% 12%,rgba(92,54,190,.19),transparent 34%),radial-gradient(circle at 88% 28%,rgba(27,205,235,.13),transparent 32%),#07111d;color:#edf8fb;font-family:Inter,Arial,sans-serif}
+.wrap{width:min(1120px,92%);margin:auto;padding:36px 0 76px;position:relative;z-index:1}
+.back{color:#8af4ff;text-decoration:none;font-size:11px;font-weight:800;letter-spacing:.8px;transition:.25s}.back:hover{color:#fff;text-shadow:0 0 14px #28d9ef}
+.head{text-align:center;margin:30px 0 27px}.tag{color:#8af4ff;font-size:10px;font-weight:800;letter-spacing:3px}.head h1{font:900 clamp(44px,8vw,72px)/.95 'Barlow Condensed';margin:10px 0;text-transform:uppercase;background:linear-gradient(90deg,#fff 15%,#a78bfa 48%,#48eaff 85%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 22px rgba(73,192,255,.18))}.head p{color:#a0b6c2;font-size:13px;line-height:1.8;margin:0}
+.shop-shell{position:relative;padding:22px;border:1px solid rgba(115,151,221,.24);border-radius:18px;background:linear-gradient(145deg,rgba(13,26,46,.94),rgba(8,19,32,.96));box-shadow:0 25px 80px rgba(0,0,0,.36),inset 0 1px rgba(255,255,255,.05);overflow:hidden}
+.shop-shell:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(120deg,rgba(119,75,220,.08),transparent 35%,rgba(31,207,235,.07));}
+.shop-intro{position:relative;display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 17px}.shop-intro strong{font:800 22px 'Barlow Condensed';letter-spacing:.8px;text-transform:uppercase}.shop-intro span{font-size:9px;letter-spacing:1.5px;color:#8ca8b8}
+.categories{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:20px}
+.category-tab{position:relative;overflow:hidden;min-height:68px;padding:13px 12px;border:1px solid rgba(125,153,190,.2);border-radius:10px;background:linear-gradient(140deg,rgba(31,42,67,.9),rgba(13,25,42,.95));color:#9db2c4;text-align:left;cursor:pointer;transition:transform .25s,border-color .25s,box-shadow .25s}
+.category-tab:hover{transform:translateY(-3px);border-color:rgba(116,115,255,.6);color:#fff}
+.category-tab.active{border-color:rgba(87,218,245,.75);background:linear-gradient(115deg,rgba(95,52,173,.48),rgba(13,112,145,.32));color:#fff;box-shadow:0 0 22px rgba(57,192,231,.12),inset 0 0 20px rgba(104,89,220,.12)}
+.category-tab b{display:block;font:800 18px 'Barlow Condensed';letter-spacing:.5px}.category-tab small{display:block;margin-top:4px;font-size:8px;letter-spacing:1.2px;color:#8fa9bc}
+.category-content{position:relative;animation:panelIn .45s ease both}.category-title{display:flex;align-items:center;gap:10px;margin:0 0 14px}.category-title h2{margin:0;font:800 25px 'Barlow Condensed';text-transform:uppercase}.category-title p{margin:3px 0 0;color:#8da8b8;font-size:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;padding:8px 3px 13px;perspective:1000px}
+.pack{position:relative;isolation:isolate;overflow:hidden;padding:23px 19px 19px;border:1px solid rgba(104,204,235,.28);border-radius:13px;text-align:center;background:linear-gradient(155deg,rgba(16,36,58,.9),rgba(8,21,36,.96)),url('/img/back.png') center/cover;box-shadow:0 15px 35px rgba(0,0,0,.26),inset 0 0 35px rgba(60,177,220,.06);transform-style:preserve-3d;animation:cardFloat 5s ease-in-out infinite;transition:transform .35s,border-color .35s,box-shadow .35s}
+.pack:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(145deg,rgba(8,17,31,.68),rgba(10,31,49,.84)),radial-gradient(circle at 50% 0,rgba(63,205,239,.23),transparent 65%)}
+.pack:after{content:"";position:absolute;top:-80%;left:-55%;width:55%;height:260%;transform:rotate(25deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.12),transparent);animation:cardShine 6s ease-in-out infinite;pointer-events:none}
+.pack:nth-child(2){animation-delay:-1s}.pack:nth-child(3){animation-delay:-2s}.pack:nth-child(4){animation-delay:-3s}
+.pack:hover{transform:translateY(-9px) rotateX(4deg) rotateY(-3deg) scale(1.025);border-color:rgba(83,224,255,.8);box-shadow:0 22px 45px rgba(0,0,0,.4),0 0 25px rgba(44,195,236,.16)}
+.pack strong{position:relative;display:block;font:900 38px 'Barlow Condensed';color:#8cefff;text-shadow:0 0 18px rgba(52,209,239,.3)}
+.pack small{position:relative;color:#a9c1d0;font-size:9px;font-weight:800;letter-spacing:2px}
+.price{position:relative;font:800 27px 'Barlow Condensed';margin:13px 0 16px;color:#fff}
+.pack button{position:relative;width:100%;padding:13px;border:1px solid rgba(180,159,255,.4);border-radius:7px;background:linear-gradient(105deg,#713bd0,#397de5 55%,#20c8df);color:#fff;font-weight:900;letter-spacing:.7px;cursor:pointer;box-shadow:0 5px 18px rgba(83,82,219,.25);transition:.25s}
+.pack button:hover{filter:brightness(1.2);box-shadow:0 0 23px rgba(49,199,237,.42);transform:translateY(-2px)}
+.note{text-align:center;color:#819aaa;font-size:10px;line-height:1.7;margin:20px 0 0}.pack form{margin:0}
+.coming-soon{min-height:225px;display:grid;place-items:center;text-align:center;padding:30px;border:1px dashed rgba(126,164,206,.3);border-radius:12px;background:linear-gradient(145deg,rgba(26,38,64,.58),rgba(10,22,38,.7)),url('/img/back.png') center/cover}
+.coming-soon .soon-icon{font-size:34px;filter:drop-shadow(0 0 14px rgba(67,206,239,.45))}.coming-soon h3{margin:9px 0 5px;font:800 25px 'Barlow Condensed';text-transform:uppercase}.coming-soon p{max-width:470px;margin:0;color:#91a9ba;font-size:11px;line-height:1.7}.soon-label{display:inline-block;margin-top:14px;padding:7px 12px;border:1px solid rgba(146,120,235,.4);border-radius:30px;color:#bba8ff;font-size:8px;font-weight:800;letter-spacing:1.5px}
+@keyframes cardFloat{0%,100%{transform:translateY(0) rotateX(0)}50%{transform:translateY(-5px) rotateX(1deg)}}
+@keyframes cardShine{0%,55%{left:-65%;opacity:0}68%{opacity:1}100%{left:130%;opacity:0}}
+@keyframes panelIn{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:650px){.wrap{padding-top:25px}.head{margin:25px 0 20px}.shop-shell{padding:14px;border-radius:13px}.categories{grid-template-columns:repeat(2,1fr);gap:8px}.category-tab{min-height:61px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pack{padding:19px 12px 14px}.pack strong{font-size:32px}.price{font-size:23px}}
+@media(max-width:390px){.grid{grid-template-columns:1fr}.shop-intro{align-items:flex-start;flex-direction:column}}
+@media(prefers-reduced-motion:reduce){.pack,.pack:after,.category-content{animation:none!important;transition:none!important}}
 </style>
 <link rel="stylesheet" href="visual.css?v=1">
 </head>
@@ -39,6 +72,16 @@ function hLoja($v) { return htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8'); }
 <main class="wrap">
 <a class="back" href="dashboard.php">← VOLTAR AO PAINEL</a>
 <header class="head"><div class="tag">VIRTUAL BOOST ROLEPLAY</div><h1>APOIE O PROJETO</h1><p>Escolha seu pacote de Coins. Após a confirmação do pagamento,<br>as moedas ficarão prontas para resgate dentro do servidor automaticamente.</p></header>
+<section class="shop-shell" aria-label="Loja Virtual Boost">
+<div class="shop-intro"><strong>Central de benefícios</strong><span>ESCOLHA SUA CATEGORIA</span></div>
+<nav class="categories" aria-label="Categorias da loja">
+<button class="category-tab active" type="button" data-category="coins" aria-selected="true"><b>✦ Coins</b><small>MOEDAS VIRTUAIS</small></button>
+<button class="category-tab" type="button" data-category="organizacoes" aria-selected="false"><b>♜ Organizações</b><small>VAGAS NAS CORPORAÇÕES</small></button>
+<button class="category-tab" type="button" data-category="socio" aria-selected="false"><b>◆ Sócio</b><small>PLANOS E VANTAGENS</small></button>
+<button class="category-tab" type="button" data-category="extra" aria-selected="false"><b>✧ Extra</b><small>BENEFÍCIOS ADICIONAIS</small></button>
+</nav>
+<div class="category-content" id="category-coins">
+<div class="category-title"><div><h2>Pacotes de Coins</h2><p>Escolha a quantidade ideal e apoie o desenvolvimento da cidade.</p></div></div>
 <div class="grid">
 <?php foreach ($pacotes as $coins => $valor): ?>
 <article class="pack">
@@ -52,6 +95,33 @@ function hLoja($v) { return htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8'); }
 </article>
 <?php endforeach; ?>
 </div>
+</div>
+<div class="category-content" id="category-organizacoes" hidden>
+<div class="category-title"><div><h2>Organizações</h2><p>Encontre sua próxima corporação e faça parte da estrutura da cidade.</p></div></div>
+<div class="coming-soon"><div><div class="soon-icon">♜</div><h3>Vagas nas organizações</h3><p>Em breve, você poderá conferir as vagas disponíveis nas corporações e conhecer as oportunidades para ingressar em cada organização.</p><span class="soon-label">CATEGORIA EM PREPARAÇÃO</span></div></div>
+</div>
+<div class="category-content" id="category-socio" hidden>
+<div class="category-title"><div><h2>Planos Sócio</h2><p>Benefícios especiais para quem fortalece o Virtual Boost.</p></div></div>
+<div class="coming-soon"><div><div class="soon-icon">◆</div><h3>Clube de Sócios</h3><p>Os planos e vantagens exclusivas serão apresentados aqui em uma seleção especial de categorias.</p><span class="soon-label">CATEGORIA EM PREPARAÇÃO</span></div></div>
+</div>
+<div class="category-content" id="category-extra" hidden>
+<div class="category-title"><div><h2>Extras</h2><p>Conteúdos e benefícios adicionais para sua experiência.</p></div></div>
+<div class="coming-soon"><div><div class="soon-icon">✧</div><h3>Benefícios extras</h3><p>Esta área receberá novos itens e opções especiais nas próximas atualizações da loja.</p><span class="soon-label">CATEGORIA EM PREPARAÇÃO</span></div></div>
+</div>
+</section>
+<script>
+(function(){
+ const tabs=document.querySelectorAll('.category-tab');
+ const panels=document.querySelectorAll('.category-content');
+ tabs.forEach(function(tab){
+  tab.addEventListener('click',function(){
+   const selected=tab.getAttribute('data-category');
+   tabs.forEach(function(item){const active=item===tab;item.classList.toggle('active',active);item.setAttribute('aria-selected',active?'true':'false');});
+   panels.forEach(function(panel){panel.hidden=panel.id!=='category-'+selected;});
+  });
+ });
+})();
+</script>
 <p class="note">Pagamento processado em ambiente seguro do Mercado Pago. O resgate é feito no servidor.</p>
 </main><script src="visual.js?v=1" defer></script>
 <script>
