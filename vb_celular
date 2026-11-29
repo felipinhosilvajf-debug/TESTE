@@ -1,0 +1,913 @@
+#include <a_samp>
+
+#define DIALOG_CELULAR_LIGAR        (9876)
+#define DIALOG_WHATS_DESTINO        (9877)
+#define DIALOG_WHATS_MENSAGEM       (9878)
+#define DIALOG_WHATS_LISTA_CHATS    (9879)
+#define DIALOG_WHATS_VER_CHAT       (9880)
+
+#define MAX_CHATS_WHATS             (10)
+#define MAX_MSGS_POR_CHAT           (12)
+#define MAX_LINHAS_TELA_WHATS       (5)
+
+new Text:CelularBG[6];
+new Text:CelularApp[18];
+
+// App Nubank
+new Text:NubankAppBG[7];
+new PlayerText:NubankSaldoTD[MAX_PLAYERS];
+new bool:NubankCelularAberto[MAX_PLAYERS];
+
+// App CNH
+new Text:CnhAppBG[6];
+new PlayerText:CnhDadosTD[MAX_PLAYERS];
+new bool:CnhCelularAberto[MAX_PLAYERS];
+
+// App WhatsApp
+new Text:WhatsAppBG[7];
+new PlayerText:WhatsUltimaMsgTD[MAX_PLAYERS];
+new bool:WhatsCelularAberto[MAX_PLAYERS];
+new WhatsDestinoTemp[MAX_PLAYERS];
+new WhatsFeedTela[MAX_PLAYERS][MAX_LINHAS_TELA_WHATS][100];
+
+// Sistema de Conversas Separadas por ID
+new WhatsChatAlvoID[MAX_PLAYERS][MAX_CHATS_WHATS];
+new WhatsChatAlvoNome[MAX_PLAYERS][MAX_CHATS_WHATS][MAX_PLAYER_NAME];
+new WhatsChatMensagens[MAX_PLAYERS][MAX_CHATS_WHATS][MAX_MSGS_POR_CHAT][128];
+new WhatsChatSlotLista[MAX_PLAYERS][MAX_CHATS_WHATS];
+
+new bool:CelularCriadoGlobal = false;
+new bool:CelularAberto[MAX_PLAYERS];
+
+static const CelularNomeApp[18][16] =
+{
+    "AJUDA", "RG", "GPS",
+    "CONFIG", "CNH", "ORGS",
+    "VEICULO", "UBER", "BUS",
+    "IFOOD", "HOSPITAL", "SERVICOS",
+    "ADVOGADOS", "MECANICO", "LIGAR",
+    "WHATSAPP", "NUBANK", "FECHAR"
+};
+
+static const CelularCorApp[18] =
+{
+    0x3978D4FF, 0x607D8BFF, 0x20A4D8FF,
+    0x7E57C2FF, 0x26A69AFF, 0x455A64FF,
+    0x546E7AFF, 0xF9A825FF, 0x1976D2FF,
+    0xE53935FF, 0x43A047FF, 0x00897BFF,
+    0x5E35B1FF, 0x78909CFF, 0x2E7D32FF,
+    0x25D366FF, 0x820AD1FF, 0x455A64FF
+};
+
+stock CriarCelularGlobal()
+{
+    if(CelularCriadoGlobal) return 1;
+
+    new idx = 0;
+
+    // ==================== CELULAR BASE ====================
+    CelularBG[idx] = TextDrawCreate(516.5, 108.0, "_");
+    TextDrawLetterSize(CelularBG[idx], 0.0, 25.5);
+    TextDrawTextSize(CelularBG[idx], 639.5, 0.0);
+    TextDrawUseBox(CelularBG[idx], 1);
+    TextDrawBoxColor(CelularBG[idx], 0x22252BFF);
+    TextDrawFont(CelularBG[idx], 1);
+    idx++;
+
+    CelularBG[idx] = TextDrawCreate(520.5, 112.0, "_");
+    TextDrawLetterSize(CelularBG[idx], 0.0, 24.5);
+    TextDrawTextSize(CelularBG[idx], 635.5, 0.0);
+    TextDrawUseBox(CelularBG[idx], 1);
+    TextDrawBoxColor(CelularBG[idx], 0xFFFFFFFF);
+    TextDrawFont(CelularBG[idx], 1);
+    idx++;
+
+    CelularBG[idx] = TextDrawCreate(578.0, 121.0, "VIRTUAL PHONE");
+    TextDrawLetterSize(CelularBG[idx], 0.22, 1.1);
+    TextDrawAlignment(CelularBG[idx], 2);
+    TextDrawColor(CelularBG[idx], 0x17191DFF);
+    TextDrawFont(CelularBG[idx], 2);
+    TextDrawSetProportional(CelularBG[idx], 1);
+    TextDrawSetShadow(CelularBG[idx], 0);
+    idx++;
+
+    CelularBG[idx] = TextDrawCreate(578.0, 133.0, "VIRTUAL BOOST  |  RP");
+    TextDrawLetterSize(CelularBG[idx], 0.13, 0.7);
+    TextDrawAlignment(CelularBG[idx], 2);
+    TextDrawColor(CelularBG[idx], 0x777777FF);
+    TextDrawFont(CelularBG[idx], 1);
+    TextDrawSetProportional(CelularBG[idx], 1);
+    TextDrawSetShadow(CelularBG[idx], 0);
+    idx++;
+
+    CelularBG[idx] = TextDrawCreate(578.0, 307.0, "<     O     =");
+    TextDrawLetterSize(CelularBG[idx], 0.12, 0.7);
+    TextDrawAlignment(CelularBG[idx], 2);
+    TextDrawColor(CelularBG[idx], 0x555555FF);
+    TextDrawFont(CelularBG[idx], 1);
+    TextDrawSetProportional(CelularBG[idx], 1);
+    TextDrawSetShadow(CelularBG[idx], 0);
+    idx++;
+
+    CelularBG[idx] = TextDrawCreate(578.0, 317.0, "VB  -  VIRTUAL BOOST");
+    TextDrawLetterSize(CelularBG[idx], 0.10, 0.55);
+    TextDrawAlignment(CelularBG[idx], 2);
+    TextDrawColor(CelularBG[idx], 0x888888FF);
+    TextDrawFont(CelularBG[idx], 1);
+    TextDrawSetProportional(CelularBG[idx], 1);
+    TextDrawSetShadow(CelularBG[idx], 0);
+
+    for(new i = 0; i < 18; i++)
+    {
+        new coluna = i % 3;
+        new linha = i / 3;
+        new Float:x = 544.0 + (coluna * 34.0);
+        new Float:y = 153.0 + (linha * 23.5);
+
+        CelularApp[i] = TextDrawCreate(x, y, CelularNomeApp[i]);
+        TextDrawLetterSize(CelularApp[i], 0.095, 0.62);
+        TextDrawTextSize(CelularApp[i], 18.0, 30.0);
+        TextDrawAlignment(CelularApp[i], 2);
+        TextDrawColor(CelularApp[i], 0xFFFFFFFF);
+        TextDrawUseBox(CelularApp[i], 1);
+        TextDrawBoxColor(CelularApp[i], CelularCorApp[i]);
+        TextDrawFont(CelularApp[i], 1);
+        TextDrawSetProportional(CelularApp[i], 1);
+        TextDrawSetShadow(CelularApp[i], 0);
+        TextDrawSetSelectable(CelularApp[i], 1);
+    }
+
+    // ==================== NUBANK ====================
+    idx = 0;
+    NubankAppBG[idx] = TextDrawCreate(520.5, 112.0, "_");
+    TextDrawLetterSize(NubankAppBG[idx], 0.0, 5.2);
+    TextDrawTextSize(NubankAppBG[idx], 635.5, 0.0);
+    TextDrawUseBox(NubankAppBG[idx], 1);
+    TextDrawBoxColor(NubankAppBG[idx], 0x820AD1FF);
+    TextDrawFont(NubankAppBG[idx], 1);
+    idx++;
+
+    NubankAppBG[idx] = TextDrawCreate(578.0, 122.0, "NUBANK");
+    TextDrawLetterSize(NubankAppBG[idx], 0.28, 1.3);
+    TextDrawAlignment(NubankAppBG[idx], 2);
+    TextDrawColor(NubankAppBG[idx], 0xFFFFFFFF);
+    TextDrawFont(NubankAppBG[idx], 2);
+    TextDrawSetProportional(NubankAppBG[idx], 1);
+    TextDrawSetShadow(NubankAppBG[idx], 0);
+    idx++;
+
+    NubankAppBG[idx] = TextDrawCreate(578.0, 138.0, "CONTA DIGITAL VB");
+    TextDrawLetterSize(NubankAppBG[idx], 0.13, 0.7);
+    TextDrawAlignment(NubankAppBG[idx], 2);
+    TextDrawColor(NubankAppBG[idx], 0xE0B0FFFF);
+    TextDrawFont(NubankAppBG[idx], 1);
+    TextDrawSetProportional(NubankAppBG[idx], 1);
+    TextDrawSetShadow(NubankAppBG[idx], 0);
+    idx++;
+
+    NubankAppBG[idx] = TextDrawCreate(526.0, 168.0, "_");
+    TextDrawLetterSize(NubankAppBG[idx], 0.0, 5.0);
+    TextDrawTextSize(NubankAppBG[idx], 630.0, 0.0);
+    TextDrawUseBox(NubankAppBG[idx], 1);
+    TextDrawBoxColor(NubankAppBG[idx], 0xF0F1F5FF);
+    TextDrawFont(NubankAppBG[idx], 1);
+    idx++;
+
+    NubankAppBG[idx] = TextDrawCreate(578.0, 173.0, "SALDO DISPONIVEL");
+    TextDrawLetterSize(NubankAppBG[idx], 0.14, 0.75);
+    TextDrawAlignment(NubankAppBG[idx], 2);
+    TextDrawColor(NubankAppBG[idx], 0x555555FF);
+    TextDrawFont(NubankAppBG[idx], 1);
+    TextDrawSetProportional(NubankAppBG[idx], 1);
+    TextDrawSetShadow(NubankAppBG[idx], 0);
+    idx++;
+
+    NubankAppBG[idx] = TextDrawCreate(578.0, 228.0, "TRANSFERIR");
+    TextDrawLetterSize(NubankAppBG[idx], 0.18, 0.95);
+    TextDrawTextSize(NubankAppBG[idx], 18.0, 96.0);
+    TextDrawAlignment(NubankAppBG[idx], 2);
+    TextDrawColor(NubankAppBG[idx], 0xFFFFFFFF);
+    TextDrawUseBox(NubankAppBG[idx], 1);
+    TextDrawBoxColor(NubankAppBG[idx], 0x820AD1FF);
+    TextDrawFont(NubankAppBG[idx], 2);
+    TextDrawSetProportional(NubankAppBG[idx], 1);
+    TextDrawSetShadow(NubankAppBG[idx], 0);
+    TextDrawSetSelectable(NubankAppBG[idx], 1);
+    idx++;
+
+    NubankAppBG[idx] = TextDrawCreate(578.0, 256.0, "FECHAR APP");
+    TextDrawLetterSize(NubankAppBG[idx], 0.16, 0.85);
+    TextDrawTextSize(NubankAppBG[idx], 18.0, 96.0);
+    TextDrawAlignment(NubankAppBG[idx], 2);
+    TextDrawColor(NubankAppBG[idx], 0xFFFFFFFF);
+    TextDrawUseBox(NubankAppBG[idx], 1);
+    TextDrawBoxColor(NubankAppBG[idx], 0x455A64FF);
+    TextDrawFont(NubankAppBG[idx], 2);
+    TextDrawSetProportional(NubankAppBG[idx], 1);
+    TextDrawSetShadow(NubankAppBG[idx], 0);
+    TextDrawSetSelectable(NubankAppBG[idx], 1);
+
+    // ==================== CNH ====================
+    idx = 0;
+    CnhAppBG[idx] = TextDrawCreate(520.500, 112.000, "_");
+    TextDrawLetterSize(CnhAppBG[idx], 0.4800, 23.6243);
+    TextDrawTextSize(CnhAppBG[idx], 635.500, 0.000);
+    TextDrawAlignment(CnhAppBG[idx], 1);
+    TextDrawColor(CnhAppBG[idx], -1);
+    TextDrawUseBox(CnhAppBG[idx], 1);
+    TextDrawBoxColor(CnhAppBG[idx], 202974975);
+    TextDrawSetShadow(CnhAppBG[idx], 1);
+    TextDrawSetOutline(CnhAppBG[idx], 0);
+    TextDrawBackgroundColor(CnhAppBG[idx], 255);
+    TextDrawFont(CnhAppBG[idx], 1);
+    TextDrawSetProportional(CnhAppBG[idx], 1);
+    idx++;
+
+    CnhAppBG[idx] = TextDrawCreate(520.5, 112.0, "_");
+    TextDrawLetterSize(CnhAppBG[idx], 0.0, 3.2);
+    TextDrawTextSize(CnhAppBG[idx], 635.5, 0.0);
+    TextDrawUseBox(CnhAppBG[idx], 1);
+    TextDrawBoxColor(CnhAppBG[idx], 0x00B4D8FF);
+    TextDrawFont(CnhAppBG[idx], 1);
+    idx++;
+
+    CnhAppBG[idx] = TextDrawCreate(578.0, 118.0, "CNH DIGITAL");
+    TextDrawLetterSize(CnhAppBG[idx], 0.24, 1.15);
+    TextDrawAlignment(CnhAppBG[idx], 2);
+    TextDrawColor(CnhAppBG[idx], 0xFFFFFFFF);
+    TextDrawFont(CnhAppBG[idx], 2);
+    TextDrawSetProportional(CnhAppBG[idx], 1);
+    TextDrawSetShadow(CnhAppBG[idx], 0);
+    idx++;
+
+    CnhAppBG[idx] = TextDrawCreate(578.0, 131.0, "DETRAN VIRTUAL BOOST");
+    TextDrawLetterSize(CnhAppBG[idx], 0.11, 0.6);
+    TextDrawAlignment(CnhAppBG[idx], 2);
+    TextDrawColor(CnhAppBG[idx], 0xE0F7FAFF);
+    TextDrawFont(CnhAppBG[idx], 1);
+    TextDrawSetProportional(CnhAppBG[idx], 1);
+    TextDrawSetShadow(CnhAppBG[idx], 0);
+    idx++;
+
+    CnhAppBG[idx] = TextDrawCreate(525.0, 146.0, "~b~CATEGORIA          STATUS / PTS");
+    TextDrawLetterSize(CnhAppBG[idx], 0.115, 0.65);
+    TextDrawColor(CnhAppBG[idx], 0x00E5FFFF);
+    TextDrawFont(CnhAppBG[idx], 2);
+    TextDrawSetProportional(CnhAppBG[idx], 1);
+    TextDrawSetShadow(CnhAppBG[idx], 0);
+    idx++;
+
+    CnhAppBG[idx] = TextDrawCreate(578.0, 268.0, "FECHAR APP");
+    TextDrawLetterSize(CnhAppBG[idx], 0.16, 0.85);
+    TextDrawTextSize(CnhAppBG[idx], 18.0, 96.0);
+    TextDrawAlignment(CnhAppBG[idx], 2);
+    TextDrawColor(CnhAppBG[idx], 0xFFFFFFFF);
+    TextDrawUseBox(CnhAppBG[idx], 1);
+    TextDrawBoxColor(CnhAppBG[idx], 0xD32F2FFF);
+    TextDrawFont(CnhAppBG[idx], 2);
+    TextDrawSetProportional(CnhAppBG[idx], 1);
+    TextDrawSetShadow(CnhAppBG[idx], 0);
+    TextDrawSetSelectable(CnhAppBG[idx], 1);
+
+	// ==================== WHATSAPP (CAIXA MAIOR + BOTOES BEM ABAIXO) ====================
+	idx = 0;
+	WhatsAppBG[idx] = TextDrawCreate(520.5, 112.0, "_");
+	TextDrawLetterSize(WhatsAppBG[idx], 0.0, 3.6);
+	TextDrawTextSize(WhatsAppBG[idx], 635.5, 0.0);
+	TextDrawUseBox(WhatsAppBG[idx], 1);
+	TextDrawBoxColor(WhatsAppBG[idx], 0x075E54FF);
+	TextDrawFont(WhatsAppBG[idx], 1);
+	idx++;
+	WhatsAppBG[idx] = TextDrawCreate(578.0, 118.0, "WHATSAPP");
+	TextDrawLetterSize(WhatsAppBG[idx], 0.24, 1.15);
+	TextDrawAlignment(WhatsAppBG[idx], 2);
+	TextDrawColor(WhatsAppBG[idx], 0xFFFFFFFF);
+	TextDrawFont(WhatsAppBG[idx], 2);
+	TextDrawSetProportional(WhatsAppBG[idx], 1);
+	TextDrawSetShadow(WhatsAppBG[idx], 0);
+	idx++;
+	WhatsAppBG[idx] = TextDrawCreate(578.0, 131.0, "MENSAGENS INSTANTANEAS");
+	TextDrawLetterSize(WhatsAppBG[idx], 0.105, 0.58);
+	TextDrawAlignment(WhatsAppBG[idx], 2);
+	TextDrawColor(WhatsAppBG[idx], 0xDCF8C6FF);
+	TextDrawFont(WhatsAppBG[idx], 1);
+	TextDrawSetProportional(WhatsAppBG[idx], 1);
+	TextDrawSetShadow(WhatsAppBG[idx], 0);
+	idx++;
+	// Caixa verde bem grande para caber 5 mensagens seguidas
+	WhatsAppBG[idx] = TextDrawCreate(525.0, 149.0, "_");
+	TextDrawLetterSize(WhatsAppBG[idx], 0.0, 11.4);
+	TextDrawTextSize(WhatsAppBG[idx], 631.0, 0.0);
+	TextDrawUseBox(WhatsAppBG[idx], 1);
+	TextDrawBoxColor(WhatsAppBG[idx], 0xDCF8C6FF);
+	TextDrawFont(WhatsAppBG[idx], 1);
+	idx++;
+	// Botoes bem na base do celular! (idx 4 = NOVA MENSAGEM)
+	WhatsAppBG[idx] = TextDrawCreate(578.0, 258.0, "NOVA MENSAGEM");
+	TextDrawLetterSize(WhatsAppBG[idx], 0.135, 0.72);
+	TextDrawTextSize(WhatsAppBG[idx], 13.0, 98.0);
+	TextDrawAlignment(WhatsAppBG[idx], 2);
+	TextDrawColor(WhatsAppBG[idx], 0xFFFFFFFF);
+	TextDrawUseBox(WhatsAppBG[idx], 1);
+	TextDrawBoxColor(WhatsAppBG[idx], 0x25D366FF);
+	TextDrawFont(WhatsAppBG[idx], 2);
+	TextDrawSetProportional(WhatsAppBG[idx], 1);
+	TextDrawSetShadow(WhatsAppBG[idx], 0);
+	TextDrawSetSelectable(WhatsAppBG[idx], 1);
+	idx++;
+	// (idx 5 = CONVERSAS)
+	WhatsAppBG[idx] = TextDrawCreate(578.0, 274.0, "CONVERSAS");
+	TextDrawLetterSize(WhatsAppBG[idx], 0.135, 0.72);
+	TextDrawTextSize(WhatsAppBG[idx], 13.0, 98.0);
+	TextDrawAlignment(WhatsAppBG[idx], 2);
+	TextDrawColor(WhatsAppBG[idx], 0xFFFFFFFF);
+	TextDrawUseBox(WhatsAppBG[idx], 1);
+	TextDrawBoxColor(WhatsAppBG[idx], 0x128C7EFF);
+	TextDrawFont(WhatsAppBG[idx], 2);
+	TextDrawSetProportional(WhatsAppBG[idx], 1);
+	TextDrawSetShadow(WhatsAppBG[idx], 0);
+	TextDrawSetSelectable(WhatsAppBG[idx], 1);
+	idx++;
+	// (idx 6 = FECHAR APP)
+	WhatsAppBG[idx] = TextDrawCreate(578.0, 290.0, "FECHAR APP");
+	TextDrawLetterSize(WhatsAppBG[idx], 0.135, 0.72);
+	TextDrawTextSize(WhatsAppBG[idx], 13.0, 98.0);
+	TextDrawAlignment(WhatsAppBG[idx], 2);
+	TextDrawColor(WhatsAppBG[idx], 0xFFFFFFFF);
+	TextDrawUseBox(WhatsAppBG[idx], 1);
+	TextDrawBoxColor(WhatsAppBG[idx], 0x455A64FF);
+	TextDrawFont(WhatsAppBG[idx], 2);
+	TextDrawSetProportional(WhatsAppBG[idx], 1);
+	TextDrawSetShadow(WhatsAppBG[idx], 0);
+	TextDrawSetSelectable(WhatsAppBG[idx], 1);
+	CelularCriadoGlobal = true;
+	return 1;
+	}
+	stock CriarPlayerTD_Celular(playerid)
+	{
+	new PlayerText:dummy = CreatePlayerTextDraw(playerid, -500.0, -500.0, " ");
+	PlayerTextDrawHide(playerid, dummy);
+	NubankSaldoTD[playerid] = CreatePlayerTextDraw(playerid, 578.0, 188.0, "R$ 0");
+	PlayerTextDrawLetterSize(playerid, NubankSaldoTD[playerid], 0.24, 1.25);
+	PlayerTextDrawAlignment(playerid, NubankSaldoTD[playerid], 2);
+	PlayerTextDrawColor(playerid, NubankSaldoTD[playerid], 0x2ECC71FF);
+	PlayerTextDrawFont(playerid, NubankSaldoTD[playerid], 2);
+	PlayerTextDrawSetProportional(playerid, NubankSaldoTD[playerid], 1);
+	PlayerTextDrawSetShadow(playerid, NubankSaldoTD[playerid], 0);
+	PlayerTextDrawHide(playerid, NubankSaldoTD[playerid]);
+	CnhDadosTD[playerid] = CreatePlayerTextDraw(playerid, 525.0, 159.0, "_");
+	PlayerTextDrawLetterSize(playerid, CnhDadosTD[playerid], 0.125, 0.85);
+	PlayerTextDrawColor(playerid, CnhDadosTD[playerid], 0xFFFFFFFF);
+	PlayerTextDrawFont(playerid, CnhDadosTD[playerid], 2);
+	PlayerTextDrawSetProportional(playerid, CnhDadosTD[playerid], 1);
+	PlayerTextDrawSetShadow(playerid, CnhDadosTD[playerid], 0);
+	PlayerTextDrawHide(playerid, CnhDadosTD[playerid]);
+	WhatsUltimaMsgTD[playerid] = CreatePlayerTextDraw(playerid, 528.0, 152.0, "Nenhuma mensagem recente.");
+	PlayerTextDrawLetterSize(playerid, WhatsUltimaMsgTD[playerid], 0.11, 0.65);
+	PlayerTextDrawTextSize(playerid, WhatsUltimaMsgTD[playerid], 628.0, 0.0);
+	PlayerTextDrawColor(playerid, WhatsUltimaMsgTD[playerid], 0x111111FF);
+	PlayerTextDrawFont(playerid, WhatsUltimaMsgTD[playerid], 1);
+	PlayerTextDrawSetProportional(playerid, WhatsUltimaMsgTD[playerid], 1);
+	PlayerTextDrawSetShadow(playerid, WhatsUltimaMsgTD[playerid], 0);
+	PlayerTextDrawHide(playerid, WhatsUltimaMsgTD[playerid]);
+	LimparDadosWhatsApp(playerid);
+	return 1;
+	}
+	stock LimparDadosWhatsApp(playerid)
+	{
+	for(new f = 0; f < MAX_LINHAS_TELA_WHATS; f++)
+	{
+	WhatsFeedTela[playerid][f][0] = EOS;
+	}
+	for(new c = 0; c < MAX_CHATS_WHATS; c++)
+	{
+	WhatsChatAlvoID[playerid][c] = INVALID_PLAYER_ID;
+	WhatsChatAlvoNome[playerid][c][0] = EOS;
+	for(new m = 0; m < MAX_MSGS_POR_CHAT; m++)
+	{
+	WhatsChatMensagens[playerid][c][m][0] = EOS;
+	}
+	}
+	}
+	stock AtualizarTelaFeedWhatsApp(playerid)
+	{
+	new textoCompleto[512];
+	new bool:temAlgo = false;
+	for(new f = 0; f < MAX_LINHAS_TELA_WHATS; f++)
+	{
+	if(strlen(WhatsFeedTela[playerid][f]) > 0)
+	{
+	temAlgo = true;
+	if(strlen(textoCompleto) == 0)
+	format(textoCompleto, sizeof(textoCompleto), "%s", WhatsFeedTela[playerid][f]);
+	else
+	format(textoCompleto, sizeof(textoCompleto), "%s~n~%s", textoCompleto, WhatsFeedTela[playerid][f]);
+	}
+	}
+	if(!temAlgo)
+	format(textoCompleto, sizeof(textoCompleto), "Nenhuma mensagem recente.");
+	PlayerTextDrawSetString(playerid, WhatsUltimaMsgTD[playerid], textoCompleto);
+	}
+	stock MostrarCelularVB(playerid)
+	{
+	if(!CelularCriadoGlobal) CriarCelularGlobal();
+	for(new i = 0; i < 7; i++) TextDrawHideForPlayer(playerid, NubankAppBG[i]);
+	PlayerTextDrawHide(playerid, NubankSaldoTD[playerid]);
+	NubankCelularAberto[playerid] = false;
+	for(new i = 0; i < 6; i++) TextDrawHideForPlayer(playerid, CnhAppBG[i]);
+	PlayerTextDrawHide(playerid, CnhDadosTD[playerid]);
+	CnhCelularAberto[playerid] = false;
+	for(new i = 0; i < 7; i++) TextDrawHideForPlayer(playerid, WhatsAppBG[i]);
+	PlayerTextDrawHide(playerid, WhatsUltimaMsgTD[playerid]);
+	WhatsCelularAberto[playerid] = false;
+	for(new i = 0; i < 6; i++) TextDrawShowForPlayer(playerid, CelularBG[i]);
+	for(new i = 0; i < 18; i++) TextDrawShowForPlayer(playerid, CelularApp[i]);
+	CelularAberto[playerid] = true;
+	SelectTextDraw(playerid, 0x25D366FF);
+	return 1;
+	}
+	// ==================== CONTROLE WHATSAPP ====================
+	stock AbrirAppWhatsAppCelular(playerid)
+	{
+	for(new i = 0; i < 18; i++) TextDrawHideForPlayer(playerid, CelularApp[i]);
+	for(new i = 2; i < 6; i++) TextDrawHideForPlayer(playerid, CelularBG[i]);
+	AtualizarTelaFeedWhatsApp(playerid);
+	for(new i = 0; i < 7; i++) TextDrawShowForPlayer(playerid, WhatsAppBG[i]);
+	PlayerTextDrawShow(playerid, WhatsUltimaMsgTD[playerid]);
+	WhatsCelularAberto[playerid] = true;
+	SelectTextDraw(playerid, 0x25D366FF);
+	return 1;
+	}
+	stock FecharAppWhatsAppCelular(playerid)
+	{
+	for(new i = 0; i < 7; i++) TextDrawHideForPlayer(playerid, WhatsAppBG[i]);
+	PlayerTextDrawHide(playerid, WhatsUltimaMsgTD[playerid]);
+	WhatsCelularAberto[playerid] = false;
+	for(new i = 2; i < 6; i++) TextDrawShowForPlayer(playerid, CelularBG[i]);
+	for(new i = 0; i < 18; i++) TextDrawShowForPlayer(playerid, CelularApp[i]);
+	return 1;
+	}
+	stock AdicionarMensagemChatWhats(playerid, outroId, const outroNome[], bool:fuiEuQueEnviei, const mensagem[])
+	{
+	new slot = -1;
+	for(new c = 0; c < MAX_CHATS_WHATS; c++)
+	{
+	if(WhatsChatAlvoID[playerid][c] == outroId && !strcmp(WhatsChatAlvoNome[playerid][c], outroNome, false) && strlen(outroNome) > 0)
+	{
+	slot = c;
+	break;
+	}
+	}
+	if(slot == -1)
+	{
+	for(new c = 0; c < MAX_CHATS_WHATS; c++)
+	{
+	if(WhatsChatAlvoID[playerid][c] == INVALID_PLAYER_ID)
+	{
+	slot = c;
+	break;
+	}
+	}
+	if(slot == -1) slot = MAX_CHATS_WHATS - 1;
+	WhatsChatAlvoID[playerid][slot] = outroId;
+	format(WhatsChatAlvoNome[playerid][slot], MAX_PLAYER_NAME, "%s", outroNome);
+	for(new m = 0; m < MAX_MSGS_POR_CHAT; m++) WhatsChatMensagens[playerid][slot][m][0] = EOS;
+	}
+	for(new m = 0; m < MAX_MSGS_POR_CHAT - 1; m++)
+	{
+	format(WhatsChatMensagens[playerid][slot][m], 128, "%s", WhatsChatMensagens[playerid][slot][m + 1]);
+	}
+	if(fuiEuQueEnviei)
+	format(WhatsChatMensagens[playerid][slot][MAX_MSGS_POR_CHAT - 1], 128, "{25D366}Voce: {FFFFFF}%s", mensagem);
+	else
+	format(WhatsChatMensagens[playerid][slot][MAX_MSGS_POR_CHAT - 1], 128, "{A3E4D7}%s: {FFFFFF}%s", outroNome, mensagem);
+	for(new f = 0; f < MAX_LINHAS_TELA_WHATS - 1; f++)
+	{
+	format(WhatsFeedTela[playerid][f], 100, "%s", WhatsFeedTela[playerid][f + 1]);
+	}
+	if(fuiEuQueEnviei)
+	format(WhatsFeedTela[playerid][MAX_LINHAS_TELA_WHATS - 1], 100, "~b~Voce -> %s (%d): ~l~%s", outroNome, outroId, mensagem);
+	else
+	format(WhatsFeedTela[playerid][MAX_LINHAS_TELA_WHATS - 1], 100, "~g~%s (%d): ~l~%s", outroNome, outroId, mensagem);
+	if(WhatsCelularAberto[playerid])
+	{
+	AtualizarTelaFeedWhatsApp(playerid);
+	}
+	}
+	stock AbrirListaConversasWhats(playerid)
+	{
+	new lista[512], count = 0;
+	for(new c = 0; c < MAX_CHATS_WHATS; c++)
+	{
+	if(WhatsChatAlvoID[playerid][c] != INVALID_PLAYER_ID && strlen(WhatsChatAlvoNome[playerid][c]) > 0)
+	{
+	WhatsChatSlotLista[playerid][count] = c;
+	new statusOnline[24];
+	if(IsPlayerConnected(WhatsChatAlvoID[playerid][c]))
+	format(statusOnline, sizeof(statusOnline), "{25D366}[Online]");
+	else
+	format(statusOnline, sizeof(statusOnline), "{E74C3C}[Offline]");
+	format(lista, sizeof(lista), "%s{FFFFFF}%s (ID %d) %s\n", lista, WhatsChatAlvoNome[playerid][c], WhatsChatAlvoID[playerid][c], statusOnline);
+	count++;
+	}
+	}
+	if(count == 0)
+	{
+	SendClientMessage(playerid, 0xAAAAAAFF, "[WhatsApp] Voce ainda nao possui nenhuma conversa.");
+	if(CelularAberto[playerid]) SelectTextDraw(playerid, 0x25D366FF);
+	return 1;
+	}
+	ShowPlayerDialog(playerid, DIALOG_WHATS_LISTA_CHATS, DIALOG_STYLE_LIST,
+	"{25D366}WhatsApp - Suas Conversas", lista, "Abrir Chat", "Voltar");
+	return 1;
+	}
+	stock AbrirChatEspecificoWhats(playerid, slot)
+	{
+	new textoChat[1536], titulo[64];
+	format(titulo, sizeof(titulo), "{25D366}Chat com %s (ID %d)", WhatsChatAlvoNome[playerid][slot], WhatsChatAlvoID[playerid][slot]);
+	for(new m = 0; m < MAX_MSGS_POR_CHAT; m++)
+	{
+	if(strlen(WhatsChatMensagens[playerid][slot][m]) > 0)
+	{
+	format(textoChat, sizeof(textoChat), "%s%s\n", textoChat, WhatsChatMensagens[playerid][slot][m]);
+	}
+	}
+	WhatsDestinoTemp[playerid] = WhatsChatAlvoID[playerid][slot];
+	ShowPlayerDialog(playerid, DIALOG_WHATS_VER_CHAT, DIALOG_STYLE_MSGBOX,
+	titulo, textoChat, "Responder", "Voltar");
+	return 1;
+	}
+	// ==================== CONTROLE NUBANK & CNH ====================
+	stock AbrirAppNubankCelular(playerid, saldo)
+	{
+	for(new i = 0; i < 18; i++) TextDrawHideForPlayer(playerid, CelularApp[i]);
+	for(new i = 2; i < 6; i++) TextDrawHideForPlayer(playerid, CelularBG[i]);
+	new str[32];
+	format(str, sizeof(str), "R$ %d", saldo);
+	PlayerTextDrawSetString(playerid, NubankSaldoTD[playerid], str);
+	for(new i = 0; i < 7; i++) TextDrawShowForPlayer(playerid, NubankAppBG[i]);
+	PlayerTextDrawShow(playerid, NubankSaldoTD[playerid]);
+	NubankCelularAberto[playerid] = true;
+	SelectTextDraw(playerid, 0x820AD1FF);
+	return 1;
+	}
+	stock FecharAppNubankCelular(playerid)
+	{
+	for(new i = 0; i < 7; i++) TextDrawHideForPlayer(playerid, NubankAppBG[i]);
+	PlayerTextDrawHide(playerid, NubankSaldoTD[playerid]);
+	NubankCelularAberto[playerid] = false;
+	for(new i = 2; i < 6; i++) TextDrawShowForPlayer(playerid, CelularBG[i]);
+	for(new i = 0; i < 18; i++) TextDrawShowForPlayer(playerid, CelularApp[i]);
+	return 1;
+	}
+	stock AbrirAppCNHCelular(playerid, car, moto, cam, fly, boat, gun, vCar, vMoto, vCam, vFly, vBoat)
+	{
+	for(new i = 0; i < 18; i++) TextDrawHideForPlayer(playerid, CelularApp[i]);
+	for(new i = 2; i < 6; i++) TextDrawHideForPlayer(playerid, CelularBG[i]);
+	new str[256];
+	format(str, sizeof(str),
+	"Carro (B): %s ~w~(%d)~n~Moto (A): %s ~w~(%d)~n~Cam/Onibus: %s ~w~(%d)~n~Aerea: %s ~w~(%d)~n~Nautica: %s ~w~(%d)~n~Armas: %s",
+	(car == 1)  ? ("~g~OK") : ("~r~NAO"), vCar,
+	(moto == 1) ? ("~g~OK") : ("~r~NAO"), vMoto,
+	(cam == 1)  ? ("~g~OK") : ("~r~NAO"), vCam,
+	(fly == 1)  ? ("~g~OK") : ("~r~NAO"), vFly,
+	(boat == 1) ? ("~g~OK") : ("~r~NAO"), vBoat,
+	(gun == 1)  ? ("~g~OK") : ("~r~NAO")
+	);
+	PlayerTextDrawSetString(playerid, CnhDadosTD[playerid], str);
+	for(new i = 0; i < 6; i++) TextDrawShowForPlayer(playerid, CnhAppBG[i]);
+	PlayerTextDrawShow(playerid, CnhDadosTD[playerid]);
+	CnhCelularAberto[playerid] = true;
+	SelectTextDraw(playerid, 0x00B4D8FF);
+	return 1;
+	}
+	stock FecharAppCNHCelular(playerid)
+	{
+	for(new i = 0; i < 6; i++) TextDrawHideForPlayer(playerid, CnhAppBG[i]);
+	PlayerTextDrawHide(playerid, CnhDadosTD[playerid]);
+	CnhCelularAberto[playerid] = false;
+	for(new i = 2; i < 6; i++) TextDrawShowForPlayer(playerid, CelularBG[i]);
+	for(new i = 0; i < 18; i++) TextDrawShowForPlayer(playerid, CelularApp[i]);
+	return 1;
+	}
+	stock EsconderCelularVB(playerid)
+	{
+	if(!CelularAberto[playerid]) return 1;
+	CelularAberto[playerid] = false;
+	NubankCelularAberto[playerid] = false;
+	CnhCelularAberto[playerid] = false;
+	WhatsCelularAberto[playerid] = false;
+	CancelSelectTextDraw(playerid);
+	for(new i = 0; i < 6; i++) TextDrawHideForPlayer(playerid, CelularBG[i]);
+	for(new i = 0; i < 18; i++) TextDrawHideForPlayer(playerid, CelularApp[i]);
+	for(new i = 0; i < 7; i++) TextDrawHideForPlayer(playerid, NubankAppBG[i]);
+	PlayerTextDrawHide(playerid, NubankSaldoTD[playerid]);
+	for(new i = 0; i < 6; i++) TextDrawHideForPlayer(playerid, CnhAppBG[i]);
+	PlayerTextDrawHide(playerid, CnhDadosTD[playerid]);
+	for(new i = 0; i < 7; i++) TextDrawHideForPlayer(playerid, WhatsAppBG[i]);
+	PlayerTextDrawHide(playerid, WhatsUltimaMsgTD[playerid]);
+	return 1;
+	}
+	stock ExecutarComandoCelular(playerid, const comando[])
+	{
+	EsconderCelularVB(playerid);
+	CallRemoteFunction("OnPlayerCommandText", "is", playerid, comando);
+	return 1;
+	}
+	stock AcionarAppCelular(playerid, appid)
+	{
+	switch(appid)
+	{
+	case 0: return ExecutarComandoCelular(playerid, "/ajuda");
+	case 1: return ExecutarComandoCelular(playerid, "/rg");
+	case 2: return ExecutarComandoCelular(playerid, "/gps");
+	case 3: return ExecutarComandoCelular(playerid, "/configuracoes");
+	case 4:
+	{
+	CallRemoteFunction("SolicitarCNHCelular", "i", playerid);
+	return 1;
+	}
+	case 5: return ExecutarComandoCelular(playerid, "/orgs");
+	case 6: return ExecutarComandoCelular(playerid, "/veiculo ajuda");
+	case 7: return ExecutarComandoCelular(playerid, "/servico taxi");
+	case 8: return ExecutarComandoCelular(playerid, "/servico onibus");
+	case 9: return ExecutarComandoCelular(playerid, "/servico pizza");
+	case 10: return ExecutarComandoCelular(playerid, "/servico medico");
+	case 11: return ExecutarComandoCelular(playerid, "/servicos");
+	case 12: return ExecutarComandoCelular(playerid, "/servico advogado");
+	case 13: return ExecutarComandoCelular(playerid, "/servico mecanico");
+	case 14:
+	{
+	EsconderCelularVB(playerid);
+	ShowPlayerDialog(playerid, DIALOG_CELULAR_LIGAR, DIALOG_STYLE_INPUT,
+	"VIRTUAL PHONE - LIGAR",
+	"Digite o numero de telefone que deseja chamar:",
+	"LIGAR", "VOLTAR");
+	return 1;
+	}
+	case 15: return AbrirAppWhatsAppCelular(playerid);
+	case 16:
+	{
+	CallRemoteFunction("SolicitarSaldoNubankCelular", "i", playerid);
+	return 1;
+	}
+	case 17:
+	{
+	EsconderCelularVB(playerid);
+	return 1;
+	}
+	}
+	return 0;
+	}
+	public OnFilterScriptInit()
+	{
+	CriarCelularGlobal();
+	for(new i = 0; i < MAX_PLAYERS; i++)
+	{
+	CelularAberto[i] = false;
+	NubankCelularAberto[i] = false;
+	CnhCelularAberto[i] = false;
+	WhatsCelularAberto[i] = false;
+	if(IsPlayerConnected(i)) CriarPlayerTD_Celular(i);
+	}
+	print("[VirtualBoost] VIRTUAL PHONE com WhatsApp carregado.");
+	return 1;
+	}
+	public OnFilterScriptExit()
+	{
+	if(CelularCriadoGlobal)
+	{
+	for(new i = 0; i < 6; i++) TextDrawDestroy(CelularBG[i]);
+	for(new i = 0; i < 18; i++) TextDrawDestroy(CelularApp[i]);
+	for(new i = 0; i < 7; i++) TextDrawDestroy(NubankAppBG[i]);
+	for(new i = 0; i < 6; i++) TextDrawDestroy(CnhAppBG[i]);
+	for(new i = 0; i < 7; i++) TextDrawDestroy(WhatsAppBG[i]);
+	CelularCriadoGlobal = false;
+	}
+	for(new i = 0; i < MAX_PLAYERS; i++)
+	{
+	if(IsPlayerConnected(i))
+	{
+	PlayerTextDrawDestroy(i, NubankSaldoTD[i]);
+	PlayerTextDrawDestroy(i, CnhDadosTD[i]);
+	PlayerTextDrawDestroy(i, WhatsUltimaMsgTD[i]);
+	}
+	}
+	return 1;
+	}
+	public OnPlayerConnect(playerid)
+	{
+	CelularAberto[playerid] = false;
+	NubankCelularAberto[playerid] = false;
+	CnhCelularAberto[playerid] = false;
+	WhatsCelularAberto[playerid] = false;
+	CriarPlayerTD_Celular(playerid);
+	return 1;
+	}
+	public OnPlayerCommandText(playerid, cmdtext[])
+	{
+	if(!strcmp(cmdtext, "/celular", true))
+	{
+	if(CelularAberto[playerid]) EsconderCelularVB(playerid);
+	else MostrarCelularVB(playerid);
+	return 1;
+	}
+	return 0;
+	}
+	public OnPlayerClickTextDraw(playerid, Text:clickedid)
+	{
+	if(!CelularAberto[playerid]) return 0;
+	if(clickedid == Text:INVALID_TEXT_DRAW)
+	{
+	EsconderCelularVB(playerid);
+	return 1;
+	}
+	if(NubankCelularAberto[playerid])
+	{
+	if(clickedid == NubankAppBG[5])
+	{
+	EsconderCelularVB(playerid);
+	CallRemoteFunction("AbrirTransferenciaNubankCelular", "i", playerid);
+	return 1;
+	}
+	if(clickedid == NubankAppBG[6])
+	{
+	FecharAppNubankCelular(playerid);
+	return 1;
+	}
+	return 1;
+	}
+	if(CnhCelularAberto[playerid])
+	{
+	if(clickedid == CnhAppBG[5])
+	{
+	FecharAppCNHCelular(playerid);
+	return 1;
+	}
+	return 1;
+	}
+	if(WhatsCelularAberto[playerid])
+	{
+	if(clickedid == WhatsAppBG[4]) // NOVA MENSAGEM
+	{
+	CancelSelectTextDraw(playerid);
+	ShowPlayerDialog(playerid, DIALOG_WHATS_DESTINO, DIALOG_STYLE_INPUT,
+	"{25D366}WhatsApp - Nova Mensagem",
+	"{FFFFFF}Digite o {25D366}ID {FFFFFF}do jogador online para enviar mensagem:",
+	"Proximo", "Cancelar");
+	return 1;
+	}
+	if(clickedid == WhatsAppBG[5]) // CONVERSAS
+	{
+	CancelSelectTextDraw(playerid);
+	AbrirListaConversasWhats(playerid);
+	return 1;
+	}
+	if(clickedid == WhatsAppBG[6]) // FECHAR APP
+	{
+	FecharAppWhatsAppCelular(playerid);
+	return 1;
+	}
+	return 1;
+	}
+	for(new i = 0; i < 18; i++)
+	{
+	if(clickedid == CelularApp[i]) return AcionarAppCelular(playerid, i);
+	}
+	return 0;
+	}
+	public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
+	{
+	if(dialogid == DIALOG_CELULAR_LIGAR)
+	{
+	if(!response) return 1;
+	new numero = strval(inputtext);
+	if(strlen(inputtext) < 1 || numero <= 0)
+	{
+	SendClientMessage(playerid, 0xE74C3CFF, "[VIRTUAL PHONE] Numero invalido.");
+	return 1;
+	}
+	new comando[32];
+	format(comando, sizeof(comando), "/ligar %d", numero);
+	CallRemoteFunction("OnPlayerCommandText", "is", playerid, comando);
+	return 1;
+	}
+	// ==================== DIALOGS WHATSAPP ====================
+	if(dialogid == DIALOG_WHATS_DESTINO)
+	{
+	if(!response)
+	{
+	if(CelularAberto[playerid]) SelectTextDraw(playerid, 0x25D366FF);
+	return 1;
+	}
+	if(strlen(inputtext) == 0)
+	{
+	SendClientMessage(playerid, 0xE74C3CFF, "[WhatsApp] Voce precisa digitar um ID valido.");
+	if(CelularAberto[playerid]) SelectTextDraw(playerid, 0x25D366FF);
+	return 1;
+	}
+	new targetid = strval(inputtext);
+	if(!IsPlayerConnected(targetid))
+	{
+	SendClientMessage(playerid, 0xE74C3CFF, "[WhatsApp] Este jogador nao esta online.");
+	if(CelularAberto[playerid]) SelectTextDraw(playerid, 0x25D366FF);
+	return 1;
+	}
+	WhatsDestinoTemp[playerid] = targetid;
+	new targetName[MAX_PLAYER_NAME], titulo[64];
+	GetPlayerName(targetid, targetName, sizeof(targetName));
+	format(titulo, sizeof(titulo), "{25D366}WhatsApp -> %s (ID %d)", targetName, targetid);
+	ShowPlayerDialog(playerid, DIALOG_WHATS_MENSAGEM, DIALOG_STYLE_INPUT,
+	titulo,
+	"{FFFFFF}Digite a mensagem que deseja enviar:",
+	"Enviar", "Cancelar");
+	return 1;
+	}
+	if(dialogid == DIALOG_WHATS_MENSAGEM)
+	{
+	if(!response)
+	{
+	if(CelularAberto[playerid]) SelectTextDraw(playerid, 0x25D366FF);
+	return 1;
+	}
+	new targetid = WhatsDestinoTemp[playerid];
+	if(!IsPlayerConnected(targetid))
+	{
+	SendClientMessage(playerid, 0xE74C3CFF, "[WhatsApp] O destinatario desconectou.");
+	if(CelularAberto[playerid]) SelectTextDraw(playerid, 0x25D366FF);
+	return 1;
+	}
+	if(strlen(inputtext) < 1 || strlen(inputtext) > 70)
+	{
+	SendClientMessage(playerid, 0xE74C3CFF, "[WhatsApp] A mensagem deve ter entre 1 e 70 caracteres.");
+	if(CelularAberto[playerid]) SelectTextDraw(playerid, 0x25D366FF);
+	return 1;
+	}
+	new senderName[MAX_PLAYER_NAME], targetName[MAX_PLAYER_NAME], msgChat[144];
+	GetPlayerName(playerid, senderName, sizeof(senderName));
+	GetPlayerName(targetid, targetName, sizeof(targetName));
+	AdicionarMensagemChatWhats(targetid, playerid, senderName, false, inputtext);
+	AdicionarMensagemChatWhats(playerid, targetid, targetName, true, inputtext);
+	PlayerPlaySound(targetid, 1054, 0.0, 0.0, 0.0);
+	format(msgChat, sizeof(msgChat), "{25D366}[WhatsApp] {FFFFFF}Nova mensagem de {25D366}%s (ID %d){FFFFFF}: %s", senderName, playerid, inputtext);
+	SendClientMessage(targetid, -1, msgChat);
+	format(msgChat, sizeof(msgChat), "{25D366}[WhatsApp] {FFFFFF}Enviada para {25D366}%s (ID %d){FFFFFF}: %s", targetName, targetid, inputtext);
+	SendClientMessage(playerid, -1, msgChat);
+	if(CelularAberto[playerid]) SelectTextDraw(playerid, 0x25D366FF);
+	return 1;
+	}
+	if(dialogid == DIALOG_WHATS_LISTA_CHATS)
+	{
+	if(!response)
+	{
+	if(CelularAberto[playerid]) SelectTextDraw(playerid, 0x25D366FF);
+	return 1;
+	}
+	new slotReal = WhatsChatSlotLista[playerid][listitem];
+	AbrirChatEspecificoWhats(playerid, slotReal);
+	return 1;
+	}
+	if(dialogid == DIALOG_WHATS_VER_CHAT)
+	{
+	if(response)
+	{
+	new targetid = WhatsDestinoTemp[playerid];
+	if(!IsPlayerConnected(targetid))
+	{
+	SendClientMessage(playerid, 0xE74C3CFF, "[WhatsApp] Este jogador nao esta mais online.");
+	if(CelularAberto[playerid]) SelectTextDraw(playerid, 0x25D366FF);
+	return 1;
+	}
+	new targetName[MAX_PLAYER_NAME], titulo[64];
+	GetPlayerName(targetid, targetName, sizeof(targetName));
+	format(titulo, sizeof(titulo), "{25D366}Responder -> %s (ID %d)", targetName, targetid);
+	ShowPlayerDialog(playerid, DIALOG_WHATS_MENSAGEM, DIALOG_STYLE_INPUT,
+	titulo,
+	"{FFFFFF}Digite sua resposta:",
+	"Enviar", "Cancelar");
+	return 1;
+	}
+	else
+	{
+	AbrirListaConversasWhats(playerid);
+	return 1;
+	}
+	}
+	return 0;
+	}
+	forward ReceberSaldoNubankCelular(playerid, saldo);
+	public ReceberSaldoNubankCelular(playerid, saldo)
+	{
+	return AbrirAppNubankCelular(playerid, saldo);
+	}
+	forward AbrirCelularRemoto(playerid);
+	public AbrirCelularRemoto(playerid)
+	{
+	if(CelularAberto[playerid]) return EsconderCelularVB(playerid);
+	return MostrarCelularVB(playerid);
+	}
+	forward ReceberCNHCelular(playerid, car, moto, cam, fly, boat, gun, vCar, vMoto, vCam, vFly, vBoat);
+	public ReceberCNHCelular(playerid, car, moto, cam, fly, boat, gun, vCar, vMoto, vCam, vFly, vBoat)
+	{
+	return AbrirAppCNHCelular(playerid, car, moto, cam, fly, boat, gun, vCar, vMoto, vCam, vFly, vBoat);
+	}
