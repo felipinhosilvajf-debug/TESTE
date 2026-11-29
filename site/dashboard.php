@@ -15,8 +15,8 @@ if (!$d) {
     exit;
 }
 
-$dinheiroMao = (int)($d['Dinheiro'] ?? $d['Dinheiro Mao'] ?? 0);
-$dinheiroBanco = (int)($d['GranaBanco'] ?? $d['Dinheiro Banco'] ?? 0);
+$dinheiroMao = (int)($d['Dinheiro Mao'] ?? 0);
+$dinheiroBanco = (int)($d['Dinheiro Banco'] ?? 0);
 $coins = (int)($d['Coins'] ?? 0);
 $nivel = (int)($d['Level'] ?? 0);
 $respeito = (int)($d['Respeito'] ?? 0);
@@ -74,12 +74,13 @@ function statusLicenca($ativa, $validade = null) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#07131d">
 <title>Documento do cidadão · <?= h($nick) ?></title>
+<link rel="icon" type="image/x-icon" href="../img/ico.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#07131d;--panel:#0d202c;--panel2:#102936;--cyan:#28d9ef;--cyan2:#8af4ff;--text:#edf8fb;--muted:#8faab5;--line:rgba(112,207,222,.17);--green:#70e0b0;--red:#ff8585;--gold:#e9c879}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,rgba(28,169,190,.13),transparent 35%),var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif;min-height:100vh}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,rgba(28,169,190,.13),transparent 35%),var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif;min-height:100vh}.brand-logo{display:block;width:154px;height:auto;max-height:52px;object-fit:contain}
 a{color:inherit;text-decoration:none}.shell{width:min(1180px,92%);margin:auto}.topbar{border-bottom:1px solid var(--line);background:rgba(5,17,25,.88);backdrop-filter:blur(14px)}.topinner{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{font:900 25px "Barlow Condensed",sans-serif;letter-spacing:1.4px}.brand span{color:var(--cyan)}.topmeta{font-size:10px;letter-spacing:1.8px;color:var(--muted);text-transform:uppercase}.logout{padding:11px 16px;border:1px solid rgba(255,133,133,.35);border-radius:5px;color:#ffaaaa;font-size:11px;font-weight:800;letter-spacing:.8px}.logout:hover{background:rgba(255,133,133,.1)}
 main{padding:38px 0 70px}.eyebrow,.section-kicker{font-size:10px;font-weight:800;letter-spacing:2px;color:var(--cyan);text-transform:uppercase}.pagehead{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:22px}.pagehead h1{font:800 clamp(34px,5vw,52px)/.95 "Barlow Condensed",sans-serif;text-transform:uppercase;margin:8px 0 0}.pagehead p{color:var(--muted);font-size:12px;margin:8px 0 0}
 .id-card{position:relative;overflow:hidden;display:grid;grid-template-columns:160px 1fr 190px;gap:24px;align-items:center;padding:25px;background:linear-gradient(115deg,rgba(15,53,67,.98),rgba(10,29,41,.98));border:1px solid rgba(40,217,239,.42);border-radius:9px;box-shadow:0 18px 55px rgba(0,0,0,.22);margin-bottom:22px}.id-card:after{content:"BR";position:absolute;right:175px;top:-50px;font:900 230px "Barlow Condensed";color:rgba(138,244,255,.035);pointer-events:none}.portrait{height:145px;border:1px solid rgba(138,244,255,.5);border-radius:5px;background:linear-gradient(145deg,#1c5261,#0b2634);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}.portrait img{display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom}.portrait .skin-missing{padding:10px;color:#a3cbd3;font:700 9px Inter;letter-spacing:1px;text-align:center}.id-data{position:relative;z-index:1}.id-label{font-size:9px;color:#9ab9c2;letter-spacing:1.7px;text-transform:uppercase}.id-name{font:800 clamp(29px,4vw,42px)/1 "Barlow Condensed";margin:7px 0 17px;text-transform:uppercase;overflow-wrap:anywhere}.id-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.field small{display:block;color:#8daeb8;font-size:8px;letter-spacing:1.4px;text-transform:uppercase;margin-bottom:5px}.field strong{font-size:12px}.id-stamp{position:relative;z-index:1;border-left:1px solid var(--line);padding-left:22px}.stamp{border:1px solid rgba(138,244,255,.4);color:var(--cyan2);padding:13px 10px;text-align:center;font:800 13px "Barlow Condensed";letter-spacing:1.5px;transform:rotate(-4deg)}.stamp small{display:block;font:700 8px Inter;letter-spacing:1.4px;margin-top:5px;color:#a1c6cf}
@@ -95,7 +96,7 @@ main{padding:38px 0 70px}.eyebrow,.section-kicker{font-size:10px;font-weight:800
 <canvas id="vbParticles" aria-hidden="true"></canvas>
 
 <header class="topbar"><div class="shell topinner">
-  <a class="brand" href="../index.html">BRASIL <span>VIRTUAL BOOST</span></a>
+  <a class="brand" href="../index.html" aria-label="Virtual Boost início"><img class="brand-logo" src="/img/logo2.png" alt="Virtual Boost"></a>
   <div class="topmeta">Central do cidadão · Área autenticada</div>
   <a href="loja.php" style="padding:11px 15px;border:1px solid rgba(233,200,121,.55);border-radius:5px;color:#e9c879;font-size:10px;font-weight:900;letter-spacing:.7px">APOIAR O PROJETO ✦</a>
   <a class="logout" href="logout.php">SAIR DA CONTA ↗</a>
@@ -154,5 +155,41 @@ main{padding:38px 0 70px}.eyebrow,.section-kicker{font-size:10px;font-weight:800
   <div class="footer-note">BRASIL VIDA REAL · SISTEMA DE IDENTIFICAÇÃO DO CIDADÃO</div>
 </main>
 <script src="visual.js?v=1" defer></script>
+<script>
+  // 1. Bloqueia o clique com o botão direito do mouse
+  document.addEventListener('contextmenu', function (e) {
+    e.preventDefault();
+  });
+
+  // 2. Bloqueia atalhos de teclado (F12, Ctrl+Shift+I, Ctrl+Shift+J, Ctrl+U)
+  document.addEventListener('keydown', function (e) {
+    // F12
+    if (e.key === 'F12' || e.keyCode === 123) {
+      e.preventDefault();
+      return false;
+    }
+    // Ctrl + Shift + I (Inspecionar)
+    if (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'i')) {
+      e.preventDefault();
+      return false;
+    }
+    // Ctrl + Shift + J (Console)
+    if (e.ctrlKey && e.shiftKey && (e.key === 'J' || e.key === 'j')) {
+      e.preventDefault();
+      return false;
+    }
+    // Ctrl + Shift + C (Selecionar elemento)
+    if (e.ctrlKey && e.shiftKey && (e.key === 'C' || e.key === 'c')) {
+      e.preventDefault();
+      return false;
+    }
+    // Ctrl + U (Ver código-fonte)
+    if (e.ctrlKey && (e.key === 'U' || e.key === 'u')) {
+      e.preventDefault();
+      return false;
+    }
+  });
+</script>
+
 </body>
 </html>
