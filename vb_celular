@@ -164,7 +164,7 @@ stock CriarCelularGlobal()
     TextDrawSetProportional(CelularLock[0], 1);
     TextDrawSetShadow(CelularLock[0], 0);
 
-    CelularLock[1] = TextDrawCreate(578.0, 185.0, "23:48");
+    CelularLock[1] = TextDrawCreate(578.0, 185.0, "BEM-VINDO");
     TextDrawLetterSize(CelularLock[1], 0.55, 2.6);
     TextDrawAlignment(CelularLock[1], 2);
     TextDrawColor(CelularLock[1], 0xFFFFFFFF);
