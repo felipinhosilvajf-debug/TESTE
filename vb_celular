@@ -12,6 +12,9 @@
 
 new Text:CelularBG[6];
 new Text:CelularApp[18];
+new Text:CelularLabel[18];
+new Text:CelularLock[4];
+new bool:CelularTelaBloqueio[MAX_PLAYERS];
 
 // App Nubank
 new Text:NubankAppBG[7];
@@ -49,6 +52,13 @@ static const CelularNomeApp[18][16] =
     "WHATSAPP", "NUBANK", "FECHAR"
 };
 
+static const CelularIconeApp[18][4] =
+{
+    "AJ", "RG", "GPS", "CFG", "CNH", "ORG",
+    "CAR", "UB", "BUS", "IFO", "MED", "SRV",
+    "ADV", "MEC", "TEL", "WA", "VB", "X"
+};
+
 static const CelularCorApp[18] =
 {
     0x3978D4FF, 0x607D8BFF, 0x20A4D8FF,
@@ -78,14 +88,14 @@ stock CriarCelularGlobal()
     TextDrawLetterSize(CelularBG[idx], 0.0, 24.5);
     TextDrawTextSize(CelularBG[idx], 635.5, 0.0);
     TextDrawUseBox(CelularBG[idx], 1);
-    TextDrawBoxColor(CelularBG[idx], 0xFFFFFFFF);
+    TextDrawBoxColor(CelularBG[idx], 0x101A2BFF);
     TextDrawFont(CelularBG[idx], 1);
     idx++;
 
     CelularBG[idx] = TextDrawCreate(578.0, 121.0, "VIRTUAL PHONE");
     TextDrawLetterSize(CelularBG[idx], 0.22, 1.1);
     TextDrawAlignment(CelularBG[idx], 2);
-    TextDrawColor(CelularBG[idx], 0x17191DFF);
+    TextDrawColor(CelularBG[idx], 0xF4FAFFFF);
     TextDrawFont(CelularBG[idx], 2);
     TextDrawSetProportional(CelularBG[idx], 1);
     TextDrawSetShadow(CelularBG[idx], 0);
@@ -94,7 +104,7 @@ stock CriarCelularGlobal()
     CelularBG[idx] = TextDrawCreate(578.0, 133.0, "VIRTUAL BOOST  |  RP");
     TextDrawLetterSize(CelularBG[idx], 0.13, 0.7);
     TextDrawAlignment(CelularBG[idx], 2);
-    TextDrawColor(CelularBG[idx], 0x777777FF);
+    TextDrawColor(CelularBG[idx], 0x65D9F5FF);
     TextDrawFont(CelularBG[idx], 1);
     TextDrawSetProportional(CelularBG[idx], 1);
     TextDrawSetShadow(CelularBG[idx], 0);
@@ -103,7 +113,7 @@ stock CriarCelularGlobal()
     CelularBG[idx] = TextDrawCreate(578.0, 307.0, "<     O     =");
     TextDrawLetterSize(CelularBG[idx], 0.12, 0.7);
     TextDrawAlignment(CelularBG[idx], 2);
-    TextDrawColor(CelularBG[idx], 0x555555FF);
+    TextDrawColor(CelularBG[idx], 0xA9C1D6FF);
     TextDrawFont(CelularBG[idx], 1);
     TextDrawSetProportional(CelularBG[idx], 1);
     TextDrawSetShadow(CelularBG[idx], 0);
@@ -112,7 +122,7 @@ stock CriarCelularGlobal()
     CelularBG[idx] = TextDrawCreate(578.0, 317.0, "VB  -  VIRTUAL BOOST");
     TextDrawLetterSize(CelularBG[idx], 0.10, 0.55);
     TextDrawAlignment(CelularBG[idx], 2);
-    TextDrawColor(CelularBG[idx], 0x888888FF);
+    TextDrawColor(CelularBG[idx], 0x65D9F5FF);
     TextDrawFont(CelularBG[idx], 1);
     TextDrawSetProportional(CelularBG[idx], 1);
     TextDrawSetShadow(CelularBG[idx], 0);
@@ -124,18 +134,63 @@ stock CriarCelularGlobal()
         new Float:x = 544.0 + (coluna * 34.0);
         new Float:y = 153.0 + (linha * 23.5);
 
-        CelularApp[i] = TextDrawCreate(x, y, CelularNomeApp[i]);
-        TextDrawLetterSize(CelularApp[i], 0.095, 0.62);
-        TextDrawTextSize(CelularApp[i], 18.0, 30.0);
+        CelularApp[i] = TextDrawCreate(x, y, CelularIconeApp[i]);
+        TextDrawLetterSize(CelularApp[i], 0.19, 0.95);
+        TextDrawTextSize(CelularApp[i], 22.0, 19.0);
         TextDrawAlignment(CelularApp[i], 2);
         TextDrawColor(CelularApp[i], 0xFFFFFFFF);
         TextDrawUseBox(CelularApp[i], 1);
         TextDrawBoxColor(CelularApp[i], CelularCorApp[i]);
-        TextDrawFont(CelularApp[i], 1);
+        TextDrawFont(CelularApp[i], 2);
         TextDrawSetProportional(CelularApp[i], 1);
         TextDrawSetShadow(CelularApp[i], 0);
         TextDrawSetSelectable(CelularApp[i], 1);
+
+        CelularLabel[i] = TextDrawCreate(x, y + 11.5, CelularNomeApp[i]);
+        TextDrawLetterSize(CelularLabel[i], 0.075, 0.42);
+        TextDrawAlignment(CelularLabel[i], 2);
+        TextDrawColor(CelularLabel[i], 0xEAF4FFFF);
+        TextDrawFont(CelularLabel[i], 1);
+        TextDrawSetProportional(CelularLabel[i], 1);
+        TextDrawSetShadow(CelularLabel[i], 0);
     }
+
+    // ==================== TELA DE BLOQUEIO ====================
+    CelularLock[0] = TextDrawCreate(578.0, 158.0, "VIRTUAL BOOST");
+    TextDrawLetterSize(CelularLock[0], 0.20, 1.0);
+    TextDrawAlignment(CelularLock[0], 2);
+    TextDrawColor(CelularLock[0], 0x65D9F5FF);
+    TextDrawFont(CelularLock[0], 2);
+    TextDrawSetProportional(CelularLock[0], 1);
+    TextDrawSetShadow(CelularLock[0], 0);
+
+    CelularLock[1] = TextDrawCreate(578.0, 185.0, "23:48");
+    TextDrawLetterSize(CelularLock[1], 0.55, 2.6);
+    TextDrawAlignment(CelularLock[1], 2);
+    TextDrawColor(CelularLock[1], 0xFFFFFFFF);
+    TextDrawFont(CelularLock[1], 2);
+    TextDrawSetProportional(CelularLock[1], 1);
+    TextDrawSetShadow(CelularLock[1], 0);
+
+    CelularLock[2] = TextDrawCreate(578.0, 220.0, "SEU MUNDO. SUA CONEXAO.");
+    TextDrawLetterSize(CelularLock[2], 0.105, 0.58);
+    TextDrawAlignment(CelularLock[2], 2);
+    TextDrawColor(CelularLock[2], 0xB8D7E8FF);
+    TextDrawFont(CelularLock[2], 1);
+    TextDrawSetProportional(CelularLock[2], 1);
+    TextDrawSetShadow(CelularLock[2], 0);
+
+    CelularLock[3] = TextDrawCreate(578.0, 270.0, "DESLIZE PARA DESBLOQUEAR");
+    TextDrawLetterSize(CelularLock[3], 0.105, 0.72);
+    TextDrawTextSize(CelularLock[3], 24.0, 100.0);
+    TextDrawAlignment(CelularLock[3], 2);
+    TextDrawColor(CelularLock[3], 0xFFFFFFFF);
+    TextDrawUseBox(CelularLock[3], 1);
+    TextDrawBoxColor(CelularLock[3], 0x167FA8FF);
+    TextDrawFont(CelularLock[3], 2);
+    TextDrawSetProportional(CelularLock[3], 1);
+    TextDrawSetShadow(CelularLock[3], 0);
+    TextDrawSetSelectable(CelularLock[3], 1);
 
     // ==================== NUBANK ====================
     idx = 0;
@@ -420,16 +475,19 @@ stock CriarCelularGlobal()
 	for(new i = 0; i < 7; i++) TextDrawHideForPlayer(playerid, WhatsAppBG[i]);
 	PlayerTextDrawHide(playerid, WhatsUltimaMsgTD[playerid]);
 	WhatsCelularAberto[playerid] = false;
-	for(new i = 0; i < 6; i++) TextDrawShowForPlayer(playerid, CelularBG[i]);
-	for(new i = 0; i < 18; i++) TextDrawShowForPlayer(playerid, CelularApp[i]);
-	CelularAberto[playerid] = true;
+	for(new i = 0; i < 2; i++) TextDrawShowForPlayer(playerid, CelularBG[i]);
+    for(new i = 2; i < 6; i++) TextDrawHideForPlayer(playerid, CelularBG[i]);
+    for(new i = 0; i < 18; i++) { TextDrawHideForPlayer(playerid, CelularApp[i]); TextDrawHideForPlayer(playerid, CelularLabel[i]); }
+    for(new i = 0; i < 4; i++) TextDrawShowForPlayer(playerid, CelularLock[i]);
+    CelularTelaBloqueio[playerid] = true;
+    CelularAberto[playerid] = true;
 	SelectTextDraw(playerid, 0x25D366FF);
 	return 1;
 	}
 	// ==================== CONTROLE WHATSAPP ====================
 	stock AbrirAppWhatsAppCelular(playerid)
 	{
-	for(new i = 0; i < 18; i++) TextDrawHideForPlayer(playerid, CelularApp[i]);
+	for(new i = 0; i < 18; i++) { TextDrawHideForPlayer(playerid, CelularApp[i]); TextDrawHideForPlayer(playerid, CelularLabel[i]); }
 	for(new i = 2; i < 6; i++) TextDrawHideForPlayer(playerid, CelularBG[i]);
 	AtualizarTelaFeedWhatsApp(playerid);
 	for(new i = 0; i < 7; i++) TextDrawShowForPlayer(playerid, WhatsAppBG[i]);
@@ -444,7 +502,7 @@ stock CriarCelularGlobal()
 	PlayerTextDrawHide(playerid, WhatsUltimaMsgTD[playerid]);
 	WhatsCelularAberto[playerid] = false;
 	for(new i = 2; i < 6; i++) TextDrawShowForPlayer(playerid, CelularBG[i]);
-	for(new i = 0; i < 18; i++) TextDrawShowForPlayer(playerid, CelularApp[i]);
+	for(new i = 0; i < 18; i++) { TextDrawShowForPlayer(playerid, CelularApp[i]); TextDrawShowForPlayer(playerid, CelularLabel[i]); }
 	return 1;
 	}
 	stock AdicionarMensagemChatWhats(playerid, outroId, const outroNome[], bool:fuiEuQueEnviei, const mensagem[])
@@ -540,7 +598,7 @@ stock CriarCelularGlobal()
 	// ==================== CONTROLE NUBANK & CNH ====================
 	stock AbrirAppNubankCelular(playerid, saldo)
 	{
-	for(new i = 0; i < 18; i++) TextDrawHideForPlayer(playerid, CelularApp[i]);
+	for(new i = 0; i < 18; i++) { TextDrawHideForPlayer(playerid, CelularApp[i]); TextDrawHideForPlayer(playerid, CelularLabel[i]); }
 	for(new i = 2; i < 6; i++) TextDrawHideForPlayer(playerid, CelularBG[i]);
 	new str[32];
 	format(str, sizeof(str), "R$ %d", saldo);
@@ -557,12 +615,12 @@ stock CriarCelularGlobal()
 	PlayerTextDrawHide(playerid, NubankSaldoTD[playerid]);
 	NubankCelularAberto[playerid] = false;
 	for(new i = 2; i < 6; i++) TextDrawShowForPlayer(playerid, CelularBG[i]);
-	for(new i = 0; i < 18; i++) TextDrawShowForPlayer(playerid, CelularApp[i]);
+	for(new i = 0; i < 18; i++) { TextDrawShowForPlayer(playerid, CelularApp[i]); TextDrawShowForPlayer(playerid, CelularLabel[i]); }
 	return 1;
 	}
 	stock AbrirAppCNHCelular(playerid, car, moto, cam, fly, boat, gun, vCar, vMoto, vCam, vFly, vBoat)
 	{
-	for(new i = 0; i < 18; i++) TextDrawHideForPlayer(playerid, CelularApp[i]);
+	for(new i = 0; i < 18; i++) { TextDrawHideForPlayer(playerid, CelularApp[i]); TextDrawHideForPlayer(playerid, CelularLabel[i]); }
 	for(new i = 2; i < 6; i++) TextDrawHideForPlayer(playerid, CelularBG[i]);
 	new str[256];
 	format(str, sizeof(str),
@@ -587,7 +645,7 @@ stock CriarCelularGlobal()
 	PlayerTextDrawHide(playerid, CnhDadosTD[playerid]);
 	CnhCelularAberto[playerid] = false;
 	for(new i = 2; i < 6; i++) TextDrawShowForPlayer(playerid, CelularBG[i]);
-	for(new i = 0; i < 18; i++) TextDrawShowForPlayer(playerid, CelularApp[i]);
+	for(new i = 0; i < 18; i++) { TextDrawShowForPlayer(playerid, CelularApp[i]); TextDrawShowForPlayer(playerid, CelularLabel[i]); }
 	return 1;
 	}
 	stock EsconderCelularVB(playerid)
@@ -599,7 +657,8 @@ stock CriarCelularGlobal()
 	WhatsCelularAberto[playerid] = false;
 	CancelSelectTextDraw(playerid);
 	for(new i = 0; i < 6; i++) TextDrawHideForPlayer(playerid, CelularBG[i]);
-	for(new i = 0; i < 18; i++) TextDrawHideForPlayer(playerid, CelularApp[i]);
+    for(new i = 0; i < 4; i++) TextDrawHideForPlayer(playerid, CelularLock[i]);
+	for(new i = 0; i < 18; i++) { TextDrawHideForPlayer(playerid, CelularApp[i]); TextDrawHideForPlayer(playerid, CelularLabel[i]); }
 	for(new i = 0; i < 7; i++) TextDrawHideForPlayer(playerid, NubankAppBG[i]);
 	PlayerTextDrawHide(playerid, NubankSaldoTD[playerid]);
 	for(new i = 0; i < 6; i++) TextDrawHideForPlayer(playerid, CnhAppBG[i]);
@@ -678,7 +737,8 @@ stock CriarCelularGlobal()
 	if(CelularCriadoGlobal)
 	{
 	for(new i = 0; i < 6; i++) TextDrawDestroy(CelularBG[i]);
-	for(new i = 0; i < 18; i++) TextDrawDestroy(CelularApp[i]);
+	for(new i = 0; i < 18; i++) { TextDrawDestroy(CelularApp[i]); TextDrawDestroy(CelularLabel[i]); }
+	for(new i = 0; i < 4; i++) TextDrawDestroy(CelularLock[i]);
 	for(new i = 0; i < 7; i++) TextDrawDestroy(NubankAppBG[i]);
 	for(new i = 0; i < 6; i++) TextDrawDestroy(CnhAppBG[i]);
 	for(new i = 0; i < 7; i++) TextDrawDestroy(WhatsAppBG[i]);
@@ -718,10 +778,22 @@ stock CriarCelularGlobal()
 	{
 	if(!CelularAberto[playerid]) return 0;
 	if(clickedid == Text:INVALID_TEXT_DRAW)
-	{
-	EsconderCelularVB(playerid);
-	return 1;
-	}
+    {
+        EsconderCelularVB(playerid);
+        return 1;
+    }
+    if(CelularTelaBloqueio[playerid])
+    {
+        if(clickedid == CelularLock[3])
+        {
+            for(new l = 0; l < 4; l++) TextDrawHideForPlayer(playerid, CelularLock[l]);
+            for(new b = 2; b < 6; b++) TextDrawShowForPlayer(playerid, CelularBG[b]);
+            for(new a = 0; a < 18; a++) { TextDrawShowForPlayer(playerid, CelularApp[a]); TextDrawShowForPlayer(playerid, CelularLabel[a]); }
+            CelularTelaBloqueio[playerid] = false;
+            SelectTextDraw(playerid, 0x25D366FF);
+        }
+        return 1;
+    }
 	if(NubankCelularAberto[playerid])
 	{
 	if(clickedid == NubankAppBG[5])
