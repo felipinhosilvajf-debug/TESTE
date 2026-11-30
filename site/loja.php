@@ -12,12 +12,9 @@ if ($dados === false) {
     exit;
 }
 if (empty($_SESSION['loja_csrf'])) $_SESSION['loja_csrf'] = bin2hex(random_bytes(32));
-$pacotes = [
-    5000 => 1.00,
-    10000 => 2.00,
-    15000 => 3.00,
-    20000 => 4.00,
-];
+$coinsMin = 5000;
+$coinsMax = 100000;
+$coinsStep = 5000;
 function hLoja($v) { return htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8'); }
 ?>
 <!DOCTYPE html>
@@ -55,6 +52,15 @@ body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 12% 12%,rgb
 .pack button{position:relative;width:100%;padding:13px;border:1px solid rgba(180,159,255,.4);border-radius:7px;background:linear-gradient(105deg,#713bd0,#397de5 55%,#20c8df);color:#fff;font-weight:900;letter-spacing:.7px;cursor:pointer;box-shadow:0 5px 18px rgba(83,82,219,.25);transition:.25s}
 .pack button:hover{filter:brightness(1.2);box-shadow:0 0 23px rgba(49,199,237,.42);transform:translateY(-2px)}
 .note{text-align:center;color:#819aaa;font-size:10px;line-height:1.7;margin:20px 0 0}.pack form{margin:0}
+.coin-selector{max-width:560px;margin:8px auto 13px;padding:26px;border:1px solid rgba(104,204,235,.28);border-radius:13px;background:linear-gradient(155deg,rgba(16,36,58,.9),rgba(8,21,36,.96));box-shadow:0 15px 35px rgba(0,0,0,.26),inset 0 0 35px rgba(60,177,220,.06)}
+.coin-total{text-align:center;margin-bottom:24px}.coin-total strong{display:block;font:900 clamp(42px,8vw,58px)/1 'Barlow Condensed';color:#8cefff;text-shadow:0 0 18px rgba(52,209,239,.3)}.coin-total span{display:block;margin-top:7px;color:#a9c1d0;font-size:10px;font-weight:800;letter-spacing:2px}
+.range-label,.coin-price{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#a9c1d0;font-size:11px}.range-label strong{color:#8cefff;font-size:10px;letter-spacing:.5px}
+.coin-range{display:block;width:100%;margin:22px 0 8px;accent-color:#35cce8;cursor:pointer}
+.range-limits{display:flex;justify-content:space-between;color:#819aaa;font-size:10px}
+.coin-price{margin:25px 0 17px;padding:15px 0;border-top:1px solid rgba(125,153,190,.2);border-bottom:1px solid rgba(125,153,190,.2)}.coin-price strong{font:800 30px 'Barlow Condensed';color:#fff}
+.coin-selector form{margin:0}.coin-selector button{width:100%;padding:14px;border:1px solid rgba(180,159,255,.4);border-radius:7px;background:linear-gradient(105deg,#713bd0,#397de5 55%,#20c8df);color:#fff;font-weight:900;letter-spacing:.7px;cursor:pointer;box-shadow:0 5px 18px rgba(83,82,219,.25);transition:.25s}.coin-selector button:hover{filter:brightness(1.2);box-shadow:0 0 23px rgba(49,199,237,.42);transform:translateY(-2px)}
+.coin-rate{text-align:center;margin:14px 0 0;color:#819aaa;font-size:10px}
+@media(max-width:650px){.coin-selector{padding:21px 16px}}
 .coming-soon{min-height:225px;display:grid;place-items:center;text-align:center;padding:30px;border:1px dashed rgba(126,164,206,.3);border-radius:12px;background:linear-gradient(145deg,rgba(26,38,64,.58),rgba(10,22,38,.7)),url('/img/back.png') center/cover}
 .coming-soon .soon-icon{font-size:34px;filter:drop-shadow(0 0 14px rgba(67,206,239,.45))}.coming-soon h3{margin:9px 0 5px;font:800 25px 'Barlow Condensed';text-transform:uppercase}.coming-soon p{max-width:470px;margin:0;color:#91a9ba;font-size:11px;line-height:1.7}.soon-label{display:inline-block;margin-top:14px;padding:7px 12px;border:1px solid rgba(146,120,235,.4);border-radius:30px;color:#bba8ff;font-size:8px;font-weight:800;letter-spacing:1.5px}
 @keyframes cardFloat{0%,100%{transform:translateY(0) rotateX(0)}50%{transform:translateY(-5px) rotateX(1deg)}}
@@ -82,18 +88,18 @@ body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 12% 12%,rgb
 </nav>
 <div class="category-content" id="category-coins">
 <div class="category-title"><div><h2>Pacotes de Coins</h2><p>Escolha a quantidade ideal e apoie o desenvolvimento da cidade.</p></div></div>
-<div class="grid">
-<?php foreach ($pacotes as $coins => $valor): ?>
-<article class="pack">
-<strong><?= number_format($coins, 0, ',', '.') ?></strong><small>COINS</small>
-<div class="price">R$ <?= number_format($valor, 2, ',', '.') ?></div>
+<div class="coin-selector">
+<div class="coin-total"><strong id="coinAmount">5.000</strong><span>COINS</span></div>
+<label class="range-label" for="coinRange"><span>Quantidade desejada</span><strong>5.000 a 100.000</strong></label>
+<input id="coinRange" class="coin-range" type="range" min="<?= $coinsMin ?>" max="<?= $coinsMax ?>" step="<?= $coinsStep ?>" value="<?= $coinsMin ?>">
+<div class="range-limits"><span>5.000</span><span>100.000</span></div>
+<div class="coin-price"><span>Valor total</span><strong id="coinPrice">R$ 2,00</strong></div>
 <form method="post" action="criar_pagamento.php">
 <input type="hidden" name="csrf" value="<?= hLoja($_SESSION['loja_csrf']) ?>">
-<input type="hidden" name="pacote" value="<?= (int)$coins ?>">
+<input type="hidden" name="pacote" id="coinPackage" value="<?= $coinsMin ?>">
 <button type="submit">APOIAR AGORA ↗</button>
 </form>
-</article>
-<?php endforeach; ?>
+<p class="coin-rate">Cada 5.000 Coins custam R$ 2,00.</p>
 </div>
 </div>
 <div class="category-content" id="category-organizacoes" hidden>
@@ -121,6 +127,22 @@ body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 12% 12%,rgb
   });
  });
 })();
+ const range=document.getElementById('coinRange');
+ if(range){
+  const amount=document.getElementById('coinAmount');
+  const price=document.getElementById('coinPrice');
+  const hidden=document.getElementById('coinPackage');
+  const formatCoins=value=>Number(value).toLocaleString('pt-BR');
+  const formatBRL=value=>value.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+  const updateCoins=()=>{
+   const coins=Number(range.value);
+   amount.textContent=formatCoins(coins);
+   price.textContent=formatBRL((coins/5000)*2);
+   hidden.value=String(coins);
+  };
+  range.addEventListener('input',updateCoins);
+  updateCoins();
+ }
 </script>
 <p class="note">Pagamento processado em ambiente seguro do Mercado Pago. O resgate é feito no servidor.</p>
 </main><script src="visual.js?v=1" defer></script>
