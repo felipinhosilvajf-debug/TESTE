@@ -11,25 +11,18 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !hash_equals($_SESSION['loja_csrf']
     exit('Solicitação inválida.');
 }
 $nick = mpSafeNick($_SESSION['jogador_nick']);
-$pacotes = [
-    5000 => 2.00,
-    10000 => 4.00,
-    15000 => 6.00,
-    20000 => 8.00,
-    30000 => 12.00,
-];
-$coins = (int)($_POST['pacote'] ?? 0);
-if (!isset($pacotes[$coins])) {
+$coins = filter_var($_POST['pacote'] ?? null, FILTER_VALIDATE_INT);
+if ($coins === false || $coins < 5000 || $coins > 100000 || $coins % 5000 !== 0) {
     http_response_code(400);
-    exit('Pacote inválido.');
+    exit('Quantidade de Coins inválida.');
 }
+$amount = ($coins / 5000) * 2.00;
 try {
     $config = mpConfig();
     mpEnsureDir($config['private_dir']);
     mpEnsureDir(rtrim($config['private_dir'], '\\/') . DIRECTORY_SEPARATOR . 'orders');
 
     $reference = bin2hex(random_bytes(16));
-    $amount = $pacotes[$coins];
     $order = [
         'reference' => $reference,
         'nick' => $nick,
