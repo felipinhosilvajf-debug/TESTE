@@ -9,7 +9,7 @@
 #define STR_NOME 64
 #define STR_FMT 128
 
-#define MAX_GLOBAL_TD 44
+#define MAX_GLOBAL_TD 60
 #define MAX_PLAYER_TD 27
 
 new Text:FichaGlobal[MAX_GLOBAL_TD];
@@ -232,7 +232,7 @@ stock CriarTextDrawsGlobais()
 	TextDrawLetterSize(G_TD(0), 0.600000, 40.200000);
     TextDrawTextSize(G_TD(0), 552.000000, 0.000000);
     TextDrawUseBox(G_TD(0), 1);
-    TextDrawBoxColor(G_TD(0), 0x0A131AF7);
+    TextDrawBoxColor(G_TD(0), 0x252D35F5);
 
 
     G_TD(1) = TextDrawCreate(100.000000, 69.000000, "REGISTRO MUNICIPAL  -  DOCUMENTO OFICIAL");
@@ -257,7 +257,7 @@ stock CriarTextDrawsGlobais()
     TextDrawAlignment(G_TD(4), 2);
     TextDrawColor(G_TD(4), 0xF87171FF);
     TextDrawUseBox(G_TD(4), 1);
-    TextDrawBoxColor(G_TD(4), 0x1E293BFF);
+    TextDrawBoxColor(G_TD(4), 0x3A444DFF);
     TextDrawSetSelectable(G_TD(4), 1);
 
     G_TD(5) = TextDrawCreate(99.000000, 105.000000, "_");
@@ -265,7 +265,7 @@ stock CriarTextDrawsGlobais()
     TextDrawLetterSize(G_TD(5), 0.600000, 8.200000);
     TextDrawTextSize(G_TD(5), 541.000000, 0.000000);
     TextDrawUseBox(G_TD(5), 1);
-    TextDrawBoxColor(G_TD(5), 0x111E29FF);
+    TextDrawBoxColor(G_TD(5), 0x303A43FF);
 
     G_TD(6) = TextDrawCreate(425.000000, 106.000000, "BR");
     TextDrawFont(G_TD(6), 2);
@@ -278,7 +278,7 @@ stock CriarTextDrawsGlobais()
     TextDrawAlignment(G_TD(7), 2);
     TextDrawColor(G_TD(7), 0x22D3EEFF);
     TextDrawUseBox(G_TD(7), 1);
-    TextDrawBoxColor(G_TD(7), 0x0B151EFF);
+    TextDrawBoxColor(G_TD(7), 0x303A43FF);
     TextDrawTextSize(G_TD(7), 0.000000, 58.000000);
 
     G_TD(8) = TextDrawCreate(162.000000, 109.000000, "NOME COMPLETO / IDENTIFICACAO");
@@ -301,7 +301,7 @@ stock CriarTextDrawsGlobais()
     TextDrawLetterSize(G_TD(15), 0.600000, 3.400000);
     TextDrawTextSize(G_TD(15), 242.000000, 0.000000);
     TextDrawUseBox(G_TD(15), 1);
-    TextDrawBoxColor(G_TD(15), 0x111E29FF);
+    TextDrawBoxColor(G_TD(15), 0x303A43FF);
 
     G_TD(16) = TextDrawCreate(106.000000, 188.000000, "DINHEIRO EM MAOS (CARTEIRA)");
     TextDrawFont(G_TD(16), 1);
@@ -313,7 +313,7 @@ stock CriarTextDrawsGlobais()
     TextDrawLetterSize(G_TD(17), 0.600000, 3.400000);
     TextDrawTextSize(G_TD(17), 392.000000, 0.000000);
     TextDrawUseBox(G_TD(17), 1);
-    TextDrawBoxColor(G_TD(17), 0x111E29FF);
+    TextDrawBoxColor(G_TD(17), 0x303A43FF);
 
     G_TD(18) = TextDrawCreate(255.000000, 188.000000, "SALDO BANCARIO");
     TextDrawFont(G_TD(18), 1);
@@ -324,7 +324,7 @@ stock CriarTextDrawsGlobais()
 	TextDrawLetterSize(G_TD(19), 0.600000, 3.400000);
 	TextDrawTextSize(G_TD(19), 541.000000, 0.000000);
 	TextDrawUseBox(G_TD(19), 1);
-	TextDrawBoxColor(G_TD(19), 0x111E29FF);
+	TextDrawBoxColor(G_TD(19), 0x303A43FF);
 	G_TD(20) = TextDrawCreate(405.000000, 188.000000, "VIP - MOEDAS - CAIXAS RS");
 	TextDrawFont(G_TD(20), 1);
 	TextDrawLetterSize(G_TD(20), 0.145000, 0.680000);
@@ -334,7 +334,7 @@ stock CriarTextDrawsGlobais()
 	TextDrawLetterSize(G_TD(21), 0.600000, 22.500000);
 	TextDrawTextSize(G_TD(21), 317.000000, 0.000000);
 	TextDrawUseBox(G_TD(21), 1);
-	TextDrawBoxColor(G_TD(21), 0x111E29FF);
+	TextDrawBoxColor(G_TD(21), 0x303A43FF);
 	G_TD(22) = TextDrawCreate(106.000000, 226.000000, "CARREIRA & FICHA CIVIL");
 	TextDrawFont(G_TD(22), 2);
 	TextDrawLetterSize(G_TD(22), 0.200000, 0.900000);
@@ -364,11 +364,11 @@ stock CriarTextDrawsGlobais()
 	TextDrawLetterSize(G_TD(33), 0.600000, 22.500000);
 	TextDrawTextSize(G_TD(33), 541.000000, 0.000000);
 	TextDrawUseBox(G_TD(33), 1);
-	TextDrawBoxColor(G_TD(33), 0x111E29FF);
+	TextDrawBoxColor(G_TD(33), 0x303A43FF);
 	G_TD(34) = TextDrawCreate(330.000000, 226.000000, "HABILITACAO (CNH - DETRAN)");
 	TextDrawFont(G_TD(34), 2);
 	TextDrawLetterSize(G_TD(34), 0.200000, 0.900000);
-	TextDrawColor(G_TD(34), 0x10B981FF);
+	TextDrawColor(G_TD(34), 0x22D3EEFF);
 	G_TD(35) = TextDrawCreate(330.000000, 244.000000, "Categorias:");
 	G_TD(36) = TextDrawCreate(330.000000, 262.000000, "Especial / Porte:");
 	G_TD(37) = TextDrawCreate(330.000000, 280.000000, "Validade / Pontos:");
@@ -396,7 +396,24 @@ stock CriarTextDrawsGlobais()
 	TextDrawFont(G_TD(43), 1);
 	TextDrawLetterSize(G_TD(43), 0.145000, 0.680000);
 	TextDrawAlignment(G_TD(43), 2);
-	TextDrawColor(G_TD(43), 0x475569FF);
+	TextDrawColor(G_TD(43), 0x9AA8B5FF);
+	// Divisorias discretas entre as informacoes de cada painel.
+	new Float:linhaY[] = {258.0, 276.0, 294.0, 312.0, 330.0, 348.0, 366.0, 384.0};
+	for(new k = 0; k < sizeof(linhaY); k++)
+	{
+		G_TD(44 + k) = TextDrawCreate(106.000000, linhaY[k], "_");
+		TextDrawFont(G_TD(44 + k), 1);
+		TextDrawLetterSize(G_TD(44 + k), 0.000000, 0.025000);
+		TextDrawTextSize(G_TD(44 + k), 310.000000, 0.000000);
+		TextDrawUseBox(G_TD(44 + k), 1);
+		TextDrawBoxColor(G_TD(44 + k), 0x53616D99);
+		G_TD(52 + k) = TextDrawCreate(330.000000, linhaY[k], "_");
+		TextDrawFont(G_TD(52 + k), 1);
+		TextDrawLetterSize(G_TD(52 + k), 0.000000, 0.025000);
+		TextDrawTextSize(G_TD(52 + k), 534.000000, 0.000000);
+		TextDrawUseBox(G_TD(52 + k), 1);
+		TextDrawBoxColor(G_TD(52 + k), 0x53616D99);
+	}
 	for(new i = 0; i < MAX_GLOBAL_TD; i++)
 	{
 	TextDrawSetOutline(G_TD(i), 0);
@@ -426,8 +443,8 @@ stock CriarTextDrawsGlobais()
 	PlayerTextDrawLetterSize(playerid, P_TD(0), 0.600000, 2.000000);
 	PlayerTextDrawTextSize(playerid, P_TD(0), 48.000000, 64.000000);
 	PlayerTextDrawUseBox(playerid, P_TD(0), 1);
-	PlayerTextDrawBoxColor(playerid, P_TD(0), 0x091118FF);
-	PlayerTextDrawBackgroundColor(playerid, P_TD(0), 0x091118FF);
+	PlayerTextDrawBoxColor(playerid, P_TD(0), 0x303A43FF);
+	PlayerTextDrawBackgroundColor(playerid, P_TD(0), 0x303A43FF);
 	PlayerTextDrawColor(playerid, P_TD(0), 0xFFFFFFFF);
 	PlayerTextDrawSetPreviewModel(playerid, P_TD(0), 73);
 	PlayerTextDrawSetPreviewRot(playerid, P_TD(0), -16.000000, 0.000000, 0.000000, 0.950000);
