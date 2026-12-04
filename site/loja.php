@@ -93,7 +93,7 @@ body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 12% 12%,rgb
 <div class="coin-selector">
 <div class="coin-total"><strong id="coinAmount">5.000</strong><span>COINS</span></div>
 <label class="range-label" for="coinRange"><span>Quantidade desejada</span><strong>5.000 a 250.000</strong></label>
-<input id="coinRange" class="coin-range" type="range" min="<?= $coinsMin ?>" max="<?= $coinsMax ?>" step="<?= $coinsStep ?>" value="<?= $coinsMin ?>">
+<input id="coinRange" class="coin-range" type="range" min="<?= $coinsMin ?>" max="<?= $coinsMax ?>" step="<?= $coinsStep ?>" value="<?= $coinsMin ?>" data-discount-start="<?= $coinsDiscountStart ?>" data-discount-rate="<?= $coinsDiscount ?>">
 <div class="range-limits"><span>5.000</span><span>250.000</span></div>
 <div class="coin-presets" aria-label="Atalhos de quantidade"><button class="coin-preset" type="button" data-coins="50000">50 MIL</button><button class="coin-preset" type="button" data-coins="100000">100 MIL</button><button class="coin-preset" type="button" data-coins="150000">150 MIL</button><button class="coin-preset" type="button" data-coins="200000">200 MIL</button><button class="coin-preset" type="button" data-coins="250000">250 MIL</button></div>
 <div class="coin-price"><span>Valor total</span><div class="price-values"><del class="old-price" id="coinOldPrice" hidden>R$ 2,00</del><strong class="new-price" id="coinPrice">R$ 2,00</strong><span class="discount-badge" id="coinDiscount" hidden>−10% OFF</span></div></div>
@@ -147,8 +147,10 @@ body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 12% 12%,rgb
   const updateCoins=()=>{
    const coins=Number(range.value);
    const original=(coins/5000)*2;
-   const discounted=coins>=50000;
-   const finalPrice=discounted?original*0.90:original;
+   const discountStart=Number(range.dataset.discountStart||50000);
+   const discountRate=Number(range.dataset.discountRate||0.10);
+   const discounted=coins>=discountStart;
+   const finalPrice=discounted?original*(1-discountRate):original;
    amount.textContent=formatCoins(coins);
    price.textContent=formatBRL(finalPrice);
    hidden.value=String(coins);
