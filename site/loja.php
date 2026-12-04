@@ -13,7 +13,9 @@ if ($dados === false) {
 }
 if (empty($_SESSION['loja_csrf'])) $_SESSION['loja_csrf'] = bin2hex(random_bytes(32));
 $coinsMin = 5000;
-$coinsMax = 100000;
+$coinsMax = 250000;
+$coinsDiscountStart = 50000;
+$coinsDiscount = 0.10;
 $coinsStep = 5000;
 function hLoja($v) { return htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8'); }
 ?>
@@ -57,7 +59,7 @@ body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 12% 12%,rgb
 .range-label,.coin-price{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#a9c1d0;font-size:11px}.range-label strong{color:#8cefff;font-size:10px;letter-spacing:.5px}
 .coin-range{display:block;width:100%;margin:22px 0 8px;accent-color:#35cce8;cursor:pointer}
 .range-limits{display:flex;justify-content:space-between;color:#819aaa;font-size:10px}
-.coin-price{margin:25px 0 17px;padding:15px 0;border-top:1px solid rgba(125,153,190,.2);border-bottom:1px solid rgba(125,153,190,.2)}.coin-price strong{font:800 30px 'Barlow Condensed';color:#fff}
+.coin-price{margin:20px 0 15px;padding:15px 0;border-top:1px solid rgba(125,153,190,.2);border-bottom:1px solid rgba(125,153,190,.2)}.coin-price strong{font:800 30px 'Barlow Condensed';color:#fff}.price-values{display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap;justify-content:flex-end}.old-price{color:#8096a8;font:700 17px 'Barlow Condensed';text-decoration:line-through;text-decoration-color:#ff718c;text-decoration-thickness:2px;animation:priceStrike .45s ease both}.new-price{color:#8cefff!important;text-shadow:0 0 14px rgba(52,209,239,.25)}.discount-badge{display:inline-flex;align-items:center;padding:6px 9px;border:1px solid rgba(77,225,170,.35);border-radius:30px;background:rgba(35,190,135,.12);color:#71edbd;font-size:9px;font-weight:900;letter-spacing:.6px;animation:discountPop .35s ease both}.discount-info{display:none;margin:-5px 0 16px;padding:10px 12px;border:1px solid rgba(77,225,170,.2);border-radius:8px;background:rgba(35,190,135,.07);color:#a8c9c0;font-size:10px;line-height:1.6}.discount-info.visible{display:block;animation:panelIn .25s ease both}.coin-presets{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:15px 0 5px}.coin-preset{padding:9px 4px;border:1px solid rgba(125,153,190,.22);border-radius:7px;background:rgba(25,43,65,.7);color:#a9c1d0;font-size:10px;font-weight:800;cursor:pointer;transition:.2s}.coin-preset:hover,.coin-preset.active{border-color:#48d8ef;background:rgba(38,174,205,.15);color:#fff;transform:translateY(-2px)}.coin-benefit{display:flex;align-items:center;gap:9px;margin:17px 0 0;padding:11px 12px;border-radius:8px;background:rgba(72,216,239,.07);color:#9eb9c8;font-size:10px;line-height:1.5}.coin-benefit b{color:#8cefff}.coin-benefit-icon{font-size:18px}@keyframes priceStrike{from{opacity:0;transform:translateY(5px);clip-path:inset(0 100% 0 0)}to{opacity:1;transform:translateY(0);clip-path:inset(0 0 0 0)}}@keyframes discountPop{0%{opacity:0;transform:scale(.8)}70%{transform:scale(1.08)}100%{opacity:1;transform:scale(1)}}
 .coin-selector form{margin:0}.coin-selector button{width:100%;padding:14px;border:1px solid rgba(180,159,255,.4);border-radius:7px;background:linear-gradient(105deg,#713bd0,#397de5 55%,#20c8df);color:#fff;font-weight:900;letter-spacing:.7px;cursor:pointer;box-shadow:0 5px 18px rgba(83,82,219,.25);transition:.25s}.coin-selector button:hover{filter:brightness(1.2);box-shadow:0 0 23px rgba(49,199,237,.42);transform:translateY(-2px)}
 .coin-rate{text-align:center;margin:14px 0 0;color:#819aaa;font-size:10px}
 @media(max-width:650px){.coin-selector{padding:21px 16px}}
@@ -90,16 +92,19 @@ body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 12% 12%,rgb
 <div class="category-title"><div><h2>Pacotes de Coins</h2><p>Escolha a quantidade ideal e apoie o desenvolvimento da cidade.</p></div></div>
 <div class="coin-selector">
 <div class="coin-total"><strong id="coinAmount">5.000</strong><span>COINS</span></div>
-<label class="range-label" for="coinRange"><span>Quantidade desejada</span><strong>5.000 a 100.000</strong></label>
+<label class="range-label" for="coinRange"><span>Quantidade desejada</span><strong>5.000 a 250.000</strong></label>
 <input id="coinRange" class="coin-range" type="range" min="<?= $coinsMin ?>" max="<?= $coinsMax ?>" step="<?= $coinsStep ?>" value="<?= $coinsMin ?>">
-<div class="range-limits"><span>5.000</span><span>100.000</span></div>
-<div class="coin-price"><span>Valor total</span><strong id="coinPrice">R$ 2,00</strong></div>
+<div class="range-limits"><span>5.000</span><span>250.000</span></div>
+<div class="coin-presets" aria-label="Atalhos de quantidade"><button class="coin-preset" type="button" data-coins="50000">50 MIL</button><button class="coin-preset" type="button" data-coins="100000">100 MIL</button><button class="coin-preset" type="button" data-coins="150000">150 MIL</button><button class="coin-preset" type="button" data-coins="200000">200 MIL</button><button class="coin-preset" type="button" data-coins="250000">250 MIL</button></div>
+<div class="coin-price"><span>Valor total</span><div class="price-values"><del class="old-price" id="coinOldPrice" hidden>R$ 2,00</del><strong class="new-price" id="coinPrice">R$ 2,00</strong><span class="discount-badge" id="coinDiscount" hidden>−10% OFF</span></div></div>
+<div class="discount-info" id="discountInfo" aria-live="polite">🎉 Desconto de 10% aplicado! Você economiza <b id="coinSavings">R$ 0,00</b> neste pacote.</div>
 <form method="post" action="criar_pagamento.php">
 <input type="hidden" name="csrf" value="<?= hLoja($_SESSION['loja_csrf']) ?>">
 <input type="hidden" name="pacote" id="coinPackage" value="<?= $coinsMin ?>">
 <button type="submit">APOIAR AGORA ↗</button>
 </form>
-<p class="coin-rate">Cada 5.000 Coins custam R$ 2,00.</p>
+<div class="coin-benefit"><span class="coin-benefit-icon">✦</span><span><b>Vantagem progressiva:</b> a partir de 50.000 Coins, você recebe automaticamente 10% de desconto. Quanto maior o pacote, maior sua economia!</span></div>
+<p class="coin-rate">Preço base: R$ 2,00 a cada 5.000 Coins · desconto aplicado automaticamente no pagamento.</p>
 </div>
 </div>
 <div class="category-content" id="category-organizacoes" hidden>
@@ -131,16 +136,30 @@ body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 12% 12%,rgb
  if(range){
   const amount=document.getElementById('coinAmount');
   const price=document.getElementById('coinPrice');
+  const oldPrice=document.getElementById('coinOldPrice');
+  const discountBadge=document.getElementById('coinDiscount');
+  const discountInfo=document.getElementById('discountInfo');
+  const savings=document.getElementById('coinSavings');
   const hidden=document.getElementById('coinPackage');
+  const presets=document.querySelectorAll('.coin-preset');
   const formatCoins=value=>Number(value).toLocaleString('pt-BR');
   const formatBRL=value=>value.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
   const updateCoins=()=>{
    const coins=Number(range.value);
+   const original=(coins/5000)*2;
+   const discounted=coins>=50000;
+   const finalPrice=discounted?original*0.90:original;
    amount.textContent=formatCoins(coins);
-   price.textContent=formatBRL((coins/5000)*2);
+   price.textContent=formatBRL(finalPrice);
    hidden.value=String(coins);
+   oldPrice.hidden=!discounted;
+   discountBadge.hidden=!discounted;
+   discountInfo.classList.toggle('visible',discounted);
+   if(discounted){oldPrice.textContent=formatBRL(original);savings.textContent=formatBRL(original-finalPrice);}
+   presets.forEach(button=>{const active=Number(button.dataset.coins)===coins;button.classList.toggle('active',active);button.setAttribute('aria-pressed',active?'true':'false');});
   };
   range.addEventListener('input',updateCoins);
+  presets.forEach(button=>button.addEventListener('click',()=>{range.value=button.dataset.coins;updateCoins();}));
   updateCoins();
  }
 </script>
