@@ -21,12 +21,12 @@ function hLoja($v) { return htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8'); }
 
 $organizacoes = [
   1=>'Polícia Militar', 2=>'BOPE', 3=>'Exército', 4=>'SAMU',
-  5=>'Los Aztecas', 6=>'Taliban', 7=>'Prefeitura', 8=>'Rede Globo',
-  9=>'Taxistas', 10=>'PCC', 11=>'ROTA', 12=>'GATE',
-  13=>'DETRAN', 14=>'Groove Street', 15=>'Al-Qaeda', 16=>'Polícia Civil',
-  17=>'Ballas', 18=>'Vagos', 19=>'Máfia Yakuza', 20=>'Sons of Anarchy',
-  21=>'Máfia Cosa Nostra', 22=>'Comando Vermelho', 23=>'Mayans',
-  24=>'Polícia Federal', 25=>'Triads', 26=>'Organização 26'
+  5=>'Los Aztecas', 6=>'Taliban', 7=>'Prefeitura', 8=>'Organização 8 (confirmar)',
+  9=>'Rede Globo', 10=>'Taxistas', 11=>'PCC', 12=>'ROTA', 13=>'GATE',
+  14=>'DETRAN', 15=>'Groove Street', 16=>'Al-Qaeda', 17=>'Polícia Civil',
+  18=>'Ballas', 19=>'Vagos', 20=>'Máfia Yakuza', 21=>'Sons of Anarchy',
+  22=>'Máfia Cosa Nostra', 23=>'Comando Vermelho', 24=>'Mayans',
+  25=>'Polícia Federal', 26=>'Triads'
 ];
 // O status é lido diretamente dos arquivos persistidos dos jogadores.
 function carregarLiderancasLoja(array $organizacoes): array {
@@ -210,97 +210,97 @@ body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 12% 12%,rgb
  <div class="org-price"><small>VALOR PARA ASSUMIR</small>R$ 50,00</div>
  <button class="org-action" type="button" disabled><?= isset($organizacoesOcupadas[7]) ? 'NÃO DISPONÍVEL' : 'PAGAMENTO EM INTEGRAÇÃO' ?></button></div></article><article class="org-card <?= isset($organizacoesOcupadas[8]) ? 'is-occupied' : '' ?>" style="--org-accent:#77d8ed">
  <div class="org-art"><span class="org-symbol" aria-hidden="true">📺</span></div>
- <div class="org-info"><span class="org-id">ORGANIZAÇÃO #08</span><h3>Rede Globo</h3>
+ <div class="org-info"><span class="org-id">ORGANIZAÇÃO #08</span><h3>Organização 8 (confirmar)</h3>
  <span class="org-status"><?= isset($organizacoesOcupadas[8]) ? 'LIDERANÇA OCUPADA' : 'VAGA DISPONÍVEL' ?></span>
  <div class="org-price"><small>VALOR PARA ASSUMIR</small>R$ 50,00</div>
  <button class="org-action" type="button" disabled><?= isset($organizacoesOcupadas[8]) ? 'NÃO DISPONÍVEL' : 'PAGAMENTO EM INTEGRAÇÃO' ?></button></div></article><article class="org-card <?= isset($organizacoesOcupadas[9]) ? 'is-occupied' : '' ?>" style="--org-accent:#f5cf55">
  <div class="org-art"><span class="org-symbol" aria-hidden="true">🚕</span></div>
- <div class="org-info"><span class="org-id">ORGANIZAÇÃO #09</span><h3>Taxistas</h3>
+ <div class="org-info"><span class="org-id">ORGANIZAÇÃO #09</span><h3>Rede Globo</h3>
  <span class="org-status"><?= isset($organizacoesOcupadas[9]) ? 'LIDERANÇA OCUPADA' : 'VAGA DISPONÍVEL' ?></span>
  <div class="org-price"><small>VALOR PARA ASSUMIR</small>R$ 50,00</div>
  <button class="org-action" type="button" disabled><?= isset($organizacoesOcupadas[9]) ? 'NÃO DISPONÍVEL' : 'PAGAMENTO EM INTEGRAÇÃO' ?></button></div></article><article class="org-card <?= isset($organizacoesOcupadas[10]) ? 'is-occupied' : '' ?>" style="--org-accent:#d1a0a0">
  <div class="org-art"><span class="org-symbol" aria-hidden="true">💀</span></div>
- <div class="org-info"><span class="org-id">ORGANIZAÇÃO #10</span><h3>PCC</h3>
+ <div class="org-info"><span class="org-id">ORGANIZAÇÃO #10</span><h3>Taxistas</h3>
  <span class="org-status"><?= isset($organizacoesOcupadas[10]) ? 'LIDERANÇA OCUPADA' : 'VAGA DISPONÍVEL' ?></span>
  <div class="org-price"><small>VALOR PARA ASSUMIR</small>R$ 50,00</div>
  <button class="org-action" type="button" disabled><?= isset($organizacoesOcupadas[10]) ? 'NÃO DISPONÍVEL' : 'PAGAMENTO EM INTEGRAÇÃO' ?></button></div></article><article class="org-card <?= isset($organizacoesOcupadas[11]) ? 'is-occupied' : '' ?>" style="--org-accent:#e58b55">
  <div class="org-art"><span class="org-symbol" aria-hidden="true">🚨</span></div>
- <div class="org-info"><span class="org-id">ORGANIZAÇÃO #11</span><h3>ROTA</h3>
+ <div class="org-info"><span class="org-id">ORGANIZAÇÃO #11</span><h3>PCC</h3>
  <span class="org-status"><?= isset($organizacoesOcupadas[11]) ? 'LIDERANÇA OCUPADA' : 'VAGA DISPONÍVEL' ?></span>
  <div class="org-price"><small>VALOR PARA ASSUMIR</small>R$ 50,00</div>
  <button class="org-action" type="button" disabled><?= isset($organizacoesOcupadas[11]) ? 'NÃO DISPONÍVEL' : 'PAGAMENTO EM INTEGRAÇÃO' ?></button></div></article><article class="org-card <?= isset($organizacoesOcupadas[12]) ? 'is-occupied' : '' ?>" style="--org-accent:#83b8e8">
  <div class="org-art"><span class="org-symbol" aria-hidden="true">🎯</span></div>
- <div class="org-info"><span class="org-id">ORGANIZAÇÃO #12</span><h3>GATE</h3>
+ <div class="org-info"><span class="org-id">ORGANIZAÇÃO #12</span><h3>ROTA</h3>
  <span class="org-status"><?= isset($organizacoesOcupadas[12]) ? 'LIDERANÇA OCUPADA' : 'VAGA DISPONÍVEL' ?></span>
  <div class="org-price"><small>VALOR PARA ASSUMIR</small>R$ 50,00</div>
  <button class="org-action" type="button" disabled><?= isset($organizacoesOcupadas[12]) ? 'NÃO DISPONÍVEL' : 'PAGAMENTO EM INTEGRAÇÃO' ?></button></div></article><article class="org-card <?= isset($organizacoesOcupadas[13]) ? 'is-occupied' : '' ?>" style="--org-accent:#75d6b0">
  <div class="org-art"><span class="org-symbol" aria-hidden="true">🚦</span></div>
- <div class="org-info"><span class="org-id">ORGANIZAÇÃO #13</span><h3>DETRAN</h3>
+ <div class="org-info"><span class="org-id">ORGANIZAÇÃO #13</span><h3>GATE</h3>
  <span class="org-status"><?= isset($organizacoesOcupadas[13]) ? 'LIDERANÇA OCUPADA' : 'VAGA DISPONÍVEL' ?></span>
  <div class="org-price"><small>VALOR PARA ASSUMIR</small>R$ 50,00</div>
  <button class="org-action" type="button" disabled><?= isset($organizacoesOcupadas[13]) ? 'NÃO DISPONÍVEL' : 'PAGAMENTO EM INTEGRAÇÃO' ?></button></div></article><article class="org-card <?= isset($organizacoesOcupadas[14]) ? 'is-occupied' : '' ?>" style="--org-accent:#75d5a2">
  <div class="org-art"><span class="org-symbol" aria-hidden="true">🎧</span></div>
- <div class="org-info"><span class="org-id">ORGANIZAÇÃO #14</span><h3>Groove Street</h3>
+ <div class="org-info"><span class="org-id">ORGANIZAÇÃO #14</span><h3>DETRAN</h3>
  <span class="org-status"><?= isset($organizacoesOcupadas[14]) ? 'LIDERANÇA OCUPADA' : 'VAGA DISPONÍVEL' ?></span>
  <div class="org-price"><small>VALOR PARA ASSUMIR</small>R$ 50,00</div>
  <button class="org-action" type="button" disabled><?= isset($organizacoesOcupadas[14]) ? 'NÃO DISPONÍVEL' : 'PAGAMENTO EM INTEGRAÇÃO' ?></button></div></article><article class="org-card <?= isset($organizacoesOcupadas[15]) ? 'is-occupied' : '' ?>" style="--org-accent:#c4a78a">
  <div class="org-art"><span class="org-symbol" aria-hidden="true">☠️</span></div>
- <div class="org-info"><span class="org-id">ORGANIZAÇÃO #15</span><h3>Al-Qaeda</h3>
+ <div class="org-info"><span class="org-id">ORGANIZAÇÃO #15</span><h3>Groove Street</h3>
  <span class="org-status"><?= isset($organizacoesOcupadas[15]) ? 'LIDERANÇA OCUPADA' : 'VAGA DISPONÍVEL' ?></span>
  <div class="org-price"><small>VALOR PARA ASSUMIR</small>R$ 50,00</div>
  <button class="org-action" type="button" disabled><?= isset($organizacoesOcupadas[15]) ? 'NÃO DISPONÍVEL' : 'PAGAMENTO EM INTEGRAÇÃO' ?></button></div></article><article class="org-card <?= isset($organizacoesOcupadas[16]) ? 'is-occupied' : '' ?>" style="--org-accent:#6fb9df">
  <div class="org-art"><span class="org-symbol" aria-hidden="true">🔎</span></div>
- <div class="org-info"><span class="org-id">ORGANIZAÇÃO #16</span><h3>Polícia Civil</h3>
+ <div class="org-info"><span class="org-id">ORGANIZAÇÃO #16</span><h3>Al-Qaeda</h3>
  <span class="org-status"><?= isset($organizacoesOcupadas[16]) ? 'LIDERANÇA OCUPADA' : 'VAGA DISPONÍVEL' ?></span>
  <div class="org-price"><small>VALOR PARA ASSUMIR</small>R$ 50,00</div>
  <button class="org-action" type="button" disabled><?= isset($organizacoesOcupadas[16]) ? 'NÃO DISPONÍVEL' : 'PAGAMENTO EM INTEGRAÇÃO' ?></button></div></article><article class="org-card <?= isset($organizacoesOcupadas[17]) ? 'is-occupied' : '' ?>" style="--org-accent:#b99af5">
  <div class="org-art"><span class="org-symbol" aria-hidden="true">💜</span></div>
- <div class="org-info"><span class="org-id">ORGANIZAÇÃO #17</span><h3>Ballas</h3>
+ <div class="org-info"><span class="org-id">ORGANIZAÇÃO #17</span><h3>Polícia Civil</h3>
  <span class="org-status"><?= isset($organizacoesOcupadas[17]) ? 'LIDERANÇA OCUPADA' : 'VAGA DISPONÍVEL' ?></span>
  <div class="org-price"><small>VALOR PARA ASSUMIR</small>R$ 50,00</div>
  <button class="org-action" type="button" disabled><?= isset($organizacoesOcupadas[17]) ? 'NÃO DISPONÍVEL' : 'PAGAMENTO EM INTEGRAÇÃO' ?></button></div></article><article class="org-card <?= isset($organizacoesOcupadas[18]) ? 'is-occupied' : '' ?>" style="--org-accent:#e7d36a">
  <div class="org-art"><span class="org-symbol" aria-hidden="true">💛</span></div>
- <div class="org-info"><span class="org-id">ORGANIZAÇÃO #18</span><h3>Vagos</h3>
+ <div class="org-info"><span class="org-id">ORGANIZAÇÃO #18</span><h3>Ballas</h3>
  <span class="org-status"><?= isset($organizacoesOcupadas[18]) ? 'LIDERANÇA OCUPADA' : 'VAGA DISPONÍVEL' ?></span>
  <div class="org-price"><small>VALOR PARA ASSUMIR</small>R$ 50,00</div>
  <button class="org-action" type="button" disabled><?= isset($organizacoesOcupadas[18]) ? 'NÃO DISPONÍVEL' : 'PAGAMENTO EM INTEGRAÇÃO' ?></button></div></article><article class="org-card <?= isset($organizacoesOcupadas[19]) ? 'is-occupied' : '' ?>" style="--org-accent:#ee7777">
  <div class="org-art"><span class="org-symbol" aria-hidden="true">🐉</span></div>
- <div class="org-info"><span class="org-id">ORGANIZAÇÃO #19</span><h3>Máfia Yakuza</h3>
+ <div class="org-info"><span class="org-id">ORGANIZAÇÃO #19</span><h3>Vagos</h3>
  <span class="org-status"><?= isset($organizacoesOcupadas[19]) ? 'LIDERANÇA OCUPADA' : 'VAGA DISPONÍVEL' ?></span>
  <div class="org-price"><small>VALOR PARA ASSUMIR</small>R$ 50,00</div>
  <button class="org-action" type="button" disabled><?= isset($organizacoesOcupadas[19]) ? 'NÃO DISPONÍVEL' : 'PAGAMENTO EM INTEGRAÇÃO' ?></button></div></article><article class="org-card <?= isset($organizacoesOcupadas[20]) ? 'is-occupied' : '' ?>" style="--org-accent:#d5d5d5">
  <div class="org-art"><span class="org-symbol" aria-hidden="true">🏍️</span></div>
- <div class="org-info"><span class="org-id">ORGANIZAÇÃO #20</span><h3>Sons of Anarchy</h3>
+ <div class="org-info"><span class="org-id">ORGANIZAÇÃO #20</span><h3>Máfia Yakuza</h3>
  <span class="org-status"><?= isset($organizacoesOcupadas[20]) ? 'LIDERANÇA OCUPADA' : 'VAGA DISPONÍVEL' ?></span>
  <div class="org-price"><small>VALOR PARA ASSUMIR</small>R$ 50,00</div>
  <button class="org-action" type="button" disabled><?= isset($organizacoesOcupadas[20]) ? 'NÃO DISPONÍVEL' : 'PAGAMENTO EM INTEGRAÇÃO' ?></button></div></article><article class="org-card <?= isset($organizacoesOcupadas[21]) ? 'is-occupied' : '' ?>" style="--org-accent:#c8b59a">
  <div class="org-art"><span class="org-symbol" aria-hidden="true">♠️</span></div>
- <div class="org-info"><span class="org-id">ORGANIZAÇÃO #21</span><h3>Máfia Cosa Nostra</h3>
+ <div class="org-info"><span class="org-id">ORGANIZAÇÃO #21</span><h3>Sons of Anarchy</h3>
  <span class="org-status"><?= isset($organizacoesOcupadas[21]) ? 'LIDERANÇA OCUPADA' : 'VAGA DISPONÍVEL' ?></span>
  <div class="org-price"><small>VALOR PARA ASSUMIR</small>R$ 50,00</div>
  <button class="org-action" type="button" disabled><?= isset($organizacoesOcupadas[21]) ? 'NÃO DISPONÍVEL' : 'PAGAMENTO EM INTEGRAÇÃO' ?></button></div></article><article class="org-card <?= isset($organizacoesOcupadas[22]) ? 'is-occupied' : '' ?>" style="--org-accent:#ef7777">
  <div class="org-art"><span class="org-symbol" aria-hidden="true">🔥</span></div>
- <div class="org-info"><span class="org-id">ORGANIZAÇÃO #22</span><h3>Comando Vermelho</h3>
+ <div class="org-info"><span class="org-id">ORGANIZAÇÃO #22</span><h3>Máfia Cosa Nostra</h3>
  <span class="org-status"><?= isset($organizacoesOcupadas[22]) ? 'LIDERANÇA OCUPADA' : 'VAGA DISPONÍVEL' ?></span>
  <div class="org-price"><small>VALOR PARA ASSUMIR</small>R$ 50,00</div>
  <button class="org-action" type="button" disabled><?= isset($organizacoesOcupadas[22]) ? 'NÃO DISPONÍVEL' : 'PAGAMENTO EM INTEGRAÇÃO' ?></button></div></article><article class="org-card <?= isset($organizacoesOcupadas[23]) ? 'is-occupied' : '' ?>" style="--org-accent:#c69b76">
  <div class="org-art"><span class="org-symbol" aria-hidden="true">🏍️</span></div>
- <div class="org-info"><span class="org-id">ORGANIZAÇÃO #23</span><h3>Mayans</h3>
+ <div class="org-info"><span class="org-id">ORGANIZAÇÃO #23</span><h3>Comando Vermelho</h3>
  <span class="org-status"><?= isset($organizacoesOcupadas[23]) ? 'LIDERANÇA OCUPADA' : 'VAGA DISPONÍVEL' ?></span>
  <div class="org-price"><small>VALOR PARA ASSUMIR</small>R$ 50,00</div>
  <button class="org-action" type="button" disabled><?= isset($organizacoesOcupadas[23]) ? 'NÃO DISPONÍVEL' : 'PAGAMENTO EM INTEGRAÇÃO' ?></button></div></article><article class="org-card <?= isset($organizacoesOcupadas[24]) ? 'is-occupied' : '' ?>" style="--org-accent:#9bc7e8">
  <div class="org-art"><span class="org-symbol" aria-hidden="true">⭐</span></div>
- <div class="org-info"><span class="org-id">ORGANIZAÇÃO #24</span><h3>Polícia Federal</h3>
+ <div class="org-info"><span class="org-id">ORGANIZAÇÃO #24</span><h3>Mayans</h3>
  <span class="org-status"><?= isset($organizacoesOcupadas[24]) ? 'LIDERANÇA OCUPADA' : 'VAGA DISPONÍVEL' ?></span>
  <div class="org-price"><small>VALOR PARA ASSUMIR</small>R$ 50,00</div>
  <button class="org-action" type="button" disabled><?= isset($organizacoesOcupadas[24]) ? 'NÃO DISPONÍVEL' : 'PAGAMENTO EM INTEGRAÇÃO' ?></button></div></article><article class="org-card <?= isset($organizacoesOcupadas[25]) ? 'is-occupied' : '' ?>" style="--org-accent:#e58b72">
  <div class="org-art"><span class="org-symbol" aria-hidden="true">🐲</span></div>
- <div class="org-info"><span class="org-id">ORGANIZAÇÃO #25</span><h3>Triads</h3>
+ <div class="org-info"><span class="org-id">ORGANIZAÇÃO #25</span><h3>Polícia Federal</h3>
  <span class="org-status"><?= isset($organizacoesOcupadas[25]) ? 'LIDERANÇA OCUPADA' : 'VAGA DISPONÍVEL' ?></span>
  <div class="org-price"><small>VALOR PARA ASSUMIR</small>R$ 50,00</div>
  <button class="org-action" type="button" disabled><?= isset($organizacoesOcupadas[25]) ? 'NÃO DISPONÍVEL' : 'PAGAMENTO EM INTEGRAÇÃO' ?></button></div></article><article class="org-card <?= isset($organizacoesOcupadas[26]) ? 'is-occupied' : '' ?>" style="--org-accent:#8ad9e8">
  <div class="org-art"><span class="org-symbol" aria-hidden="true">♜</span></div>
- <div class="org-info"><span class="org-id">ORGANIZAÇÃO #26</span><h3>Organização 26</h3>
+ <div class="org-info"><span class="org-id">ORGANIZAÇÃO #26</span><h3>Triads</h3>
  <span class="org-status"><?= isset($organizacoesOcupadas[26]) ? 'LIDERANÇA OCUPADA' : 'VAGA DISPONÍVEL' ?></span>
  <div class="org-price"><small>VALOR PARA ASSUMIR</small>R$ 50,00</div>
  <button class="org-action" type="button" disabled><?= isset($organizacoesOcupadas[26]) ? 'NÃO DISPONÍVEL' : 'PAGAMENTO EM INTEGRAÇÃO' ?></button></div></article></div>
