@@ -45,6 +45,39 @@ footer{padding:28px 0 24px;background:#050d19;border-top:1px solid var(--line)}.
 @media(max-width:700px){.vb-music-player{right:12px;bottom:12px;left:12px;width:auto;min-width:0;justify-content:space-between;gap:9px;padding:9px 10px;border-radius:12px}.vb-music-disc{width:34px;height:34px}.vb-music-copy{flex:1}.vb-music-copy strong{font-size:13px}.vb-music-toggle{min-height:36px;padding:0 10px;font-size:8px}}
 @media(prefers-reduced-motion:reduce){.vb-music-player.is-playing .vb-music-disc{animation:none}}
 
+.orgs-toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:-8px 0 22px;padding:13px 16px;border:1px solid var(--line);border-radius:9px;background:rgba(10,27,48,.72)}
+.orgs-counter,.orgs-legend,.orgs-legend span{display:flex;align-items:center;gap:9px}
+.orgs-counter{font-size:10px;font-weight:900;letter-spacing:1.4px;color:#dce8f7}
+.orgs-counter-dot{width:8px;height:8px;border-radius:50%;background:#e3b858;box-shadow:0 0 12px rgba(227,184,88,.8)}
+.orgs-legend{gap:16px;color:#aebed1;font-size:8px;font-weight:900;letter-spacing:.8px}
+.orgs-legend i,.org-available-label i{width:7px;height:7px;display:inline-block;border-radius:50%}
+.legend-open,.org-available-label i{background:#55d69b;box-shadow:0 0 10px rgba(85,214,155,.65)}
+.legend-closed{background:#ff5b68;box-shadow:0 0 10px rgba(255,91,104,.55)}
+.orgs-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.org-card{position:relative;isolation:isolate;display:flex;min-height:330px;overflow:hidden;border:1px solid rgba(173,203,239,.17);border-radius:13px;background:#0b1a2d;box-shadow:0 14px 34px rgba(0,0,0,.25);transform:translateY(18px);opacity:0;animation:orgCardEnter .65s cubic-bezier(.2,.75,.25,1) forwards;animation-delay:var(--org-delay);transition:transform .3s,border-color .3s,box-shadow .3s}
+@keyframes orgCardEnter{to{transform:translateY(0);opacity:1}}
+.org-card:before{content:"";position:absolute;z-index:-2;inset:0;background-image:linear-gradient(180deg,rgba(4,12,24,.06) 0%,rgba(4,12,24,.25) 35%,rgba(4,12,24,.97) 100%),var(--org-card-image);background-position:center;background-size:cover;background-repeat:no-repeat;transform:scale(1.01);transition:transform .7s,filter .4s;filter:saturate(.9)}
+.org-card:after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(115deg,rgba(17,51,84,.18),transparent 55%);pointer-events:none}
+.org-card:hover{transform:translateY(-7px);border-color:rgba(226,184,93,.72);box-shadow:0 22px 48px rgba(0,0,0,.4),0 0 25px rgba(226,184,93,.1)}
+.org-card:hover:before{transform:scale(1.07);filter:saturate(1.12)}
+.org-card-content{display:flex;flex:1;flex-direction:column;justify-content:flex-end;min-width:0;padding:21px}
+.org-card-category{align-self:flex-start;margin-bottom:9px;color:#f1cf83;font-size:8px;font-weight:900;letter-spacing:1.7px;text-transform:uppercase}
+.org-card h3{margin:0 0 16px;font:900 clamp(24px,2.3vw,31px)/.95 "Barlow Condensed",sans-serif;letter-spacing:.3px;text-transform:uppercase;text-shadow:0 3px 15px rgba(0,0,0,.7)}
+.org-leader{display:flex;align-items:center;gap:11px;padding:11px 12px;border:1px solid rgba(255,255,255,.12);border-radius:8px;background:rgba(5,14,26,.72);backdrop-filter:blur(8px)}
+.leader-symbol{display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:7px;background:rgba(226,184,93,.15);color:#f0cc7c;font-size:20px}
+.org-leader small,.org-leader strong{display:block}.org-leader small{margin-bottom:3px;color:#9eafc4;font-size:7px;font-weight:900;letter-spacing:1.2px}.org-leader strong{max-width:100%;overflow:hidden;color:#f4f7fb;font-size:11px;font-weight:800;text-overflow:ellipsis;white-space:nowrap}
+.org-card-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:13px}
+.org-status-text{color:#b8c6d8;font-size:8px;font-weight:900;letter-spacing:.9px}
+.org-apply{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:38px;padding:0 14px;border:1px solid rgba(239,205,133,.65);border-radius:6px;background:linear-gradient(120deg,#f0d28d,#c08b32);color:#211606;font-size:9px;font-weight:900;letter-spacing:1px;box-shadow:0 5px 18px rgba(195,145,55,.22);transition:transform .2s,filter .2s}
+.org-apply:hover{transform:translateY(-2px);filter:brightness(1.1)}.org-apply span{font-size:14px}
+.org-available-label{position:absolute;top:15px;left:15px;display:flex;align-items:center;gap:8px;padding:7px 10px;border:1px solid rgba(85,214,155,.35);border-radius:4px;background:rgba(4,22,24,.72);color:#a8f4ce;font-size:8px;font-weight:900;letter-spacing:1px;backdrop-filter:blur(8px)}
+.org-unavailable-ribbon{position:absolute;z-index:2;top:18px;right:-37px;width:155px;padding:9px 0;transform:rotate(42deg);background:linear-gradient(90deg,#9f2533,#ed4655);color:white;text-align:center;font-size:8px;font-weight:900;letter-spacing:1.2px;box-shadow:0 5px 16px rgba(0,0,0,.35)}
+.org-card.is-occupied:before{filter:grayscale(.48) brightness(.72)}.org-card.is-occupied{border-color:rgba(255,91,104,.25)}.org-card.is-occupied .org-card-category{color:#f29aa2}
+.org-locked{padding:8px 10px;border:1px solid rgba(255,91,104,.32);border-radius:5px;background:rgba(115,24,36,.65);color:#ffb1b7;font-size:8px;font-weight:900;letter-spacing:.8px}
+.orgs-footnote{max-width:800px;margin:25px auto 0;color:#91a5bd;text-align:center;font-size:10px;line-height:1.8}
+@media(max-width:900px){.orgs-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.btn-organizacoes{padding:0 14px;font-size:10px}}
+@media(max-width:700px){.plataformas-container{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.plataformas-container>*{width:100%;min-width:0}.btn-organizacoes{min-height:48px;padding:0 10px;font-size:10px;gap:7px}.orgs-toolbar{align-items:flex-start;flex-direction:column}.orgs-legend{flex-wrap:wrap}.orgs-grid{grid-template-columns:1fr;gap:14px}.org-card{min-height:315px}.org-card-content{padding:19px}.org-card h3{font-size:29px}.org-card-bottom{align-items:flex-start;flex-direction:column}.org-apply{width:100%;min-height:43px}.org-locked{align-self:flex-start}}
+@media(prefers-reduced-motion:reduce){.btn-organizacoes{animation:none}.org-card{animation:none;transform:none;opacity:1}}
 </style>
 </head>
 <body>
@@ -101,18 +134,21 @@ footer{padding:28px 0 24px;background:#050d19;border-top:1px solid var(--line)}.
 <article class="feature"><div class="feature-art"><img src="/img/organizacoes/personagens/25-policia-federal.png" alt="Personagem POLÍCIA FEDERAL em estilo de arte GTA" loading="lazy" onerror="this.style.opacity='0';this.closest('.feature-art').classList.add('art-pendente')"></div><div class="feature-copy"><span class="feature-kicker">INVESTIGAÇÃO FEDERAL</span><h3>POLÍCIA FEDERAL</h3><p>Combata organizações e conduza grandes operações.</p></div></article>
 <article class="feature"><div class="feature-art"><img src="/img/organizacoes/personagens/26-triads.png" alt="Personagem TRIADS em estilo de arte GTA" loading="lazy" onerror="this.style.opacity='0';this.closest('.feature-art').classList.add('art-pendente')"></div><div class="feature-copy"><span class="feature-kicker">TRÍADE</span><h3>TRIADS</h3><p>Influência, estratégia e negócios clandestinos.</p></div></article>
 </div><div class="carousel-controls"><button class="carousel-arrow" type="button" id="featurePrev" aria-label="Grupo anterior">‹</button><div class="carousel-status"><span id="featurePosition">01–03 / 26</span><div class="carousel-progress"><span id="featureProgress"></span></div></div><button class="carousel-arrow" type="button" id="featureNext" aria-label="Próximo grupo">›</button></div></div></div></section>
-<section class="content-section orgs-section" id="organizacoes"><div class="wrap">
-<div class="section-head center"><div class="section-tag">SEU PRÓXIMO PASSO</div><h2 class="section-title">A cidade precisa de <span class="gradient-text">você.</span></h2><p class="section-desc">Escolha seu caminho, encontre seu espaço e ajude a construir as histórias que movimentam o Virtual Boost.</p></div>
-<div class="org-wheel" id="orgWheel"><div class="org-wheel-track" id="orgWheelTrack">
-<button class="org-sticker active" type="button" aria-pressed="true"><span class="org-sticker-icon"></span><small>SEGURANÇA PÚBLICA</small><strong>POLÍCIA MILITAR</strong><span class="org-sticker-copy">Patrulhe a cidade, proteja os cidadãos e mantenha a ordem.</span><em>OPORTUNIDADES</em></button>
-<button class="org-sticker" type="button" aria-pressed="false"><span class="org-sticker-icon"></span><small>INVESTIGAÇÃO</small><strong>POLÍCIA CIVIL</strong><span class="org-sticker-copy">Investigue ocorrências e trabalhe na solução dos casos.</span><em>OPORTUNIDADES</em></button>
-<button class="org-sticker" type="button" aria-pressed="false"><span class="org-sticker-icon"></span><small>EMERGÊNCIA</small><strong>HOSPITAL / SAMU</strong><span class="org-sticker-copy">Cuide da população e esteja pronto para atender chamados.</span><em>OPORTUNIDADES</em></button>
-<button class="org-sticker" type="button" aria-pressed="false"><span class="org-sticker-icon"></span><small>GESTÃO PÚBLICA</small><strong>GOVERNO</strong><span class="org-sticker-copy">Participe das decisões e ajude a desenvolver a cidade.</span><em>OPORTUNIDADES</em></button>
-<button class="org-sticker" type="button" aria-pressed="false"><span class="org-sticker-icon"></span><small>COMUNICAÇÃO</small><strong>JORNAL / MÍDIA</strong><span class="org-sticker-copy">Conte o que acontece, faça entrevistas e movimente a cidade.</span><em>OPORTUNIDADES</em></button>
-<button class="org-sticker" type="button" aria-pressed="false"><span class="org-sticker-icon"></span><small>LIDERANÇA</small><strong>CRIE SUA HISTÓRIA</strong><span class="org-sticker-copy">Tem uma proposta para uma organização? Converse com a administração.</span><em>FALE COM A STAFF</em></button>
+<section class="content-section orgs-section" id="organizacoes">
+<div class="wrap">
+<div class="section-head center">
+<div class="section-tag">FAÇA PARTE DA CIDADE</div>
+<h2 class="section-title">Encontre sua <span class="gradient-text">organização.</span></h2>
+<p class="section-desc">Conheça as organizações do Virtual Boost, confira a liderança e veja quais estão abertas para receber novos integrantes.</p>
 </div>
-<div class="org-wheel-controls"><button class="org-wheel-arrow" id="orgPrev" type="button" aria-label="Organização anterior">‹</button><div class="org-wheel-info"><span id="orgPosition">01 / 06</span><div class="org-wheel-dots" id="orgDots"><button class="active" type="button" aria-label="Ver Polícia Militar"></button><button type="button" aria-label="Ver Polícia Civil"></button><button type="button" aria-label="Ver Hospital e SAMU"></button><button type="button" aria-label="Ver Governo"></button><button type="button" aria-label="Ver Jornal e Mídia"></button><button type="button" aria-label="Ver Crie sua história"></button></div></div><button class="org-wheel-arrow" id="orgNext" type="button" aria-label="Próxima organização">›</button></div>
-</div></div></section>
+<div class="orgs-toolbar">
+<div class="orgs-counter"><span class="orgs-counter-dot"></span><span id="orgsCount">26 ORGANIZAÇÕES</span></div>
+<div class="orgs-legend"><span><i class="legend-open"></i> DISPONÍVEL</span><span><i class="legend-closed"></i> OCUPADA</span></div>
+</div>
+<div class="orgs-grid" id="orgsGrid" aria-live="polite"></div>
+<p class="orgs-footnote">As candidaturas são encaminhadas exclusivamente para o Discord oficial do Virtual Boost. Consulte a equipe para confirmar os requisitos e a disponibilidade antes de iniciar seu processo.</p>
+</div>
+</section>
 <section class="content-section" id="midia"><div class="wrap">
 <div class="section-head"><div class="section-tag">DÊ UMA OLHADA</div><h2 class="section-title">A cidade em movimento.</h2><p class="section-desc">Conheça um pouco do universo e da experiência que estamos construindo no Virtual Boost.</p></div>
 <div class="gallery">
@@ -149,11 +185,58 @@ footer{padding:28px 0 24px;background:#050d19;border-top:1px solid var(--line)}.
 (()=>{const track=document.getElementById('orgWheelTrack'),prev=document.getElementById('orgPrev'),next=document.getElementById('orgNext'),position=document.getElementById('orgPosition'),dots=[...document.querySelectorAll('#orgDots button')];if(!track)return;const cards=[...track.querySelectorAll('.org-sticker')];let active=0,timer;function render(){cards.forEach((card,i)=>{const selected=i===active;card.classList.toggle('active',selected);card.setAttribute('aria-pressed',String(selected));});dots.forEach((dot,i)=>dot.classList.toggle('active',i===active));position.textContent=String(active+1).padStart(2,'0')+' / '+String(cards.length).padStart(2,'0');if(window.innerWidth<=700){const card=cards[active],left=card.offsetLeft-(track.clientWidth-card.offsetWidth)/2;track.scrollTo({left,behavior:'smooth'});}}function go(step){active=(active+step+cards.length)%cards.length;render()}function restart(){clearInterval(timer);if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)timer=setInterval(()=>go(1),5000)}prev.addEventListener('click',()=>{go(-1);restart()});next.addEventListener('click',()=>{go(1);restart()});cards.forEach((card,i)=>card.addEventListener('click',()=>{active=i;render();restart()}));dots.forEach((dot,i)=>dot.addEventListener('click',()=>{active=i;render();restart()}));const wheel=document.getElementById('orgWheel');wheel.addEventListener('mouseenter',()=>clearInterval(timer));wheel.addEventListener('mouseleave',restart);render();restart()})();
 function toggleMenu(){const nav=document.getElementById('navLinks'),btn=document.querySelector('.menu-toggle');const open=nav.classList.toggle('open');btn.setAttribute('aria-expanded',String(open));}
 document.querySelectorAll('#navLinks a').forEach(a=>a.addEventListener('click',()=>{document.getElementById('navLinks').classList.remove('open');document.querySelector('.menu-toggle').setAttribute('aria-expanded','false');}));
-function copyIP(){const ip='PLAY.VIRTUALBOOST.ONLINE:7777',btn=document.getElementById('copyBtn');const done=()=>{btn.textContent='COPIADO!';document.getElementById('launcherOffer').hidden=false;setTimeout(()=>btn.textContent='COPIAR IP',1800)};if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(ip).then(done).catch(()=>fallbackCopy(ip,done));}else fallbackCopy(ip,done);}
-function fallbackCopy(text,done){const el=document.createElement('textarea');el.value=text;el.style.position='fixed';el.style.opacity='0';document.body.appendChild(el);el.select();try{document.execCommand('copy');done();}catch(e){alert('IP do servidor: '+text);}el.remove();}
-function openDownloadCard(platform){const modal=document.getElementById('downloadModal');modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';if(platform)switchDownloadPlatform(platform);}
-function closeDownloadCard(){const modal=document.getElementById('downloadModal');modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.style.overflow='';}
-function switchDownloadPlatform(platform){const android=platform==='android',tabPC=document.getElementById('tabPC'),tabAndroid=document.getElementById('tabAndroid'),panelPC=document.getElementById('panelPC'),panelAndroid=document.getElementById('panelAndroid');tabPC.classList.toggle('active',!android);tabAndroid.classList.toggle('active',android);tabPC.setAttribute('aria-selected',String(!android));tabAndroid.setAttribute('aria-selected',String(android));panelPC.hidden=android;panelAndroid.hidden=!android;}
+function copyIP(){const ip='PLAY.VIRTUALBOOST.ONLINE:7777',btn=document.getElemen// Cadastro das organizações. Edite "lider" e "ocupada" conforme a situação atual da cidade.
+const ORGANIZACOES = [
+{id:1,nome:"Polícia Militar",grupo:"SEGURANÇA PÚBLICA",lider:"Não informado",ocupada:false,imagem:"01-policia-militar.jpg"},
+{id:2,nome:"BOPE",grupo:"FORÇAS ESPECIAIS",lider:"Não informado",ocupada:false,imagem:"02-bope.jpg"},
+{id:3,nome:"Exército",grupo:"FORÇAS ARMADAS",lider:"Não informado",ocupada:false,imagem:"03-exercito.jpg"},
+{id:4,nome:"SAMU",grupo:"SAÚDE E EMERGÊNCIA",lider:"Não informado",ocupada:false,imagem:"04-samu.jpg"},
+{id:5,nome:"Los Aztecas",grupo:"ORGANIZAÇÃO CRIMINOSA",lider:"Não informado",ocupada:false,imagem:"05-los-aztecas.jpg"},
+{id:6,nome:"Taliban",grupo:"ORGANIZAÇÃO CRIMINOSA",lider:"Não informado",ocupada:false,imagem:"06-taliban.jpg"},
+{id:7,nome:"Prefeitura",grupo:"GESTÃO PÚBLICA",lider:"Não informado",ocupada:false,imagem:"07-prefeitura.jpg"},
+{id:8,nome:"Hitmans",grupo:"CONTRATOS",lider:"Não informado",ocupada:false,imagem:"08-hitmans.jpg"},
+{id:9,nome:"Rede Globo",grupo:"COMUNICAÇÃO",lider:"Não informado",ocupada:false,imagem:"09-rede-globo.jpg"},
+{id:10,nome:"Taxistas",grupo:"TRANSPORTE",lider:"Não informado",ocupada:false,imagem:"10-taxistas.jpg"},
+{id:11,nome:"PCC",grupo:"ORGANIZAÇÃO CRIMINOSA",lider:"Não informado",ocupada:false,imagem:"11-pcc.jpg"},
+{id:12,nome:"ROTA",grupo:"SEGURANÇA PÚBLICA",lider:"Não informado",ocupada:false,imagem:"12-rota.jpg"},
+{id:13,nome:"GATE",grupo:"FORÇAS ESPECIAIS",lider:"Não informado",ocupada:false,imagem:"13-gate.jpg"},
+{id:14,nome:"DETRAN",grupo:"TRÂNSITO",lider:"Não informado",ocupada:false,imagem:"14-detran.jpg"},
+{id:15,nome:"Groove Street",grupo:"GANGUE",lider:"Não informado",ocupada:false,imagem:"15-groove-street.jpg"},
+{id:16,nome:"Al-Qaeda",grupo:"ORGANIZAÇÃO CRIMINOSA",lider:"Não informado",ocupada:false,imagem:"16-al-qaeda.jpg"},
+{id:17,nome:"Polícia Civil",grupo:"INVESTIGAÇÃO",lider:"Não informado",ocupada:false,imagem:"17-policia-civil.jpg"},
+{id:18,nome:"Ballas",grupo:"GANGUE",lider:"Não informado",ocupada:false,imagem:"18-ballas.jpg"},
+{id:19,nome:"Vagos",grupo:"GANGUE",lider:"Não informado",ocupada:false,imagem:"19-vagos.jpg"},
+{id:20,nome:"Máfia Yakuza",grupo:"MÁFIA",lider:"Não informado",ocupada:false,imagem:"20-yakuza.jpg"},
+{id:21,nome:"Sons of Anarchy",grupo:"MOTOCICLISTAS",lider:"Não informado",ocupada:false,imagem:"21-sons-of-anarchy.jpg"},
+{id:22,nome:"Máfia Cosa Nostra",grupo:"MÁFIA",lider:"Não informado",ocupada:false,imagem:"22-cosa-nostra.jpg"},
+{id:23,nome:"Comando Vermelho",grupo:"ORGANIZAÇÃO CRIMINOSA",lider:"Não informado",ocupada:false,imagem:"23-comando-vermelho.jpg"},
+{id:24,nome:"Mayans",grupo:"MOTOCICLISTAS",lider:"Não informado",ocupada:false,imagem:"24-mayans.jpg"},
+{id:25,nome:"Polícia Federal",grupo:"SEGURANÇA PÚBLICA",lider:"Não informado",ocupada:false,imagem:"25-policia-federal.jpg"},
+{id:26,nome:"Triads",grupo:"MÁFIA",lider:"Não informado",ocupada:false,imagem:"26-triads.jpg"}
+];
+(function renderOrganizacoes(){
+ const grid=document.getElementById('orgsGrid');
+ if(!grid)return;
+ const discord='https://discord.com/invite/TGRYe5suyc';
+ grid.innerHTML=ORGANIZACOES.map((org,index)=>{
+  const status=org.ocupada;
+  const image='/img/organizacoes/cards/'+org.imagem;
+  return `<article class="org-card ${status?'is-occupied':'is-open'}" style="--org-card-image:url('${image}');--org-delay:${Math.min(index*35,700)}ms">
+   ${status?'<div class="org-unavailable-ribbon">NÃO DISPONÍVEL</div>':'<div class="org-available-label"><i></i> VAGAS ABERTAS</div>'}
+   <div class="org-card-content">
+    <span class="org-card-category">${org.grupo}</span>
+    <h3>${org.nome}</h3>
+    <div class="org-leader"><span class="leader-symbol">♛</span><span><small>LÍDER ATUAL</small><strong>${org.lider||'Não informado'}</strong></span></div>
+    <div class="org-card-bottom">
+     <span class="org-status-text">${status?'ORGANIZAÇÃO OCUPADA':'ORGANIZAÇÃO DISPONÍVEL'}</span>
+     ${status?'<span class="org-locked">INDISPONÍVEL</span>':`<a class="org-apply" href="${discord}" target="_blank" rel="noopener">CANDIDATAR <span>↗</span></a>`}
+    </div>
+   </div>
+  </article>`;
+ }).join('');
+ document.getElementById('orgsCount').textContent=ORGANIZACOES.length+' ORGANIZAÇÕES';
+})();
+PC.hidden=android;panelAndroid.hidden=!android;}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDownloadCard();});
 window.addEventListener('scroll',()=>document.getElementById('siteHeader').classList.toggle('scrolled',window.scrollY>24),{passive:true});
 </script>
