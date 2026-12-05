@@ -27,6 +27,24 @@ footer{padding:28px 0 24px;background:#050d19;border-top:1px solid var(--line)}.
 @media(max-width:900px){.navlinks{gap:14px}.nav-actions .nav-shop{display:none}.hero{min-height:700px}.features .feature{flex-basis:calc((100% - 16px)/2)}.org-sticker{padding:17px 11px}.org-sticker-copy{font-size:9px}.org-sticker-icon{height:125px}.org-grid{grid-template-columns:repeat(2,1fr)}.gallery .shot{grid-column:span 3}.gallery .shot:nth-child(1),.gallery .shot:nth-child(2){height:220px}.gallery .shot:nth-child(n+3){height:190px}}
 @media(max-width:700px){.ip-card{align-items:stretch;flex-direction:column;gap:10px;padding:14px}.ip-card>div{min-width:0}.ip{font-size:clamp(19px,5.5vw,22px);overflow-wrap:anywhere}.ip-card .copy{width:100%;min-height:42px;margin:0}.nav{height:68px}.menu-toggle{display:block}.navlinks{display:none;position:absolute;top:68px;left:4%;right:4%;padding:18px;border:1px solid var(--line);border-radius:10px;background:#0b1a2d;flex-direction:column;align-items:stretch;gap:0}.navlinks.open{display:flex}.navlinks a{padding:13px 8px;border-bottom:1px solid var(--line)}.navlinks a:last-child{border:0}.nav-login{padding:10px}.brand{font-size:25px}.plataformas-container{gap:9px}.btn-plataforma{min-width:116px;min-height:48px;padding:0 16px}.ip{font-size:21px}.hero{min-height:710px;padding:120px 0 65px}.hero:before{background:linear-gradient(90deg,rgba(5,13,26,.94),rgba(5,13,26,.7)),linear-gradient(0deg,var(--bg),transparent 45%)}h1{font-size:clamp(62px,16vw,90px)}.hero-copy{font-size:13px}.ip{font-size:22px}.platform-grid{grid-template-columns:1fr}.platform-item{padding:14px;border-right:0;border-bottom:1px solid var(--line)}.platform-item:last-child{border-bottom:0}.platform-item b{font-size:21px}section.content-section{padding:72px 0}.features .feature{flex-basis:100%}.org-wheel-track{overflow-x:auto;overflow-y:hidden;min-height:370px;gap:12px;padding:10px 9%;scroll-snap-type:x mandatory;scroll-padding-inline:9%;scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-x}.org-wheel-track::-webkit-scrollbar{display:none}.org-sticker,.org-sticker.active{flex:0 0 82%;min-width:0;padding:20px 16px;scroll-snap-align:center;transform:none}.org-sticker-icon{height:145px}.org-sticker strong{font-size:22px}.org-sticker-copy{font-size:11px;min-height:54px}.org-grid{grid-template-columns:1fr}.feature{min-height:0}.gallery{grid-template-columns:1fr 1fr}.gallery .shot,.gallery .shot:nth-child(1),.gallery .shot:nth-child(2),.gallery .shot:nth-child(n+3){grid-column:span 1;height:170px}.video-row{grid-template-columns:1fr}.join-inner{align-items:flex-start;flex-direction:column}.join:after{font-size:180px;top:0}.foot{flex-direction:column;align-items:flex-start}.download-card{padding:28px 19px}.platform-panel{grid-template-columns:1fr}.device-stage{min-height:220px}.device-image{max-height:190px}.platform-tabs{display:grid;grid-template-columns:1fr 1fr}.platform-tab{padding:12px 7px}.download-card>h2{font-size:35px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* PLAYER DE MÚSICA VIRTUAL BOOST */
+.vb-music-player{position:fixed;z-index:80;right:24px;bottom:22px;display:flex;align-items:center;gap:12px;min-width:218px;padding:10px 13px 10px 11px;border:1px solid rgba(56,215,245,.38);border-radius:13px;background:linear-gradient(135deg,rgba(8,25,46,.96),rgba(13,39,65,.96));box-shadow:0 12px 35px rgba(0,0,0,.38),0 0 22px rgba(56,215,245,.10);backdrop-filter:blur(14px);color:#f5f8ff}
+.vb-music-disc{width:38px;height:38px;flex:none;display:grid;place-items:center;border-radius:50%;background:linear-gradient(135deg,#2879e8,#38d7f5 65%,#8c75f5);color:#061326;box-shadow:0 0 17px rgba(56,215,245,.25)}
+.vb-music-disc svg{width:18px;height:18px;fill:currentColor}
+.vb-music-copy{min-width:0;display:grid;gap:3px}
+.vb-music-copy strong{font:800 14px/1.1 "Barlow Condensed",sans-serif;letter-spacing:.7px;white-space:nowrap}
+.vb-music-copy span{color:#9fb8d0;font-size:8px;font-weight:800;letter-spacing:1.1px;white-space:nowrap}
+.vb-music-toggle{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:35px;padding:0 11px;border:1px solid rgba(56,215,245,.38);border-radius:8px;background:rgba(56,215,245,.10);color:#baf5ff;font-size:9px;font-weight:900;letter-spacing:.55px;cursor:pointer;transition:background .2s,transform .2s,border-color .2s}
+.vb-music-toggle:hover{transform:translateY(-2px);border-color:var(--cyan);background:rgba(56,215,245,.2)}
+.vb-music-toggle:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.vb-music-toggle svg{width:12px;height:12px;fill:currentColor}
+.vb-music-player.is-playing .vb-music-disc{animation:vbMusicSpin 7s linear infinite}
+.vb-music-player.is-playing .vb-music-copy span:before{content:"";display:inline-block;width:6px;height:6px;margin:0 5px 0 0;border-radius:50%;background:#48e5a2;box-shadow:0 0 8px #48e5a2;vertical-align:1px}
+@keyframes vbMusicSpin{to{transform:rotate(360deg)}}
+@media(max-width:700px){.vb-music-player{right:12px;bottom:12px;left:12px;width:auto;min-width:0;justify-content:space-between;gap:9px;padding:9px 10px;border-radius:12px}.vb-music-disc{width:34px;height:34px}.vb-music-copy{flex:1}.vb-music-copy strong{font-size:13px}.vb-music-toggle{min-height:36px;padding:0 10px;font-size:8px}}
+@media(prefers-reduced-motion:reduce){.vb-music-player.is-playing .vb-music-disc{animation:none}}
+
 </style>
 </head>
 <body>
@@ -175,5 +193,16 @@ window.addEventListener('scroll',()=>document.getElementById('siteHeader').class
     }
   });
 </script>
+
+<div class="vb-music-player" id="vbMusicPlayer">
+  <div class="vb-music-disc" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v11.2a3.8 3.8 0 1 1-2-3.35V6.1l10-2.2v10.3a3.8 3.8 0 1 1-2-3.35V3.5L12 5v-2z"/></svg></div>
+  <div class="vb-music-copy"><strong>VIRTUAL BOOST</strong><span id="vbMusicStatus">TRILHA SONORA DA CIDADE</span></div>
+  <button class="vb-music-toggle" id="vbMusicToggle" type="button" aria-label="Tocar música" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>TOCAR MÚSICA</span></button>
+  <audio id="vbBackgroundMusic" src="/img/musicvb.mp3" autoplay loop preload="auto"></audio>
+</div>
+<script>
+(()=>{const audio=document.getElementById('vbBackgroundMusic'),player=document.getElementById('vbMusicPlayer'),button=document.getElementById('vbMusicToggle'),status=document.getElementById('vbMusicStatus');if(!audio||!player||!button)return;const playIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>',pauseIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>';function update(){const playing=!audio.paused&&!audio.ended;player.classList.toggle('is-playing',playing);button.setAttribute('aria-pressed',String(playing));button.setAttribute('aria-label',playing?'Pausar música':'Tocar música');button.innerHTML=(playing?pauseIcon:playIcon)+'<span>'+(playing?'PAUSAR MÚSICA':'TOCAR MÚSICA')+'</span>';status.textContent=playing?'REPRODUZINDO AGORA':'TRILHA SONORA DA CIDADE';}button.addEventListener('click',async()=>{if(audio.paused){try{await audio.play()}catch(e){status.textContent='NÃO FOI POSSÍVEL REPRODUZIR';} }else audio.pause();update();});audio.addEventListener('play',update);audio.addEventListener('pause',update);audio.addEventListener('ended',update);audio.addEventListener('error',()=>{status.textContent='ARQUIVO DE MÚSICA INDISPONÍVEL';update();});const attempt=audio.play();if(attempt&&typeof attempt.catch==='function')attempt.catch(()=>update());update();})();
+</script>
+
 </body>
 </html>
