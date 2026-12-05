@@ -63,6 +63,30 @@ body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 12% 12%,rgb
 .coin-selector form{margin:0}.coin-selector button{width:100%;padding:14px;border:1px solid rgba(180,159,255,.4);border-radius:7px;background:linear-gradient(105deg,#713bd0,#397de5 55%,#20c8df);color:#fff;font-weight:900;letter-spacing:.7px;cursor:pointer;box-shadow:0 5px 18px rgba(83,82,219,.25);transition:.25s}.coin-selector button:hover{filter:brightness(1.2);box-shadow:0 0 23px rgba(49,199,237,.42);transform:translateY(-2px)}
 .coin-rate{text-align:center;margin:14px 0 0;color:#819aaa;font-size:10px}
 @media(max-width:650px){.coin-selector{padding:21px 16px}}
+/* Card exclusivo de benefícios: reflexo, brilho e partículas ficam contidos nele. */
+.support-card{position:relative;isolation:isolate;overflow:hidden;min-height:390px;border:1px solid rgba(87,220,245,.42);border-radius:16px;background:radial-gradient(ellipse at 50% -15%,rgba(43,194,231,.2),transparent 55%),linear-gradient(145deg,rgba(15,34,55,.98),rgba(7,17,31,.99));box-shadow:0 22px 55px rgba(0,0,0,.34),inset 0 1px rgba(255,255,255,.08);animation:supportEntrance .7s cubic-bezier(.2,.8,.2,1) both}
+.support-card:before{content:"";position:absolute;inset:-40%;z-index:0;pointer-events:none;background:linear-gradient(112deg,transparent 38%,rgba(255,255,255,.025) 45%,rgba(112,238,255,.17) 49%,rgba(255,255,255,.06) 52%,transparent 60%);transform:translateX(-70%) rotate(8deg);animation:supportReflection 7s ease-in-out infinite}
+.support-card-glow{position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(circle at 50% 0,rgba(54,215,244,.13),transparent 55%),radial-gradient(circle at 0 100%,rgba(105,74,219,.12),transparent 42%)}
+.support-particles{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;opacity:.8}
+.support-card-content{position:relative;z-index:2;max-width:760px;margin:auto;padding:34px 38px 25px;text-align:center}
+.support-kicker{color:#7feaff;font-size:9px;font-weight:900;letter-spacing:3px}
+.support-emblem{display:grid;place-items:center;width:58px;height:58px;margin:15px auto 13px;border:1px solid rgba(114,232,255,.5);border-radius:18px;background:linear-gradient(145deg,rgba(58,195,224,.18),rgba(107,77,211,.16));color:#a2f4ff;font-size:28px;text-shadow:0 0 20px rgba(85,225,255,.75);box-shadow:0 0 30px rgba(45,194,229,.16),inset 0 0 18px rgba(255,255,255,.06);transform:rotate(45deg);animation:emblemPulse 3.2s ease-in-out infinite}
+.support-card h3{margin:0;color:#f4fcff;font:900 clamp(27px,5vw,39px)/1.05 'Barlow Condensed';text-transform:uppercase;letter-spacing:.4px;text-shadow:0 0 24px rgba(83,218,245,.16)}
+.support-lead{max-width:620px;margin:13px auto 0;color:#a9c1d0;font-size:12px;line-height:1.85}.support-lead b{color:#8cefff}
+.support-divider{height:1px;margin:25px 0;background:linear-gradient(90deg,transparent,rgba(103,219,243,.45),transparent)}
+.support-benefits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;text-align:left}
+.support-benefit{display:flex;align-items:flex-start;gap:12px;min-height:75px;padding:14px;border:1px solid rgba(125,190,212,.13);border-radius:10px;background:rgba(9,25,42,.66);transition:transform .25s,border-color .25s,background .25s}
+.support-benefit:hover{transform:translateY(-3px);border-color:rgba(93,221,245,.42);background:rgba(15,45,64,.8)}
+.support-benefit>span{display:grid;place-items:center;flex:0 0 30px;height:30px;border-radius:8px;background:rgba(65,203,231,.11);color:#8cefff;font-size:17px;text-shadow:0 0 12px rgba(72,220,245,.5)}
+.support-benefit b{display:block;color:#eafaff;font-size:11px;font-weight:900}
+.support-benefit small{display:block;margin-top:5px;color:#91aaba;font-size:9px;line-height:1.6}
+.support-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:23px;padding-top:15px;border-top:1px solid rgba(125,190,212,.13);color:#7f9eae;font-size:8px;font-weight:900;letter-spacing:1.5px}
+.support-status{display:inline-flex;align-items:center;gap:7px;color:#8cefff}.support-status i{width:6px;height:6px;border-radius:50%;background:#58e8bb;box-shadow:0 0 10px #58e8bb}
+@keyframes supportEntrance{from{opacity:0;transform:translateY(12px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes supportReflection{0%,55%{transform:translateX(-75%) rotate(8deg);opacity:0}70%{opacity:1}100%{transform:translateX(75%) rotate(8deg);opacity:0}}
+@keyframes emblemPulse{0%,100%{box-shadow:0 0 22px rgba(45,194,229,.12),inset 0 0 18px rgba(255,255,255,.06)}50%{box-shadow:0 0 35px rgba(45,194,229,.32),inset 0 0 22px rgba(255,255,255,.1)}}
+@media(max-width:650px){.support-card-content{padding:27px 16px 20px}.support-benefits{grid-template-columns:1fr}.support-footer{align-items:flex-start;flex-direction:column;line-height:1.6}}
+@media(prefers-reduced-motion:reduce){.support-card,.support-card:before,.support-emblem{animation:none!important}.support-benefit{transition:none!important}}
 .coming-soon{min-height:225px;display:grid;place-items:center;text-align:center;padding:30px;border:1px dashed rgba(126,164,206,.3);border-radius:12px;background:linear-gradient(145deg,rgba(26,38,64,.58),rgba(10,22,38,.7)),url('/img/back.png') center/cover}
 .coming-soon .soon-icon{font-size:34px;filter:drop-shadow(0 0 14px rgba(67,206,239,.45))}.coming-soon h3{margin:9px 0 5px;font:800 25px 'Barlow Condensed';text-transform:uppercase}.coming-soon p{max-width:470px;margin:0;color:#91a9ba;font-size:11px;line-height:1.7}.soon-label{display:inline-block;margin-top:14px;padding:7px 12px;border:1px solid rgba(146,120,235,.4);border-radius:30px;color:#bba8ff;font-size:8px;font-weight:800;letter-spacing:1.5px}
 @keyframes cardFloat{0%,100%{transform:translateY(0) rotateX(0)}50%{transform:translateY(-5px) rotateX(1deg)}}
@@ -76,7 +100,6 @@ body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 12% 12%,rgb
 </head>
 <body>
 <div class="vb-background" aria-hidden="true"><video autoplay muted loop playsinline preload="metadata" poster="/img/back.png"><source src="/img/video.mp4" type="video/mp4"></video></div>
-<canvas id="vbParticles" aria-hidden="true"></canvas>
 <main class="wrap">
 <a class="back" href="dashboard.php">← VOLTAR AO PAINEL</a>
 <header class="head"><div class="tag">VIRTUAL BOOST ROLEPLAY</div><h1>APOIE O PROJETO</h1><p>Escolha seu pacote de Coins. Após a confirmação do pagamento,<br>as moedas ficarão prontas para resgate dentro do servidor automaticamente.</p></header>
@@ -84,9 +107,8 @@ body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 12% 12%,rgb
 <div class="shop-intro"><strong>Central de benefícios</strong><span>ESCOLHA SUA CATEGORIA</span></div>
 <nav class="categories" aria-label="Categorias da loja">
 <button class="category-tab active" type="button" data-category="coins" aria-selected="true"><b>✦ Coins</b><small>MOEDAS VIRTUAIS</small></button>
-<button class="category-tab" type="button" data-category="organizacoes" aria-selected="false"><b>♜ Organizações</b><small>VAGAS NAS CORPORAÇÕES</small></button>
+<button class="category-tab" type="button" data-category="beneficios" aria-selected="false"><b>✧ Benefícios ao Apoiar</b><small>VANTAGENS NO JOGO</small></button>
 <button class="category-tab" type="button" data-category="socio" aria-selected="false"><b>◆ Sócio</b><small>PLANOS E VANTAGENS</small></button>
-<button class="category-tab" type="button" data-category="extra" aria-selected="false"><b>✧ Extra</b><small>BENEFÍCIOS ADICIONAIS</small></button>
 </nav>
 <div class="category-content" id="category-coins">
 <div class="category-title"><div><h2>Pacotes de Coins</h2><p>Escolha a quantidade ideal e apoie o desenvolvimento da cidade.</p></div></div>
@@ -107,19 +129,31 @@ body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 12% 12%,rgb
 <p class="coin-rate">Preço base: R$ 2,00 a cada 5.000 Coins · desconto aplicado automaticamente no pagamento.</p>
 </div>
 </div>
-<div class="category-content" id="category-organizacoes" hidden>
-<div class="category-title"><div><h2>Organizações</h2><p>Encontre sua próxima corporação e faça parte da estrutura da cidade.</p></div></div>
-<div class="coming-soon"><div><div class="soon-icon">♜</div><h3>Vagas nas organizações</h3><p>Em breve, você poderá conferir as vagas disponíveis nas corporações e conhecer as oportunidades para ingressar em cada organização.</p><span class="soon-label">CATEGORIA EM PREPARAÇÃO</span></div></div>
+<div class="category-content" id="category-beneficios" hidden>
+<div class="category-title"><div><h2>Benefícios ao Apoiar</h2><p>Seu apoio fortalece o Virtual Boost e libera novas possibilidades dentro da cidade.</p></div></div>
+<article class="support-card">
+<canvas class="support-particles" aria-hidden="true"></canvas>
+<div class="support-card-glow" aria-hidden="true"></div>
+<div class="support-card-content">
+<span class="support-kicker">VIRTUAL BOOST · APOIADOR</span>
+<div class="support-emblem">✦</div>
+<h3>Seu apoio abre novas possibilidades.</h3>
+<p class="support-lead">Ao comprar Coins, você fortalece o desenvolvimento do servidor e desbloqueia acesso ao <b>Menu VIP</b> dentro do jogo.</p>
+<div class="support-divider"></div>
+<div class="support-benefits">
+<div class="support-benefit"><span>✧</span><div><b>Itens e acessórios</b><small>Acesse opções especiais para personalizar seu personagem.</small></div></div>
+<div class="support-benefit"><span>◈</span><div><b>Itens únicos</b><small>Conheça itens diferenciados disponíveis no Menu VIP.</small></div></div>
+<div class="support-benefit"><span>⌁</span><div><b>Mais veículos</b><small>Amplie suas possibilidades de mobilidade pela cidade.</small></div></div>
+<div class="support-benefit"><span>★</span><div><b>Respeito e salário</b><small>Tenha acesso a vantagens e benefícios especiais relacionados à progressão.</small></div></div>
+</div>
+<div class="support-footer"><span>APOIE O PROJETO. VIVA MAIS EXPERIÊNCIAS.</span><span class="support-status"><i></i> BENEFÍCIOS NO JOGO</span></div>
+</div>
+</article>
 </div>
 <div class="category-content" id="category-socio" hidden>
 <div class="category-title"><div><h2>Planos Sócio</h2><p>Benefícios especiais para quem fortalece o Virtual Boost.</p></div></div>
 <div class="coming-soon"><div><div class="soon-icon">◆</div><h3>Clube de Sócios</h3><p>Os planos e vantagens exclusivas serão apresentados aqui em uma seleção especial de categorias.</p><span class="soon-label">CATEGORIA EM PREPARAÇÃO</span></div></div>
-</div>
-<div class="category-content" id="category-extra" hidden>
-<div class="category-title"><div><h2>Extras</h2><p>Conteúdos e benefícios adicionais para sua experiência.</p></div></div>
-<div class="coming-soon"><div><div class="soon-icon">✧</div><h3>Benefícios extras</h3><p>Esta área receberá novos itens e opções especiais nas próximas atualizações da loja.</p><span class="soon-label">CATEGORIA EM PREPARAÇÃO</span></div></div>
-</div>
-</section>
+</div></section>
 <script>
 (function(){
  const tabs=document.querySelectorAll('.category-tab');
@@ -132,6 +166,28 @@ body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 12% 12%,rgb
   });
  });
 })();
+ // Partículas limitadas à área do card de benefícios.
+ (function(){
+  const card=document.querySelector('.support-card'),canvas=card&&card.querySelector('.support-particles');
+  if(!card||!canvas)return;
+  const ctx=canvas.getContext('2d');if(!ctx)return;
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let particles=[];
+  function resize(){
+   const rect=card.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,2);
+   canvas.width=Math.max(1,Math.floor(rect.width*dpr));canvas.height=Math.max(1,Math.floor(rect.height*dpr));
+   ctx.setTransform(dpr,0,0,dpr,0,0);
+   particles=Array.from({length:reduced?0:34},()=>({x:Math.random()*rect.width,y:Math.random()*rect.height,r:.7+Math.random()*1.6,v:.12+Math.random()*.32,a:.2+Math.random()*.55}));
+   if(!reduced)requestAnimationFrame(()=>draw(rect.width,rect.height));
+  }
+  function draw(w,h){
+   ctx.clearRect(0,0,w,h);
+   particles.forEach(p=>{ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle='rgba(126,235,255,'+p.a+')';ctx.shadowBlur=9;ctx.shadowColor='rgba(71,218,248,.8)';ctx.fill();p.y-=p.v;if(p.y< -4){p.y=h+4;p.x=Math.random()*w;}});
+   ctx.shadowBlur=0;requestAnimationFrame(()=>draw(w,h));
+  }
+  if('ResizeObserver'in window)new ResizeObserver(resize).observe(card);else window.addEventListener('resize',resize);
+  resize();
+ })();
  const range=document.getElementById('coinRange');
  if(range){
   const amount=document.getElementById('coinAmount');
