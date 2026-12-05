@@ -84,7 +84,7 @@ footer{padding:28px 0 24px;background:#050d19;border-top:1px solid var(--line)}.
 <header id="siteHeader"><div class="wrap nav">
 <a class="brand" href="#inicio" aria-label="Virtual Boost início"><img class="brand-logo" src="/img/logo2.png" alt="Virtual Boost"></a>
 <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" onclick="toggleMenu()">☰</button>
-<nav class="navlinks" id="navLinks"><a href="#sobre">O SERVIDOR</a><a href="#organizacoes">ORGANIZAÇÕES</a><a href="#midia">MÍDIA</a><a href="#entrar">COMO JOGAR</a><a href="/site/regras.php">REGRAS</a></nav>
+<nav class="navlinks" id="navLinks"><a href="#sobre">O SERVIDOR</a><a href="#sobre">ORGANIZAÇÕES</a><a href="#midia">MÍDIA</a><a href="#entrar">COMO JOGAR</a><a href="/site/regras.php">REGRAS</a></nav>
 <div class="nav-actions"><a class="nav-shop" href="site/loja.php">APOIE O PROJETO ✦</a><a class="nav-login" href="site/login.php">MINHA CONTA ↗</a></div>
 </div></header>
 <main>
@@ -134,21 +134,6 @@ footer{padding:28px 0 24px;background:#050d19;border-top:1px solid var(--line)}.
 <article class="feature"><div class="feature-art"><img src="/img/organizacoes/personagens/25-policia-federal.png" alt="Personagem POLÍCIA FEDERAL em estilo de arte GTA" loading="lazy" onerror="this.style.opacity='0';this.closest('.feature-art').classList.add('art-pendente')"></div><div class="feature-copy"><span class="feature-kicker">INVESTIGAÇÃO FEDERAL</span><h3>POLÍCIA FEDERAL</h3><p>Combata organizações e conduza grandes operações.</p></div></article>
 <article class="feature"><div class="feature-art"><img src="/img/organizacoes/personagens/26-triads.png" alt="Personagem TRIADS em estilo de arte GTA" loading="lazy" onerror="this.style.opacity='0';this.closest('.feature-art').classList.add('art-pendente')"></div><div class="feature-copy"><span class="feature-kicker">TRÍADE</span><h3>TRIADS</h3><p>Influência, estratégia e negócios clandestinos.</p></div></article>
 </div><div class="carousel-controls"><button class="carousel-arrow" type="button" id="featurePrev" aria-label="Grupo anterior">‹</button><div class="carousel-status"><span id="featurePosition">01–03 / 26</span><div class="carousel-progress"><span id="featureProgress"></span></div></div><button class="carousel-arrow" type="button" id="featureNext" aria-label="Próximo grupo">›</button></div></div></div></section>
-<section class="content-section orgs-section" id="organizacoes">
-<div class="wrap">
-<div class="section-head center">
-<div class="section-tag">FAÇA PARTE DA CIDADE</div>
-<h2 class="section-title">Encontre sua <span class="gradient-text">organização.</span></h2>
-<p class="section-desc">Conheça as organizações do Virtual Boost, confira a liderança e veja quais estão abertas para receber novos integrantes.</p>
-</div>
-<div class="orgs-toolbar">
-<div class="orgs-counter"><span class="orgs-counter-dot"></span><span id="orgsCount">26 ORGANIZAÇÕES</span></div>
-<div class="orgs-legend"><span><i class="legend-open"></i> DISPONÍVEL</span><span><i class="legend-closed"></i> OCUPADA</span></div>
-</div>
-<div class="orgs-grid" id="orgsGrid" aria-live="polite"></div>
-<p class="orgs-footnote">As candidaturas são encaminhadas exclusivamente para o Discord oficial do Virtual Boost. Consulte a equipe para confirmar os requisitos e a disponibilidade antes de iniciar seu processo.</p>
-</div>
-</section>
 <section class="content-section" id="midia"><div class="wrap">
 <div class="section-head"><div class="section-tag">DÊ UMA OLHADA</div><h2 class="section-title">A cidade em movimento.</h2><p class="section-desc">Conheça um pouco do universo e da experiência que estamos construindo no Virtual Boost.</p></div>
 <div class="gallery">
@@ -182,10 +167,7 @@ footer{padding:28px 0 24px;background:#050d19;border-top:1px solid var(--line)}.
 </div></div>
 <script>
 (()=>{const viewport=document.getElementById('featureCarousel'),track=document.getElementById('featureTrack'),prev=document.getElementById('featurePrev'),next=document.getElementById('featureNext'),position=document.getElementById('featurePosition'),progress=document.getElementById('featureProgress');if(!viewport||!track)return;const cards=[...track.children];let page=0;const visible=()=>window.innerWidth<=700?1:window.innerWidth<=900?2:3;const pages=()=>Math.ceil(cards.length/visible());function render(){const count=visible(),total=pages();page=Math.min(page,total-1);const gap=parseFloat(getComputedStyle(track).gap)||22,step=cards[0].getBoundingClientRect().width+gap;track.style.transform='translateX('+(-page*count*step)+'px)';const first=page*count+1,last=Math.min(cards.length,first+count-1);position.textContent=String(first).padStart(2,'0')+'–'+String(last).padStart(2,'0')+' / '+String(cards.length).padStart(2,'0');progress.style.width=((page+1)/total*100)+'%';prev.disabled=page===0;next.disabled=page===total-1;prev.style.opacity=prev.disabled?'.35':'1';next.style.opacity=next.disabled?'.35':'1';}prev.addEventListener('click',()=>{page=Math.max(0,page-1);render()});next.addEventListener('click',()=>{page=Math.min(pages()-1,page+1);render()});window.addEventListener('resize',render);render()})();
-(()=>{const track=document.getElementById('orgWheelTrack'),prev=document.getElementById('orgPrev'),next=document.getElementById('orgNext'),position=document.getElementById('orgPosition'),dots=[...document.querySelectorAll('#orgDots button')];if(!track)return;const cards=[...track.querySelectorAll('.org-sticker')];let active=0,timer;function render(){cards.forEach((card,i)=>{const selected=i===active;card.classList.toggle('active',selected);card.setAttribute('aria-pressed',String(selected));});dots.forEach((dot,i)=>dot.classList.toggle('active',i===active));position.textContent=String(active+1).padStart(2,'0')+' / '+String(cards.length).padStart(2,'0');if(window.innerWidth<=700){const card=cards[active],left=card.offsetLeft-(track.clientWidth-card.offsetWidth)/2;track.scrollTo({left,behavior:'smooth'});}}function go(step){active=(active+step+cards.length)%cards.length;render()}function restart(){clearInterval(timer);if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)timer=setInterval(()=>go(1),5000)}prev.addEventListener('click',()=>{go(-1);restart()});next.addEventListener('click',()=>{go(1);restart()});cards.forEach((card,i)=>card.addEventListener('click',()=>{active=i;render();restart()}));dots.forEach((dot,i)=>dot.addEventListener('click',()=>{active=i;render();restart()}));const wheel=document.getElementById('orgWheel');wheel.addEventListener('mouseenter',()=>clearInterval(timer));wheel.addEventListener('mouseleave',restart);render();restart()})();
-function toggleMenu(){const nav=document.getElementById('navLinks'),btn=document.querySelector('.menu-toggle');const open=nav.classList.toggle('open');btn.setAttribute('aria-expanded',String(open));}
-document.querySelectorAll('#navLinks a').forEach(a=>a.addEventListener('click',()=>{document.getElementById('navLinks').classList.remove('open');document.querySelector('.menu-toggle').setAttribute('aria-expanded','false');}));
-function copyIP(){const ip='PLAY.VIRTUALBOOST.ONLINE:7777',btn=document.getElemen// Cadastro das organizações. Edite "lider" e "ocupada" conforme a situação atual da cidade.
+// Cadastro das organizações. Edite "lider" e "ocupada" conforme a situação atual da cidade.
 const ORGANIZACOES = [
 {id:1,nome:"Polícia Militar",grupo:"SEGURANÇA PÚBLICA",lider:"Não informado",ocupada:false,imagem:"01-policia-militar.jpg"},
 {id:2,nome:"BOPE",grupo:"FORÇAS ESPECIAIS",lider:"Não informado",ocupada:false,imagem:"02-bope.jpg"},
