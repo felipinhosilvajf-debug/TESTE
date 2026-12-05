@@ -119,6 +119,10 @@ body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 12% 12%,rgb
 .org-card.is-occupied .org-status{border-color:rgba(255,83,110,.3);background:rgba(190,35,65,.12);color:#ff8295}
 .org-card.is-occupied .org-status:before{background:#ff526e;box-shadow:0 0 8px #ff526e}
 .org-card.is-occupied .org-action{background:linear-gradient(105deg,#4b2732,#39232c);border-color:rgba(255,90,110,.2);color:#ff9cab}
+.org-responsibility{margin:14px 3px 8px;padding:17px 18px;border:1px solid rgba(245,158,11,.32);border-left:4px solid #e9a23b;border-radius:9px;background:linear-gradient(110deg,rgba(125,75,20,.17),rgba(25,31,40,.72));}
+.org-responsibility strong{display:block;margin-bottom:7px;color:#f4c36c;font-size:10px;font-weight:900;letter-spacing:1.1px}
+.org-responsibility p{margin:0;color:#b9c4ce;font-size:10px;line-height:1.8}
+.org-responsibility b{color:#f4e4c5}
 .org-free-note{position:relative;margin:20px 3px 4px;padding:22px 20px;border:1px solid rgba(73,220,174,.3);border-radius:12px;background:linear-gradient(120deg,rgba(27,119,93,.16),rgba(16,43,60,.8));text-align:center;box-shadow:inset 0 0 30px rgba(57,212,161,.05)}
 .org-free-note strong{display:block;margin-bottom:7px;color:#82f0c3;font:900 24px 'Barlow Condensed';text-transform:uppercase}
 .org-free-note p{max-width:760px;margin:0 auto;color:#b1c7d1;font-size:11px;line-height:1.8}
@@ -306,6 +310,7 @@ body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 12% 12%,rgb
  <button class="org-action" type="button" disabled><?= isset($organizacoesOcupadas[26]) ? 'NÃO DISPONÍVEL' : 'PAGAMENTO EM INTEGRAÇÃO' ?></button></div></article></div>
 <aside class="org-free-note"><strong>♜ Conquiste sua organização gratuitamente</strong><p>Você também pode assumir uma organização sem pagar os R$ 50,00. Para isso, é necessário reunir uma equipe com <b>no mínimo 5 membros</b> e atender aos requisitos da administração. A aprovação é feita pela equipe do Virtual Boost.</p></aside>
 <p class="note">A disponibilidade é consultada pelos registros <b>pLider</b> dos arquivos de jogadores. A contratação online será habilitada após a integração segura com a GameMode.</p>
+<div class="org-responsibility"><strong>⚠️ AVISO IMPORTANTE — RESPONSABILIDADE DA LIDERANÇA</strong><p>O Virtual Boost não se responsabiliza pela perda do cargo de líder decorrente de <b>má gestão, descumprimento das regras</b> ou outras condutas que justifiquem a remoção da liderança pela administração. A aquisição da liderança não concede imunidade às regras do servidor nem garante permanência no cargo.</p></div>
 </div>
 <div class="category-content" id="category-socio" hidden>
 <div class="category-title"><div><h2>Planos Sócio</h2><p>Benefícios especiais para quem fortalece o Virtual Boost.</p></div></div>
