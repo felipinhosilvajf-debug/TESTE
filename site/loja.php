@@ -18,6 +18,37 @@ $coinsDiscountStart = 50000;
 $coinsDiscount = 0.10;
 $coinsStep = 5000;
 function hLoja($v) { return htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8'); }
+
+$organizacoes = [
+  1=>'Polícia Militar', 2=>'BOPE', 3=>'Exército', 4=>'SAMU',
+  5=>'Los Aztecas', 6=>'Taliban', 7=>'Prefeitura', 8=>'Rede Globo',
+  9=>'Taxistas', 10=>'PCC', 11=>'ROTA', 12=>'GATE',
+  13=>'DETRAN', 14=>'Groove Street', 15=>'Al-Qaeda', 16=>'Polícia Civil',
+  17=>'Ballas', 18=>'Vagos', 19=>'Máfia Yakuza', 20=>'Sons of Anarchy',
+  21=>'Máfia Cosa Nostra', 22=>'Comando Vermelho', 23=>'Mayans',
+  24=>'Polícia Federal', 25=>'Triads', 26=>'Organização 26'
+];
+// O status é lido diretamente dos arquivos persistidos dos jogadores.
+function carregarLiderancasLoja(array $organizacoes): array {
+    $ocupadas = [];
+    $pasta = __DIR__ . '/../scriptfiles/Players';
+    if (!is_dir($pasta)) return $ocupadas;
+    foreach (glob($pasta . '/*') ?: [] as $arquivo) {
+        if (!is_file($arquivo)) continue;
+        $linhas = @file($arquivo, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
+        if (!$linhas) continue;
+        foreach ($linhas as $linha) {
+            if (preg_match('/^\\s*pLider\\s*=\\s*(\\d+)\\s*$/i', $linha, $m)) {
+                $id = (int)$m[1];
+                if (isset($organizacoes[$id])) $ocupadas[$id] = true;
+                break;
+            }
+        }
+    }
+    return $ocupadas;
+}
+$organizacoesOcupadas = carregarLiderancasLoja($organizacoes);
+
 ?>
 <!DOCTYPE html>
 <html lang="pt-BR">
@@ -65,6 +96,39 @@ body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 12% 12%,rgb
 @media(max-width:650px){.coin-selector{padding:21px 16px}}
 .coming-soon{min-height:225px;display:grid;place-items:center;text-align:center;padding:30px;border:1px dashed rgba(126,164,206,.3);border-radius:12px;background:linear-gradient(145deg,rgba(26,38,64,.58),rgba(10,22,38,.7)),url('/img/back.png') center/cover}
 .coming-soon .soon-icon{font-size:34px;filter:drop-shadow(0 0 14px rgba(67,206,239,.45))}.coming-soon h3{margin:9px 0 5px;font:800 25px 'Barlow Condensed';text-transform:uppercase}.coming-soon p{max-width:470px;margin:0;color:#91a9ba;font-size:11px;line-height:1.7}.soon-label{display:inline-block;margin-top:14px;padding:7px 12px;border:1px solid rgba(146,120,235,.4);border-radius:30px;color:#bba8ff;font-size:8px;font-weight:800;letter-spacing:1.5px}
+
+.org-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:17px;padding:8px 3px 16px;perspective:1100px}
+.org-card{--org-accent:#42d9ee;position:relative;isolation:isolate;overflow:hidden;min-height:285px;border:1px solid color-mix(in srgb,var(--org-accent) 48%,transparent);border-radius:13px;background:linear-gradient(155deg,rgba(17,36,58,.97),rgba(7,17,30,.98));box-shadow:0 15px 35px rgba(0,0,0,.3),inset 0 0 32px color-mix(in srgb,var(--org-accent) 9%,transparent);transition:transform .35s,border-color .35s,box-shadow .35s;animation:orgFloat 5s ease-in-out infinite}
+.org-card:nth-child(3n){animation-delay:-1.7s}.org-card:nth-child(3n+1){animation-delay:-3s}
+.org-card:hover{transform:translateY(-8px) rotateX(3deg) scale(1.015);border-color:var(--org-accent);box-shadow:0 22px 45px rgba(0,0,0,.45),0 0 25px color-mix(in srgb,var(--org-accent) 20%,transparent)}
+.org-art{height:128px;display:grid;place-items:center;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 35%,color-mix(in srgb,var(--org-accent) 36%,transparent),transparent 58%),linear-gradient(135deg,#111d31,#07111d)}
+.org-art:before{content:"";position:absolute;inset:-50%;background:repeating-linear-gradient(120deg,transparent 0 17px,color-mix(in srgb,var(--org-accent) 12%,transparent) 18px 19px);transform:translateX(-15%);animation:orgSweep 9s linear infinite}
+.org-art:after{content:"";position:absolute;width:170px;height:170px;border:1px solid color-mix(in srgb,var(--org-accent) 35%,transparent);border-radius:50%;box-shadow:0 0 0 16px color-mix(in srgb,var(--org-accent) 5%,transparent),0 0 35px color-mix(in srgb,var(--org-accent) 20%,transparent);animation:orgPulse 4s ease-in-out infinite}
+.org-symbol{z-index:1;font-size:58px;filter:drop-shadow(0 0 17px color-mix(in srgb,var(--org-accent) 65%,transparent));animation:orgSymbol 4s ease-in-out infinite}
+.org-info{padding:15px 15px 16px;text-align:center}
+.org-id{color:var(--org-accent);font-size:9px;font-weight:900;letter-spacing:2px}
+.org-info h3{margin:5px 0 7px;font:900 25px/1.05 'Barlow Condensed';text-transform:uppercase;color:#f2fbff}
+.org-status{display:inline-flex;align-items:center;gap:6px;margin:0 0 10px;padding:6px 9px;border:1px solid rgba(75,225,170,.28);border-radius:30px;background:rgba(35,190,135,.09);color:#77edbd;font-size:8px;font-weight:900;letter-spacing:1px}
+.org-status:before{content:"";width:6px;height:6px;border-radius:50%;background:#52e6a7;box-shadow:0 0 8px #52e6a7}
+.org-price{font:900 25px 'Barlow Condensed';color:#fff;margin:0 0 10px}
+.org-price small{display:block;color:#8fa8b8;font:700 8px Inter,sans-serif;letter-spacing:1.5px;margin-bottom:2px}
+.org-card .org-action{display:block;width:100%;padding:11px 8px;border:1px solid color-mix(in srgb,var(--org-accent) 55%,transparent);border-radius:7px;background:linear-gradient(105deg,#6438ba,#286fae 60%,#149db5);color:white;font-size:9px;font-weight:900;letter-spacing:.8px;cursor:not-allowed;opacity:.78}
+.org-card.is-occupied{filter:saturate(.65)}
+.org-card.is-occupied .org-art{filter:grayscale(.35)}
+.org-card.is-occupied:after{content:"NÃO DISPONÍVEL";position:absolute;z-index:4;top:36px;right:-43px;width:190px;padding:9px 0;transform:rotate(35deg);text-align:center;background:linear-gradient(90deg,#9f1239,#ef334f,#9f1239);color:#fff;font-size:10px;font-weight:1000;letter-spacing:1.1px;box-shadow:0 5px 18px rgba(0,0,0,.5);border-top:1px solid rgba(255,255,255,.35);border-bottom:1px solid rgba(0,0,0,.25)}
+.org-card.is-occupied .org-status{border-color:rgba(255,83,110,.3);background:rgba(190,35,65,.12);color:#ff8295}
+.org-card.is-occupied .org-status:before{background:#ff526e;box-shadow:0 0 8px #ff526e}
+.org-card.is-occupied .org-action{background:linear-gradient(105deg,#4b2732,#39232c);border-color:rgba(255,90,110,.2);color:#ff9cab}
+.org-free-note{position:relative;margin:20px 3px 4px;padding:22px 20px;border:1px solid rgba(73,220,174,.3);border-radius:12px;background:linear-gradient(120deg,rgba(27,119,93,.16),rgba(16,43,60,.8));text-align:center;box-shadow:inset 0 0 30px rgba(57,212,161,.05)}
+.org-free-note strong{display:block;margin-bottom:7px;color:#82f0c3;font:900 24px 'Barlow Condensed';text-transform:uppercase}
+.org-free-note p{max-width:760px;margin:0 auto;color:#b1c7d1;font-size:11px;line-height:1.8}
+.org-free-note b{color:#fff}
+@keyframes orgFloat{0%,100%{translate:0 0}50%{translate:0 -4px}}
+@keyframes orgSweep{0%{transform:translateX(-20%)}100%{transform:translateX(20%)}}
+@keyframes orgPulse{0%,100%{transform:scale(.88);opacity:.55}50%{transform:scale(1.08);opacity:1}}
+@keyframes orgSymbol{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-5px) scale(1.07)}}
+@media(prefers-reduced-motion:reduce){.org-card,.org-art:before,.org-art:after,.org-symbol{animation:none!important;transition:none!important}}
+
 @keyframes cardFloat{0%,100%{transform:translateY(0) rotateX(0)}50%{transform:translateY(-5px) rotateX(1deg)}}
 @keyframes cardShine{0%,55%{left:-65%;opacity:0}68%{opacity:1}100%{left:130%;opacity:0}}
 @keyframes panelIn{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
@@ -108,8 +172,140 @@ body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 12% 12%,rgb
 </div>
 </div>
 <div class="category-content" id="category-organizacoes" hidden>
-<div class="category-title"><div><h2>Organizações</h2><p>Encontre sua próxima corporação e faça parte da estrutura da cidade.</p></div></div>
-<div class="coming-soon"><div><div class="soon-icon">♜</div><h3>Vagas nas organizações</h3><p>Em breve, você poderá conferir as vagas disponíveis nas corporações e conhecer as oportunidades para ingressar em cada organização.</p><span class="soon-label">CATEGORIA EM PREPARAÇÃO</span></div></div>
+<div class="category-title"><div><h2>Central de Organizações</h2><p>Consulte a disponibilidade das 26 organizações e conheça as oportunidades de liderança.</p></div></div>
+<div class="org-grid"><article class="org-card <?= isset($organizacoesOcupadas[1]) ? 'is-occupied' : '' ?>" style="--org-accent:#39b9ef">
+ <div class="org-art"><span class="org-symbol" aria-hidden="true">🚔</span></div>
+ <div class="org-info"><span class="org-id">ORGANIZAÇÃO #01</span><h3>Polícia Militar</h3>
+ <span class="org-status"><?= isset($organizacoesOcupadas[1]) ? 'LIDERANÇA OCUPADA' : 'VAGA DISPONÍVEL' ?></span>
+ <div class="org-price"><small>VALOR PARA ASSUMIR</small>R$ 50,00</div>
+ <button class="org-action" type="button" disabled><?= isset($organizacoesOcupadas[1]) ? 'NÃO DISPONÍVEL' : 'PAGAMENTO EM INTEGRAÇÃO' ?></button></div></article><article class="org-card <?= isset($organizacoesOcupadas[2]) ? 'is-occupied' : '' ?>" style="--org-accent:#59d6e8">
+ <div class="org-art"><span class="org-symbol" aria-hidden="true">🛡️</span></div>
+ <div class="org-info"><span class="org-id">ORGANIZAÇÃO #02</span><h3>BOPE</h3>
+ <span class="org-status"><?= isset($organizacoesOcupadas[2]) ? 'LIDERANÇA OCUPADA' : 'VAGA DISPONÍVEL' ?></span>
+ <div class="org-price"><small>VALOR PARA ASSUMIR</small>R$ 50,00</div>
+ <button class="org-action" type="button" disabled><?= isset($organizacoesOcupadas[2]) ? 'NÃO DISPONÍVEL' : 'PAGAMENTO EM INTEGRAÇÃO' ?></button></div></article><article class="org-card <?= isset($organizacoesOcupadas[3]) ? 'is-occupied' : '' ?>" style="--org-accent:#b4c77a">
+ <div class="org-art"><span class="org-symbol" aria-hidden="true">🎖️</span></div>
+ <div class="org-info"><span class="org-id">ORGANIZAÇÃO #03</span><h3>Exército</h3>
+ <span class="org-status"><?= isset($organizacoesOcupadas[3]) ? 'LIDERANÇA OCUPADA' : 'VAGA DISPONÍVEL' ?></span>
+ <div class="org-price"><small>VALOR PARA ASSUMIR</small>R$ 50,00</div>
+ <button class="org-action" type="button" disabled><?= isset($organizacoesOcupadas[3]) ? 'NÃO DISPONÍVEL' : 'PAGAMENTO EM INTEGRAÇÃO' ?></button></div></article><article class="org-card <?= isset($organizacoesOcupadas[4]) ? 'is-occupied' : '' ?>" style="--org-accent:#ff647c">
+ <div class="org-art"><span class="org-symbol" aria-hidden="true">🚑</span></div>
+ <div class="org-info"><span class="org-id">ORGANIZAÇÃO #04</span><h3>SAMU</h3>
+ <span class="org-status"><?= isset($organizacoesOcupadas[4]) ? 'LIDERANÇA OCUPADA' : 'VAGA DISPONÍVEL' ?></span>
+ <div class="org-price"><small>VALOR PARA ASSUMIR</small>R$ 50,00</div>
+ <button class="org-action" type="button" disabled><?= isset($organizacoesOcupadas[4]) ? 'NÃO DISPONÍVEL' : 'PAGAMENTO EM INTEGRAÇÃO' ?></button></div></article><article class="org-card <?= isset($organizacoesOcupadas[5]) ? 'is-occupied' : '' ?>" style="--org-accent:#e5b34d">
+ <div class="org-art"><span class="org-symbol" aria-hidden="true">🌵</span></div>
+ <div class="org-info"><span class="org-id">ORGANIZAÇÃO #05</span><h3>Los Aztecas</h3>
+ <span class="org-status"><?= isset($organizacoesOcupadas[5]) ? 'LIDERANÇA OCUPADA' : 'VAGA DISPONÍVEL' ?></span>
+ <div class="org-price"><small>VALOR PARA ASSUMIR</small>R$ 50,00</div>
+ <button class="org-action" type="button" disabled><?= isset($organizacoesOcupadas[5]) ? 'NÃO DISPONÍVEL' : 'PAGAMENTO EM INTEGRAÇÃO' ?></button></div></article><article class="org-card <?= isset($organizacoesOcupadas[6]) ? 'is-occupied' : '' ?>" style="--org-accent:#c8a77c">
+ <div class="org-art"><span class="org-symbol" aria-hidden="true">⚔️</span></div>
+ <div class="org-info"><span class="org-id">ORGANIZAÇÃO #06</span><h3>Taliban</h3>
+ <span class="org-status"><?= isset($organizacoesOcupadas[6]) ? 'LIDERANÇA OCUPADA' : 'VAGA DISPONÍVEL' ?></span>
+ <div class="org-price"><small>VALOR PARA ASSUMIR</small>R$ 50,00</div>
+ <button class="org-action" type="button" disabled><?= isset($organizacoesOcupadas[6]) ? 'NÃO DISPONÍVEL' : 'PAGAMENTO EM INTEGRAÇÃO' ?></button></div></article><article class="org-card <?= isset($organizacoesOcupadas[7]) ? 'is-occupied' : '' ?>" style="--org-accent:#c4b5fd">
+ <div class="org-art"><span class="org-symbol" aria-hidden="true">🏛️</span></div>
+ <div class="org-info"><span class="org-id">ORGANIZAÇÃO #07</span><h3>Prefeitura</h3>
+ <span class="org-status"><?= isset($organizacoesOcupadas[7]) ? 'LIDERANÇA OCUPADA' : 'VAGA DISPONÍVEL' ?></span>
+ <div class="org-price"><small>VALOR PARA ASSUMIR</small>R$ 50,00</div>
+ <button class="org-action" type="button" disabled><?= isset($organizacoesOcupadas[7]) ? 'NÃO DISPONÍVEL' : 'PAGAMENTO EM INTEGRAÇÃO' ?></button></div></article><article class="org-card <?= isset($organizacoesOcupadas[8]) ? 'is-occupied' : '' ?>" style="--org-accent:#77d8ed">
+ <div class="org-art"><span class="org-symbol" aria-hidden="true">📺</span></div>
+ <div class="org-info"><span class="org-id">ORGANIZAÇÃO #08</span><h3>Rede Globo</h3>
+ <span class="org-status"><?= isset($organizacoesOcupadas[8]) ? 'LIDERANÇA OCUPADA' : 'VAGA DISPONÍVEL' ?></span>
+ <div class="org-price"><small>VALOR PARA ASSUMIR</small>R$ 50,00</div>
+ <button class="org-action" type="button" disabled><?= isset($organizacoesOcupadas[8]) ? 'NÃO DISPONÍVEL' : 'PAGAMENTO EM INTEGRAÇÃO' ?></button></div></article><article class="org-card <?= isset($organizacoesOcupadas[9]) ? 'is-occupied' : '' ?>" style="--org-accent:#f5cf55">
+ <div class="org-art"><span class="org-symbol" aria-hidden="true">🚕</span></div>
+ <div class="org-info"><span class="org-id">ORGANIZAÇÃO #09</span><h3>Taxistas</h3>
+ <span class="org-status"><?= isset($organizacoesOcupadas[9]) ? 'LIDERANÇA OCUPADA' : 'VAGA DISPONÍVEL' ?></span>
+ <div class="org-price"><small>VALOR PARA ASSUMIR</small>R$ 50,00</div>
+ <button class="org-action" type="button" disabled><?= isset($organizacoesOcupadas[9]) ? 'NÃO DISPONÍVEL' : 'PAGAMENTO EM INTEGRAÇÃO' ?></button></div></article><article class="org-card <?= isset($organizacoesOcupadas[10]) ? 'is-occupied' : '' ?>" style="--org-accent:#d1a0a0">
+ <div class="org-art"><span class="org-symbol" aria-hidden="true">💀</span></div>
+ <div class="org-info"><span class="org-id">ORGANIZAÇÃO #10</span><h3>PCC</h3>
+ <span class="org-status"><?= isset($organizacoesOcupadas[10]) ? 'LIDERANÇA OCUPADA' : 'VAGA DISPONÍVEL' ?></span>
+ <div class="org-price"><small>VALOR PARA ASSUMIR</small>R$ 50,00</div>
+ <button class="org-action" type="button" disabled><?= isset($organizacoesOcupadas[10]) ? 'NÃO DISPONÍVEL' : 'PAGAMENTO EM INTEGRAÇÃO' ?></button></div></article><article class="org-card <?= isset($organizacoesOcupadas[11]) ? 'is-occupied' : '' ?>" style="--org-accent:#e58b55">
+ <div class="org-art"><span class="org-symbol" aria-hidden="true">🚨</span></div>
+ <div class="org-info"><span class="org-id">ORGANIZAÇÃO #11</span><h3>ROTA</h3>
+ <span class="org-status"><?= isset($organizacoesOcupadas[11]) ? 'LIDERANÇA OCUPADA' : 'VAGA DISPONÍVEL' ?></span>
+ <div class="org-price"><small>VALOR PARA ASSUMIR</small>R$ 50,00</div>
+ <button class="org-action" type="button" disabled><?= isset($organizacoesOcupadas[11]) ? 'NÃO DISPONÍVEL' : 'PAGAMENTO EM INTEGRAÇÃO' ?></button></div></article><article class="org-card <?= isset($organizacoesOcupadas[12]) ? 'is-occupied' : '' ?>" style="--org-accent:#83b8e8">
+ <div class="org-art"><span class="org-symbol" aria-hidden="true">🎯</span></div>
+ <div class="org-info"><span class="org-id">ORGANIZAÇÃO #12</span><h3>GATE</h3>
+ <span class="org-status"><?= isset($organizacoesOcupadas[12]) ? 'LIDERANÇA OCUPADA' : 'VAGA DISPONÍVEL' ?></span>
+ <div class="org-price"><small>VALOR PARA ASSUMIR</small>R$ 50,00</div>
+ <button class="org-action" type="button" disabled><?= isset($organizacoesOcupadas[12]) ? 'NÃO DISPONÍVEL' : 'PAGAMENTO EM INTEGRAÇÃO' ?></button></div></article><article class="org-card <?= isset($organizacoesOcupadas[13]) ? 'is-occupied' : '' ?>" style="--org-accent:#75d6b0">
+ <div class="org-art"><span class="org-symbol" aria-hidden="true">🚦</span></div>
+ <div class="org-info"><span class="org-id">ORGANIZAÇÃO #13</span><h3>DETRAN</h3>
+ <span class="org-status"><?= isset($organizacoesOcupadas[13]) ? 'LIDERANÇA OCUPADA' : 'VAGA DISPONÍVEL' ?></span>
+ <div class="org-price"><small>VALOR PARA ASSUMIR</small>R$ 50,00</div>
+ <button class="org-action" type="button" disabled><?= isset($organizacoesOcupadas[13]) ? 'NÃO DISPONÍVEL' : 'PAGAMENTO EM INTEGRAÇÃO' ?></button></div></article><article class="org-card <?= isset($organizacoesOcupadas[14]) ? 'is-occupied' : '' ?>" style="--org-accent:#75d5a2">
+ <div class="org-art"><span class="org-symbol" aria-hidden="true">🎧</span></div>
+ <div class="org-info"><span class="org-id">ORGANIZAÇÃO #14</span><h3>Groove Street</h3>
+ <span class="org-status"><?= isset($organizacoesOcupadas[14]) ? 'LIDERANÇA OCUPADA' : 'VAGA DISPONÍVEL' ?></span>
+ <div class="org-price"><small>VALOR PARA ASSUMIR</small>R$ 50,00</div>
+ <button class="org-action" type="button" disabled><?= isset($organizacoesOcupadas[14]) ? 'NÃO DISPONÍVEL' : 'PAGAMENTO EM INTEGRAÇÃO' ?></button></div></article><article class="org-card <?= isset($organizacoesOcupadas[15]) ? 'is-occupied' : '' ?>" style="--org-accent:#c4a78a">
+ <div class="org-art"><span class="org-symbol" aria-hidden="true">☠️</span></div>
+ <div class="org-info"><span class="org-id">ORGANIZAÇÃO #15</span><h3>Al-Qaeda</h3>
+ <span class="org-status"><?= isset($organizacoesOcupadas[15]) ? 'LIDERANÇA OCUPADA' : 'VAGA DISPONÍVEL' ?></span>
+ <div class="org-price"><small>VALOR PARA ASSUMIR</small>R$ 50,00</div>
+ <button class="org-action" type="button" disabled><?= isset($organizacoesOcupadas[15]) ? 'NÃO DISPONÍVEL' : 'PAGAMENTO EM INTEGRAÇÃO' ?></button></div></article><article class="org-card <?= isset($organizacoesOcupadas[16]) ? 'is-occupied' : '' ?>" style="--org-accent:#6fb9df">
+ <div class="org-art"><span class="org-symbol" aria-hidden="true">🔎</span></div>
+ <div class="org-info"><span class="org-id">ORGANIZAÇÃO #16</span><h3>Polícia Civil</h3>
+ <span class="org-status"><?= isset($organizacoesOcupadas[16]) ? 'LIDERANÇA OCUPADA' : 'VAGA DISPONÍVEL' ?></span>
+ <div class="org-price"><small>VALOR PARA ASSUMIR</small>R$ 50,00</div>
+ <button class="org-action" type="button" disabled><?= isset($organizacoesOcupadas[16]) ? 'NÃO DISPONÍVEL' : 'PAGAMENTO EM INTEGRAÇÃO' ?></button></div></article><article class="org-card <?= isset($organizacoesOcupadas[17]) ? 'is-occupied' : '' ?>" style="--org-accent:#b99af5">
+ <div class="org-art"><span class="org-symbol" aria-hidden="true">💜</span></div>
+ <div class="org-info"><span class="org-id">ORGANIZAÇÃO #17</span><h3>Ballas</h3>
+ <span class="org-status"><?= isset($organizacoesOcupadas[17]) ? 'LIDERANÇA OCUPADA' : 'VAGA DISPONÍVEL' ?></span>
+ <div class="org-price"><small>VALOR PARA ASSUMIR</small>R$ 50,00</div>
+ <button class="org-action" type="button" disabled><?= isset($organizacoesOcupadas[17]) ? 'NÃO DISPONÍVEL' : 'PAGAMENTO EM INTEGRAÇÃO' ?></button></div></article><article class="org-card <?= isset($organizacoesOcupadas[18]) ? 'is-occupied' : '' ?>" style="--org-accent:#e7d36a">
+ <div class="org-art"><span class="org-symbol" aria-hidden="true">💛</span></div>
+ <div class="org-info"><span class="org-id">ORGANIZAÇÃO #18</span><h3>Vagos</h3>
+ <span class="org-status"><?= isset($organizacoesOcupadas[18]) ? 'LIDERANÇA OCUPADA' : 'VAGA DISPONÍVEL' ?></span>
+ <div class="org-price"><small>VALOR PARA ASSUMIR</small>R$ 50,00</div>
+ <button class="org-action" type="button" disabled><?= isset($organizacoesOcupadas[18]) ? 'NÃO DISPONÍVEL' : 'PAGAMENTO EM INTEGRAÇÃO' ?></button></div></article><article class="org-card <?= isset($organizacoesOcupadas[19]) ? 'is-occupied' : '' ?>" style="--org-accent:#ee7777">
+ <div class="org-art"><span class="org-symbol" aria-hidden="true">🐉</span></div>
+ <div class="org-info"><span class="org-id">ORGANIZAÇÃO #19</span><h3>Máfia Yakuza</h3>
+ <span class="org-status"><?= isset($organizacoesOcupadas[19]) ? 'LIDERANÇA OCUPADA' : 'VAGA DISPONÍVEL' ?></span>
+ <div class="org-price"><small>VALOR PARA ASSUMIR</small>R$ 50,00</div>
+ <button class="org-action" type="button" disabled><?= isset($organizacoesOcupadas[19]) ? 'NÃO DISPONÍVEL' : 'PAGAMENTO EM INTEGRAÇÃO' ?></button></div></article><article class="org-card <?= isset($organizacoesOcupadas[20]) ? 'is-occupied' : '' ?>" style="--org-accent:#d5d5d5">
+ <div class="org-art"><span class="org-symbol" aria-hidden="true">🏍️</span></div>
+ <div class="org-info"><span class="org-id">ORGANIZAÇÃO #20</span><h3>Sons of Anarchy</h3>
+ <span class="org-status"><?= isset($organizacoesOcupadas[20]) ? 'LIDERANÇA OCUPADA' : 'VAGA DISPONÍVEL' ?></span>
+ <div class="org-price"><small>VALOR PARA ASSUMIR</small>R$ 50,00</div>
+ <button class="org-action" type="button" disabled><?= isset($organizacoesOcupadas[20]) ? 'NÃO DISPONÍVEL' : 'PAGAMENTO EM INTEGRAÇÃO' ?></button></div></article><article class="org-card <?= isset($organizacoesOcupadas[21]) ? 'is-occupied' : '' ?>" style="--org-accent:#c8b59a">
+ <div class="org-art"><span class="org-symbol" aria-hidden="true">♠️</span></div>
+ <div class="org-info"><span class="org-id">ORGANIZAÇÃO #21</span><h3>Máfia Cosa Nostra</h3>
+ <span class="org-status"><?= isset($organizacoesOcupadas[21]) ? 'LIDERANÇA OCUPADA' : 'VAGA DISPONÍVEL' ?></span>
+ <div class="org-price"><small>VALOR PARA ASSUMIR</small>R$ 50,00</div>
+ <button class="org-action" type="button" disabled><?= isset($organizacoesOcupadas[21]) ? 'NÃO DISPONÍVEL' : 'PAGAMENTO EM INTEGRAÇÃO' ?></button></div></article><article class="org-card <?= isset($organizacoesOcupadas[22]) ? 'is-occupied' : '' ?>" style="--org-accent:#ef7777">
+ <div class="org-art"><span class="org-symbol" aria-hidden="true">🔥</span></div>
+ <div class="org-info"><span class="org-id">ORGANIZAÇÃO #22</span><h3>Comando Vermelho</h3>
+ <span class="org-status"><?= isset($organizacoesOcupadas[22]) ? 'LIDERANÇA OCUPADA' : 'VAGA DISPONÍVEL' ?></span>
+ <div class="org-price"><small>VALOR PARA ASSUMIR</small>R$ 50,00</div>
+ <button class="org-action" type="button" disabled><?= isset($organizacoesOcupadas[22]) ? 'NÃO DISPONÍVEL' : 'PAGAMENTO EM INTEGRAÇÃO' ?></button></div></article><article class="org-card <?= isset($organizacoesOcupadas[23]) ? 'is-occupied' : '' ?>" style="--org-accent:#c69b76">
+ <div class="org-art"><span class="org-symbol" aria-hidden="true">🏍️</span></div>
+ <div class="org-info"><span class="org-id">ORGANIZAÇÃO #23</span><h3>Mayans</h3>
+ <span class="org-status"><?= isset($organizacoesOcupadas[23]) ? 'LIDERANÇA OCUPADA' : 'VAGA DISPONÍVEL' ?></span>
+ <div class="org-price"><small>VALOR PARA ASSUMIR</small>R$ 50,00</div>
+ <button class="org-action" type="button" disabled><?= isset($organizacoesOcupadas[23]) ? 'NÃO DISPONÍVEL' : 'PAGAMENTO EM INTEGRAÇÃO' ?></button></div></article><article class="org-card <?= isset($organizacoesOcupadas[24]) ? 'is-occupied' : '' ?>" style="--org-accent:#9bc7e8">
+ <div class="org-art"><span class="org-symbol" aria-hidden="true">⭐</span></div>
+ <div class="org-info"><span class="org-id">ORGANIZAÇÃO #24</span><h3>Polícia Federal</h3>
+ <span class="org-status"><?= isset($organizacoesOcupadas[24]) ? 'LIDERANÇA OCUPADA' : 'VAGA DISPONÍVEL' ?></span>
+ <div class="org-price"><small>VALOR PARA ASSUMIR</small>R$ 50,00</div>
+ <button class="org-action" type="button" disabled><?= isset($organizacoesOcupadas[24]) ? 'NÃO DISPONÍVEL' : 'PAGAMENTO EM INTEGRAÇÃO' ?></button></div></article><article class="org-card <?= isset($organizacoesOcupadas[25]) ? 'is-occupied' : '' ?>" style="--org-accent:#e58b72">
+ <div class="org-art"><span class="org-symbol" aria-hidden="true">🐲</span></div>
+ <div class="org-info"><span class="org-id">ORGANIZAÇÃO #25</span><h3>Triads</h3>
+ <span class="org-status"><?= isset($organizacoesOcupadas[25]) ? 'LIDERANÇA OCUPADA' : 'VAGA DISPONÍVEL' ?></span>
+ <div class="org-price"><small>VALOR PARA ASSUMIR</small>R$ 50,00</div>
+ <button class="org-action" type="button" disabled><?= isset($organizacoesOcupadas[25]) ? 'NÃO DISPONÍVEL' : 'PAGAMENTO EM INTEGRAÇÃO' ?></button></div></article><article class="org-card <?= isset($organizacoesOcupadas[26]) ? 'is-occupied' : '' ?>" style="--org-accent:#8ad9e8">
+ <div class="org-art"><span class="org-symbol" aria-hidden="true">♜</span></div>
+ <div class="org-info"><span class="org-id">ORGANIZAÇÃO #26</span><h3>Organização 26</h3>
+ <span class="org-status"><?= isset($organizacoesOcupadas[26]) ? 'LIDERANÇA OCUPADA' : 'VAGA DISPONÍVEL' ?></span>
+ <div class="org-price"><small>VALOR PARA ASSUMIR</small>R$ 50,00</div>
+ <button class="org-action" type="button" disabled><?= isset($organizacoesOcupadas[26]) ? 'NÃO DISPONÍVEL' : 'PAGAMENTO EM INTEGRAÇÃO' ?></button></div></article></div>
+<aside class="org-free-note"><strong>♜ Conquiste sua organização gratuitamente</strong><p>Você também pode assumir uma organização sem pagar os R$ 50,00. Para isso, é necessário reunir uma equipe com <b>no mínimo 5 membros</b> e atender aos requisitos da administração. A aprovação é feita pela equipe do Virtual Boost.</p></aside>
+<p class="note">A disponibilidade é consultada pelos registros <b>pLider</b> dos arquivos de jogadores. A contratação online será habilitada após a integração segura com a GameMode.</p>
 </div>
 <div class="category-content" id="category-socio" hidden>
 <div class="category-title"><div><h2>Planos Sócio</h2><p>Benefícios especiais para quem fortalece o Virtual Boost.</p></div></div>
