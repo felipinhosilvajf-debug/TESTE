@@ -31,9 +31,31 @@ $organizacoes = [
 // O status é lido diretamente dos arquivos persistidos dos jogadores.
 function carregarLiderancasLoja(array $organizacoes): array {
     $ocupadas = [];
-    $pasta = __DIR__ . '/../scriptfiles/Players';
-    if (!is_dir($pasta)) return $ocupadas;
-    foreach (glob($pasta . '/*') ?: [] as $arquivo) {
+    // SaveORGS() grava OrgsSV/{id}.ini e persiste o campo Lider.
+    $pastaOrgs = __DIR__ . '/../scriptfiles/OrgsSV';
+    if (is_dir($pastaOrgs)) {
+        foreach ($organizacoes as $id => $nome) {
+            $arquivoOrg = $pastaOrgs . '/' . $id . '.ini';
+            if (!is_file($arquivoOrg)) continue;
+            $linhas = @file($arquivoOrg, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
+            if (!$linhas) continue;
+            foreach ($linhas as $linha) {
+                if (preg_match('/^\\s*Lider\\s*=\\s*(.*?)\\s*$/i', $linha, $m)) {
+                    $lider = trim($m[1], " \\t\\n\\r\\0\\x0B\\\"'");
+                    if ($lider !== '' && strcasecmp($lider, 'Ninguem') !== 0 && $lider !== '0') {
+                        $ocupadas[$id] = true;
+                    }
+                    break;
+                }
+            }
+        }
+        return $ocupadas;
+    }
+
+    // Compatibilidade: se OrgsSV ainda não estiver publicado, consulta pLider.
+    $pastaPlayers = __DIR__ . '/../scriptfiles/Players';
+    if (!is_dir($pastaPlayers)) return $ocupadas;
+    foreach (glob($pastaPlayers . '/*') ?: [] as $arquivo) {
         if (!is_file($arquivo)) continue;
         $linhas = @file($arquivo, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
         if (!$linhas) continue;
