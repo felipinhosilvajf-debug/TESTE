@@ -36,7 +36,7 @@ body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 12% 12%,rgb
 .shop-shell{position:relative;padding:22px;border:1px solid rgba(115,151,221,.24);border-radius:18px;background:linear-gradient(145deg,rgba(13,26,46,.94),rgba(8,19,32,.96));box-shadow:0 25px 80px rgba(0,0,0,.36),inset 0 1px rgba(255,255,255,.05);overflow:hidden}
 .shop-shell:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(120deg,rgba(119,75,220,.08),transparent 35%,rgba(31,207,235,.07));}
 .shop-intro{position:relative;display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 17px}.shop-intro strong{font:800 22px 'Barlow Condensed';letter-spacing:.8px;text-transform:uppercase}.shop-intro span{font-size:9px;letter-spacing:1.5px;color:#8ca8b8}
-.categories{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:20px}
+.categories{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:20px}
 .category-tab{position:relative;overflow:hidden;min-height:68px;padding:13px 12px;border:1px solid rgba(125,153,190,.2);border-radius:10px;background:linear-gradient(140deg,rgba(31,42,67,.9),rgba(13,25,42,.95));color:#9db2c4;text-align:left;cursor:pointer;transition:transform .25s,border-color .25s,box-shadow .25s}
 .category-tab:hover{transform:translateY(-3px);border-color:rgba(116,115,255,.6);color:#fff}
 .category-tab.active{border-color:rgba(87,218,245,.75);background:linear-gradient(115deg,rgba(95,52,173,.48),rgba(13,112,145,.32));color:#fff;box-shadow:0 0 22px rgba(57,192,231,.12),inset 0 0 20px rgba(104,89,220,.12)}
@@ -108,7 +108,6 @@ body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 12% 12%,rgb
 <nav class="categories" aria-label="Categorias da loja">
 <button class="category-tab active" type="button" data-category="coins" aria-selected="true"><b>✦ Coins</b><small>MOEDAS VIRTUAIS</small></button>
 <button class="category-tab" type="button" data-category="beneficios" aria-selected="false"><b>✧ Benefícios ao Apoiar</b><small>VANTAGENS NO JOGO</small></button>
-<button class="category-tab" type="button" data-category="socio" aria-selected="false"><b>◆ Sócio</b><small>PLANOS E VANTAGENS</small></button>
 </nav>
 <div class="category-content" id="category-coins">
 <div class="category-title"><div><h2>Pacotes de Coins</h2><p>Escolha a quantidade ideal e apoie o desenvolvimento da cidade.</p></div></div>
@@ -150,10 +149,7 @@ body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 12% 12%,rgb
 </div>
 </article>
 </div>
-<div class="category-content" id="category-socio" hidden>
-<div class="category-title"><div><h2>Planos Sócio</h2><p>Benefícios especiais para quem fortalece o Virtual Boost.</p></div></div>
-<div class="coming-soon"><div><div class="soon-icon">◆</div><h3>Clube de Sócios</h3><p>Os planos e vantagens exclusivas serão apresentados aqui em uma seleção especial de categorias.</p><span class="soon-label">CATEGORIA EM PREPARAÇÃO</span></div></div>
-</div></section>
+</section>
 <script>
 (function(){
  const tabs=document.querySelectorAll('.category-tab');
