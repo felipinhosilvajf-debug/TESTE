@@ -21,7 +21,7 @@ function hLoja($v) { return htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8'); }
 
 $organizacoes = [
   1=>'Polícia Militar', 2=>'BOPE', 3=>'Exército', 4=>'SAMU',
-  5=>'Los Aztecas', 6=>'Taliban', 7=>'Prefeitura', 8=>'Organização 8 (confirmar)',
+  5=>'Los Aztecas', 6=>'Taliban', 7=>'Prefeitura', 8=>'Hitmans',
   9=>'Rede Globo', 10=>'Taxistas', 11=>'PCC', 12=>'ROTA', 13=>'GATE',
   14=>'DETRAN', 15=>'Groove Street', 16=>'Al-Qaeda', 17=>'Polícia Civil',
   18=>'Ballas', 19=>'Vagos', 20=>'Máfia Yakuza', 21=>'Sons of Anarchy',
@@ -204,132 +204,132 @@ body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 12% 12%,rgb
  <div class="org-info"><span class="org-id">ORGANIZAÇÃO #01</span><h3>Polícia Militar</h3>
  <span class="org-status"><?= isset($organizacoesOcupadas[1]) ? 'LIDERANÇA OCUPADA' : 'VAGA DISPONÍVEL' ?></span>
  <div class="org-price"><small>VALOR PARA ASSUMIR</small>R$ 50,00</div>
- <button class="org-action" type="button" disabled><?= isset($organizacoesOcupadas[1]) ? 'NÃO DISPONÍVEL' : 'PAGAMENTO EM INTEGRAÇÃO' ?></button></div></article><article class="org-card <?= isset($organizacoesOcupadas[2]) ? 'is-occupied' : '' ?>" style="--org-accent:#59d6e8">
+ <?php if (isset($organizacoesOcupadas[1])): ?><button class="org-action" type="button" disabled>NÃO DISPONÍVEL</button><?php else: ?><form method="post" action="criar_pagamento.php"><input type="hidden" name="csrf" value="<?= hLoja($_SESSION['loja_csrf']) ?>"><input type="hidden" name="tipo" value="lideranca"><input type="hidden" name="organizacao" value="1"><button class="org-action" type="submit">COMPRAR LIDERANÇA</button></form><?php endif; ?></div></article><article class="org-card <?= isset($organizacoesOcupadas[2]) ? 'is-occupied' : '' ?>" style="--org-accent:#59d6e8">
  <div class="org-art"><span class="org-symbol" aria-hidden="true">🛡️</span></div>
  <div class="org-info"><span class="org-id">ORGANIZAÇÃO #02</span><h3>BOPE</h3>
  <span class="org-status"><?= isset($organizacoesOcupadas[2]) ? 'LIDERANÇA OCUPADA' : 'VAGA DISPONÍVEL' ?></span>
  <div class="org-price"><small>VALOR PARA ASSUMIR</small>R$ 50,00</div>
- <button class="org-action" type="button" disabled><?= isset($organizacoesOcupadas[2]) ? 'NÃO DISPONÍVEL' : 'PAGAMENTO EM INTEGRAÇÃO' ?></button></div></article><article class="org-card <?= isset($organizacoesOcupadas[3]) ? 'is-occupied' : '' ?>" style="--org-accent:#b4c77a">
+ <?php if (isset($organizacoesOcupadas[2])): ?><button class="org-action" type="button" disabled>NÃO DISPONÍVEL</button><?php else: ?><form method="post" action="criar_pagamento.php"><input type="hidden" name="csrf" value="<?= hLoja($_SESSION['loja_csrf']) ?>"><input type="hidden" name="tipo" value="lideranca"><input type="hidden" name="organizacao" value="2"><button class="org-action" type="submit">COMPRAR LIDERANÇA</button></form><?php endif; ?></div></article><article class="org-card <?= isset($organizacoesOcupadas[3]) ? 'is-occupied' : '' ?>" style="--org-accent:#b4c77a">
  <div class="org-art"><span class="org-symbol" aria-hidden="true">🎖️</span></div>
  <div class="org-info"><span class="org-id">ORGANIZAÇÃO #03</span><h3>Exército</h3>
  <span class="org-status"><?= isset($organizacoesOcupadas[3]) ? 'LIDERANÇA OCUPADA' : 'VAGA DISPONÍVEL' ?></span>
  <div class="org-price"><small>VALOR PARA ASSUMIR</small>R$ 50,00</div>
- <button class="org-action" type="button" disabled><?= isset($organizacoesOcupadas[3]) ? 'NÃO DISPONÍVEL' : 'PAGAMENTO EM INTEGRAÇÃO' ?></button></div></article><article class="org-card <?= isset($organizacoesOcupadas[4]) ? 'is-occupied' : '' ?>" style="--org-accent:#ff647c">
+ <?php if (isset($organizacoesOcupadas[3])): ?><button class="org-action" type="button" disabled>NÃO DISPONÍVEL</button><?php else: ?><form method="post" action="criar_pagamento.php"><input type="hidden" name="csrf" value="<?= hLoja($_SESSION['loja_csrf']) ?>"><input type="hidden" name="tipo" value="lideranca"><input type="hidden" name="organizacao" value="3"><button class="org-action" type="submit">COMPRAR LIDERANÇA</button></form><?php endif; ?></div></article><article class="org-card <?= isset($organizacoesOcupadas[4]) ? 'is-occupied' : '' ?>" style="--org-accent:#ff647c">
  <div class="org-art"><span class="org-symbol" aria-hidden="true">🚑</span></div>
  <div class="org-info"><span class="org-id">ORGANIZAÇÃO #04</span><h3>SAMU</h3>
  <span class="org-status"><?= isset($organizacoesOcupadas[4]) ? 'LIDERANÇA OCUPADA' : 'VAGA DISPONÍVEL' ?></span>
  <div class="org-price"><small>VALOR PARA ASSUMIR</small>R$ 50,00</div>
- <button class="org-action" type="button" disabled><?= isset($organizacoesOcupadas[4]) ? 'NÃO DISPONÍVEL' : 'PAGAMENTO EM INTEGRAÇÃO' ?></button></div></article><article class="org-card <?= isset($organizacoesOcupadas[5]) ? 'is-occupied' : '' ?>" style="--org-accent:#e5b34d">
+ <?php if (isset($organizacoesOcupadas[4])): ?><button class="org-action" type="button" disabled>NÃO DISPONÍVEL</button><?php else: ?><form method="post" action="criar_pagamento.php"><input type="hidden" name="csrf" value="<?= hLoja($_SESSION['loja_csrf']) ?>"><input type="hidden" name="tipo" value="lideranca"><input type="hidden" name="organizacao" value="4"><button class="org-action" type="submit">COMPRAR LIDERANÇA</button></form><?php endif; ?></div></article><article class="org-card <?= isset($organizacoesOcupadas[5]) ? 'is-occupied' : '' ?>" style="--org-accent:#e5b34d">
  <div class="org-art"><span class="org-symbol" aria-hidden="true">🌵</span></div>
  <div class="org-info"><span class="org-id">ORGANIZAÇÃO #05</span><h3>Los Aztecas</h3>
  <span class="org-status"><?= isset($organizacoesOcupadas[5]) ? 'LIDERANÇA OCUPADA' : 'VAGA DISPONÍVEL' ?></span>
  <div class="org-price"><small>VALOR PARA ASSUMIR</small>R$ 50,00</div>
- <button class="org-action" type="button" disabled><?= isset($organizacoesOcupadas[5]) ? 'NÃO DISPONÍVEL' : 'PAGAMENTO EM INTEGRAÇÃO' ?></button></div></article><article class="org-card <?= isset($organizacoesOcupadas[6]) ? 'is-occupied' : '' ?>" style="--org-accent:#c8a77c">
+ <?php if (isset($organizacoesOcupadas[5])): ?><button class="org-action" type="button" disabled>NÃO DISPONÍVEL</button><?php else: ?><form method="post" action="criar_pagamento.php"><input type="hidden" name="csrf" value="<?= hLoja($_SESSION['loja_csrf']) ?>"><input type="hidden" name="tipo" value="lideranca"><input type="hidden" name="organizacao" value="5"><button class="org-action" type="submit">COMPRAR LIDERANÇA</button></form><?php endif; ?></div></article><article class="org-card <?= isset($organizacoesOcupadas[6]) ? 'is-occupied' : '' ?>" style="--org-accent:#c8a77c">
  <div class="org-art"><span class="org-symbol" aria-hidden="true">⚔️</span></div>
  <div class="org-info"><span class="org-id">ORGANIZAÇÃO #06</span><h3>Taliban</h3>
  <span class="org-status"><?= isset($organizacoesOcupadas[6]) ? 'LIDERANÇA OCUPADA' : 'VAGA DISPONÍVEL' ?></span>
  <div class="org-price"><small>VALOR PARA ASSUMIR</small>R$ 50,00</div>
- <button class="org-action" type="button" disabled><?= isset($organizacoesOcupadas[6]) ? 'NÃO DISPONÍVEL' : 'PAGAMENTO EM INTEGRAÇÃO' ?></button></div></article><article class="org-card <?= isset($organizacoesOcupadas[7]) ? 'is-occupied' : '' ?>" style="--org-accent:#c4b5fd">
+ <?php if (isset($organizacoesOcupadas[6])): ?><button class="org-action" type="button" disabled>NÃO DISPONÍVEL</button><?php else: ?><form method="post" action="criar_pagamento.php"><input type="hidden" name="csrf" value="<?= hLoja($_SESSION['loja_csrf']) ?>"><input type="hidden" name="tipo" value="lideranca"><input type="hidden" name="organizacao" value="6"><button class="org-action" type="submit">COMPRAR LIDERANÇA</button></form><?php endif; ?></div></article><article class="org-card <?= isset($organizacoesOcupadas[7]) ? 'is-occupied' : '' ?>" style="--org-accent:#c4b5fd">
  <div class="org-art"><span class="org-symbol" aria-hidden="true">🏛️</span></div>
  <div class="org-info"><span class="org-id">ORGANIZAÇÃO #07</span><h3>Prefeitura</h3>
  <span class="org-status"><?= isset($organizacoesOcupadas[7]) ? 'LIDERANÇA OCUPADA' : 'VAGA DISPONÍVEL' ?></span>
  <div class="org-price"><small>VALOR PARA ASSUMIR</small>R$ 50,00</div>
- <button class="org-action" type="button" disabled><?= isset($organizacoesOcupadas[7]) ? 'NÃO DISPONÍVEL' : 'PAGAMENTO EM INTEGRAÇÃO' ?></button></div></article><article class="org-card <?= isset($organizacoesOcupadas[8]) ? 'is-occupied' : '' ?>" style="--org-accent:#77d8ed">
+ <?php if (isset($organizacoesOcupadas[7])): ?><button class="org-action" type="button" disabled>NÃO DISPONÍVEL</button><?php else: ?><form method="post" action="criar_pagamento.php"><input type="hidden" name="csrf" value="<?= hLoja($_SESSION['loja_csrf']) ?>"><input type="hidden" name="tipo" value="lideranca"><input type="hidden" name="organizacao" value="7"><button class="org-action" type="submit">COMPRAR LIDERANÇA</button></form><?php endif; ?></div></article><article class="org-card <?= isset($organizacoesOcupadas[8]) ? 'is-occupied' : '' ?>" style="--org-accent:#77d8ed">
  <div class="org-art"><span class="org-symbol" aria-hidden="true">📺</span></div>
  <div class="org-info"><span class="org-id">ORGANIZAÇÃO #08</span><h3>Organização 8 (confirmar)</h3>
  <span class="org-status"><?= isset($organizacoesOcupadas[8]) ? 'LIDERANÇA OCUPADA' : 'VAGA DISPONÍVEL' ?></span>
  <div class="org-price"><small>VALOR PARA ASSUMIR</small>R$ 50,00</div>
- <button class="org-action" type="button" disabled><?= isset($organizacoesOcupadas[8]) ? 'NÃO DISPONÍVEL' : 'PAGAMENTO EM INTEGRAÇÃO' ?></button></div></article><article class="org-card <?= isset($organizacoesOcupadas[9]) ? 'is-occupied' : '' ?>" style="--org-accent:#f5cf55">
+ <?php if (isset($organizacoesOcupadas[8])): ?><button class="org-action" type="button" disabled>NÃO DISPONÍVEL</button><?php else: ?><form method="post" action="criar_pagamento.php"><input type="hidden" name="csrf" value="<?= hLoja($_SESSION['loja_csrf']) ?>"><input type="hidden" name="tipo" value="lideranca"><input type="hidden" name="organizacao" value="8"><button class="org-action" type="submit">COMPRAR LIDERANÇA</button></form><?php endif; ?></div></article><article class="org-card <?= isset($organizacoesOcupadas[9]) ? 'is-occupied' : '' ?>" style="--org-accent:#f5cf55">
  <div class="org-art"><span class="org-symbol" aria-hidden="true">🚕</span></div>
  <div class="org-info"><span class="org-id">ORGANIZAÇÃO #09</span><h3>Rede Globo</h3>
  <span class="org-status"><?= isset($organizacoesOcupadas[9]) ? 'LIDERANÇA OCUPADA' : 'VAGA DISPONÍVEL' ?></span>
  <div class="org-price"><small>VALOR PARA ASSUMIR</small>R$ 50,00</div>
- <button class="org-action" type="button" disabled><?= isset($organizacoesOcupadas[9]) ? 'NÃO DISPONÍVEL' : 'PAGAMENTO EM INTEGRAÇÃO' ?></button></div></article><article class="org-card <?= isset($organizacoesOcupadas[10]) ? 'is-occupied' : '' ?>" style="--org-accent:#d1a0a0">
+ <?php if (isset($organizacoesOcupadas[9])): ?><button class="org-action" type="button" disabled>NÃO DISPONÍVEL</button><?php else: ?><form method="post" action="criar_pagamento.php"><input type="hidden" name="csrf" value="<?= hLoja($_SESSION['loja_csrf']) ?>"><input type="hidden" name="tipo" value="lideranca"><input type="hidden" name="organizacao" value="9"><button class="org-action" type="submit">COMPRAR LIDERANÇA</button></form><?php endif; ?></div></article><article class="org-card <?= isset($organizacoesOcupadas[10]) ? 'is-occupied' : '' ?>" style="--org-accent:#d1a0a0">
  <div class="org-art"><span class="org-symbol" aria-hidden="true">💀</span></div>
  <div class="org-info"><span class="org-id">ORGANIZAÇÃO #10</span><h3>Taxistas</h3>
  <span class="org-status"><?= isset($organizacoesOcupadas[10]) ? 'LIDERANÇA OCUPADA' : 'VAGA DISPONÍVEL' ?></span>
  <div class="org-price"><small>VALOR PARA ASSUMIR</small>R$ 50,00</div>
- <button class="org-action" type="button" disabled><?= isset($organizacoesOcupadas[10]) ? 'NÃO DISPONÍVEL' : 'PAGAMENTO EM INTEGRAÇÃO' ?></button></div></article><article class="org-card <?= isset($organizacoesOcupadas[11]) ? 'is-occupied' : '' ?>" style="--org-accent:#e58b55">
+ <?php if (isset($organizacoesOcupadas[10])): ?><button class="org-action" type="button" disabled>NÃO DISPONÍVEL</button><?php else: ?><form method="post" action="criar_pagamento.php"><input type="hidden" name="csrf" value="<?= hLoja($_SESSION['loja_csrf']) ?>"><input type="hidden" name="tipo" value="lideranca"><input type="hidden" name="organizacao" value="10"><button class="org-action" type="submit">COMPRAR LIDERANÇA</button></form><?php endif; ?></div></article><article class="org-card <?= isset($organizacoesOcupadas[11]) ? 'is-occupied' : '' ?>" style="--org-accent:#e58b55">
  <div class="org-art"><span class="org-symbol" aria-hidden="true">🚨</span></div>
  <div class="org-info"><span class="org-id">ORGANIZAÇÃO #11</span><h3>PCC</h3>
  <span class="org-status"><?= isset($organizacoesOcupadas[11]) ? 'LIDERANÇA OCUPADA' : 'VAGA DISPONÍVEL' ?></span>
  <div class="org-price"><small>VALOR PARA ASSUMIR</small>R$ 50,00</div>
- <button class="org-action" type="button" disabled><?= isset($organizacoesOcupadas[11]) ? 'NÃO DISPONÍVEL' : 'PAGAMENTO EM INTEGRAÇÃO' ?></button></div></article><article class="org-card <?= isset($organizacoesOcupadas[12]) ? 'is-occupied' : '' ?>" style="--org-accent:#83b8e8">
+ <?php if (isset($organizacoesOcupadas[11])): ?><button class="org-action" type="button" disabled>NÃO DISPONÍVEL</button><?php else: ?><form method="post" action="criar_pagamento.php"><input type="hidden" name="csrf" value="<?= hLoja($_SESSION['loja_csrf']) ?>"><input type="hidden" name="tipo" value="lideranca"><input type="hidden" name="organizacao" value="11"><button class="org-action" type="submit">COMPRAR LIDERANÇA</button></form><?php endif; ?></div></article><article class="org-card <?= isset($organizacoesOcupadas[12]) ? 'is-occupied' : '' ?>" style="--org-accent:#83b8e8">
  <div class="org-art"><span class="org-symbol" aria-hidden="true">🎯</span></div>
  <div class="org-info"><span class="org-id">ORGANIZAÇÃO #12</span><h3>ROTA</h3>
  <span class="org-status"><?= isset($organizacoesOcupadas[12]) ? 'LIDERANÇA OCUPADA' : 'VAGA DISPONÍVEL' ?></span>
  <div class="org-price"><small>VALOR PARA ASSUMIR</small>R$ 50,00</div>
- <button class="org-action" type="button" disabled><?= isset($organizacoesOcupadas[12]) ? 'NÃO DISPONÍVEL' : 'PAGAMENTO EM INTEGRAÇÃO' ?></button></div></article><article class="org-card <?= isset($organizacoesOcupadas[13]) ? 'is-occupied' : '' ?>" style="--org-accent:#75d6b0">
+ <?php if (isset($organizacoesOcupadas[12])): ?><button class="org-action" type="button" disabled>NÃO DISPONÍVEL</button><?php else: ?><form method="post" action="criar_pagamento.php"><input type="hidden" name="csrf" value="<?= hLoja($_SESSION['loja_csrf']) ?>"><input type="hidden" name="tipo" value="lideranca"><input type="hidden" name="organizacao" value="12"><button class="org-action" type="submit">COMPRAR LIDERANÇA</button></form><?php endif; ?></div></article><article class="org-card <?= isset($organizacoesOcupadas[13]) ? 'is-occupied' : '' ?>" style="--org-accent:#75d6b0">
  <div class="org-art"><span class="org-symbol" aria-hidden="true">🚦</span></div>
  <div class="org-info"><span class="org-id">ORGANIZAÇÃO #13</span><h3>GATE</h3>
  <span class="org-status"><?= isset($organizacoesOcupadas[13]) ? 'LIDERANÇA OCUPADA' : 'VAGA DISPONÍVEL' ?></span>
  <div class="org-price"><small>VALOR PARA ASSUMIR</small>R$ 50,00</div>
- <button class="org-action" type="button" disabled><?= isset($organizacoesOcupadas[13]) ? 'NÃO DISPONÍVEL' : 'PAGAMENTO EM INTEGRAÇÃO' ?></button></div></article><article class="org-card <?= isset($organizacoesOcupadas[14]) ? 'is-occupied' : '' ?>" style="--org-accent:#75d5a2">
+ <?php if (isset($organizacoesOcupadas[13])): ?><button class="org-action" type="button" disabled>NÃO DISPONÍVEL</button><?php else: ?><form method="post" action="criar_pagamento.php"><input type="hidden" name="csrf" value="<?= hLoja($_SESSION['loja_csrf']) ?>"><input type="hidden" name="tipo" value="lideranca"><input type="hidden" name="organizacao" value="13"><button class="org-action" type="submit">COMPRAR LIDERANÇA</button></form><?php endif; ?></div></article><article class="org-card <?= isset($organizacoesOcupadas[14]) ? 'is-occupied' : '' ?>" style="--org-accent:#75d5a2">
  <div class="org-art"><span class="org-symbol" aria-hidden="true">🎧</span></div>
  <div class="org-info"><span class="org-id">ORGANIZAÇÃO #14</span><h3>DETRAN</h3>
  <span class="org-status"><?= isset($organizacoesOcupadas[14]) ? 'LIDERANÇA OCUPADA' : 'VAGA DISPONÍVEL' ?></span>
  <div class="org-price"><small>VALOR PARA ASSUMIR</small>R$ 50,00</div>
- <button class="org-action" type="button" disabled><?= isset($organizacoesOcupadas[14]) ? 'NÃO DISPONÍVEL' : 'PAGAMENTO EM INTEGRAÇÃO' ?></button></div></article><article class="org-card <?= isset($organizacoesOcupadas[15]) ? 'is-occupied' : '' ?>" style="--org-accent:#c4a78a">
+ <?php if (isset($organizacoesOcupadas[14])): ?><button class="org-action" type="button" disabled>NÃO DISPONÍVEL</button><?php else: ?><form method="post" action="criar_pagamento.php"><input type="hidden" name="csrf" value="<?= hLoja($_SESSION['loja_csrf']) ?>"><input type="hidden" name="tipo" value="lideranca"><input type="hidden" name="organizacao" value="14"><button class="org-action" type="submit">COMPRAR LIDERANÇA</button></form><?php endif; ?></div></article><article class="org-card <?= isset($organizacoesOcupadas[15]) ? 'is-occupied' : '' ?>" style="--org-accent:#c4a78a">
  <div class="org-art"><span class="org-symbol" aria-hidden="true">☠️</span></div>
  <div class="org-info"><span class="org-id">ORGANIZAÇÃO #15</span><h3>Groove Street</h3>
  <span class="org-status"><?= isset($organizacoesOcupadas[15]) ? 'LIDERANÇA OCUPADA' : 'VAGA DISPONÍVEL' ?></span>
  <div class="org-price"><small>VALOR PARA ASSUMIR</small>R$ 50,00</div>
- <button class="org-action" type="button" disabled><?= isset($organizacoesOcupadas[15]) ? 'NÃO DISPONÍVEL' : 'PAGAMENTO EM INTEGRAÇÃO' ?></button></div></article><article class="org-card <?= isset($organizacoesOcupadas[16]) ? 'is-occupied' : '' ?>" style="--org-accent:#6fb9df">
+ <?php if (isset($organizacoesOcupadas[15])): ?><button class="org-action" type="button" disabled>NÃO DISPONÍVEL</button><?php else: ?><form method="post" action="criar_pagamento.php"><input type="hidden" name="csrf" value="<?= hLoja($_SESSION['loja_csrf']) ?>"><input type="hidden" name="tipo" value="lideranca"><input type="hidden" name="organizacao" value="15"><button class="org-action" type="submit">COMPRAR LIDERANÇA</button></form><?php endif; ?></div></article><article class="org-card <?= isset($organizacoesOcupadas[16]) ? 'is-occupied' : '' ?>" style="--org-accent:#6fb9df">
  <div class="org-art"><span class="org-symbol" aria-hidden="true">🔎</span></div>
  <div class="org-info"><span class="org-id">ORGANIZAÇÃO #16</span><h3>Al-Qaeda</h3>
  <span class="org-status"><?= isset($organizacoesOcupadas[16]) ? 'LIDERANÇA OCUPADA' : 'VAGA DISPONÍVEL' ?></span>
  <div class="org-price"><small>VALOR PARA ASSUMIR</small>R$ 50,00</div>
- <button class="org-action" type="button" disabled><?= isset($organizacoesOcupadas[16]) ? 'NÃO DISPONÍVEL' : 'PAGAMENTO EM INTEGRAÇÃO' ?></button></div></article><article class="org-card <?= isset($organizacoesOcupadas[17]) ? 'is-occupied' : '' ?>" style="--org-accent:#b99af5">
+ <?php if (isset($organizacoesOcupadas[16])): ?><button class="org-action" type="button" disabled>NÃO DISPONÍVEL</button><?php else: ?><form method="post" action="criar_pagamento.php"><input type="hidden" name="csrf" value="<?= hLoja($_SESSION['loja_csrf']) ?>"><input type="hidden" name="tipo" value="lideranca"><input type="hidden" name="organizacao" value="16"><button class="org-action" type="submit">COMPRAR LIDERANÇA</button></form><?php endif; ?></div></article><article class="org-card <?= isset($organizacoesOcupadas[17]) ? 'is-occupied' : '' ?>" style="--org-accent:#b99af5">
  <div class="org-art"><span class="org-symbol" aria-hidden="true">💜</span></div>
  <div class="org-info"><span class="org-id">ORGANIZAÇÃO #17</span><h3>Polícia Civil</h3>
  <span class="org-status"><?= isset($organizacoesOcupadas[17]) ? 'LIDERANÇA OCUPADA' : 'VAGA DISPONÍVEL' ?></span>
  <div class="org-price"><small>VALOR PARA ASSUMIR</small>R$ 50,00</div>
- <button class="org-action" type="button" disabled><?= isset($organizacoesOcupadas[17]) ? 'NÃO DISPONÍVEL' : 'PAGAMENTO EM INTEGRAÇÃO' ?></button></div></article><article class="org-card <?= isset($organizacoesOcupadas[18]) ? 'is-occupied' : '' ?>" style="--org-accent:#e7d36a">
+ <?php if (isset($organizacoesOcupadas[17])): ?><button class="org-action" type="button" disabled>NÃO DISPONÍVEL</button><?php else: ?><form method="post" action="criar_pagamento.php"><input type="hidden" name="csrf" value="<?= hLoja($_SESSION['loja_csrf']) ?>"><input type="hidden" name="tipo" value="lideranca"><input type="hidden" name="organizacao" value="17"><button class="org-action" type="submit">COMPRAR LIDERANÇA</button></form><?php endif; ?></div></article><article class="org-card <?= isset($organizacoesOcupadas[18]) ? 'is-occupied' : '' ?>" style="--org-accent:#e7d36a">
  <div class="org-art"><span class="org-symbol" aria-hidden="true">💛</span></div>
  <div class="org-info"><span class="org-id">ORGANIZAÇÃO #18</span><h3>Ballas</h3>
  <span class="org-status"><?= isset($organizacoesOcupadas[18]) ? 'LIDERANÇA OCUPADA' : 'VAGA DISPONÍVEL' ?></span>
  <div class="org-price"><small>VALOR PARA ASSUMIR</small>R$ 50,00</div>
- <button class="org-action" type="button" disabled><?= isset($organizacoesOcupadas[18]) ? 'NÃO DISPONÍVEL' : 'PAGAMENTO EM INTEGRAÇÃO' ?></button></div></article><article class="org-card <?= isset($organizacoesOcupadas[19]) ? 'is-occupied' : '' ?>" style="--org-accent:#ee7777">
+ <?php if (isset($organizacoesOcupadas[18])): ?><button class="org-action" type="button" disabled>NÃO DISPONÍVEL</button><?php else: ?><form method="post" action="criar_pagamento.php"><input type="hidden" name="csrf" value="<?= hLoja($_SESSION['loja_csrf']) ?>"><input type="hidden" name="tipo" value="lideranca"><input type="hidden" name="organizacao" value="18"><button class="org-action" type="submit">COMPRAR LIDERANÇA</button></form><?php endif; ?></div></article><article class="org-card <?= isset($organizacoesOcupadas[19]) ? 'is-occupied' : '' ?>" style="--org-accent:#ee7777">
  <div class="org-art"><span class="org-symbol" aria-hidden="true">🐉</span></div>
  <div class="org-info"><span class="org-id">ORGANIZAÇÃO #19</span><h3>Vagos</h3>
  <span class="org-status"><?= isset($organizacoesOcupadas[19]) ? 'LIDERANÇA OCUPADA' : 'VAGA DISPONÍVEL' ?></span>
  <div class="org-price"><small>VALOR PARA ASSUMIR</small>R$ 50,00</div>
- <button class="org-action" type="button" disabled><?= isset($organizacoesOcupadas[19]) ? 'NÃO DISPONÍVEL' : 'PAGAMENTO EM INTEGRAÇÃO' ?></button></div></article><article class="org-card <?= isset($organizacoesOcupadas[20]) ? 'is-occupied' : '' ?>" style="--org-accent:#d5d5d5">
+ <?php if (isset($organizacoesOcupadas[19])): ?><button class="org-action" type="button" disabled>NÃO DISPONÍVEL</button><?php else: ?><form method="post" action="criar_pagamento.php"><input type="hidden" name="csrf" value="<?= hLoja($_SESSION['loja_csrf']) ?>"><input type="hidden" name="tipo" value="lideranca"><input type="hidden" name="organizacao" value="19"><button class="org-action" type="submit">COMPRAR LIDERANÇA</button></form><?php endif; ?></div></article><article class="org-card <?= isset($organizacoesOcupadas[20]) ? 'is-occupied' : '' ?>" style="--org-accent:#d5d5d5">
  <div class="org-art"><span class="org-symbol" aria-hidden="true">🏍️</span></div>
  <div class="org-info"><span class="org-id">ORGANIZAÇÃO #20</span><h3>Máfia Yakuza</h3>
  <span class="org-status"><?= isset($organizacoesOcupadas[20]) ? 'LIDERANÇA OCUPADA' : 'VAGA DISPONÍVEL' ?></span>
  <div class="org-price"><small>VALOR PARA ASSUMIR</small>R$ 50,00</div>
- <button class="org-action" type="button" disabled><?= isset($organizacoesOcupadas[20]) ? 'NÃO DISPONÍVEL' : 'PAGAMENTO EM INTEGRAÇÃO' ?></button></div></article><article class="org-card <?= isset($organizacoesOcupadas[21]) ? 'is-occupied' : '' ?>" style="--org-accent:#c8b59a">
+ <?php if (isset($organizacoesOcupadas[20])): ?><button class="org-action" type="button" disabled>NÃO DISPONÍVEL</button><?php else: ?><form method="post" action="criar_pagamento.php"><input type="hidden" name="csrf" value="<?= hLoja($_SESSION['loja_csrf']) ?>"><input type="hidden" name="tipo" value="lideranca"><input type="hidden" name="organizacao" value="20"><button class="org-action" type="submit">COMPRAR LIDERANÇA</button></form><?php endif; ?></div></article><article class="org-card <?= isset($organizacoesOcupadas[21]) ? 'is-occupied' : '' ?>" style="--org-accent:#c8b59a">
  <div class="org-art"><span class="org-symbol" aria-hidden="true">♠️</span></div>
  <div class="org-info"><span class="org-id">ORGANIZAÇÃO #21</span><h3>Sons of Anarchy</h3>
  <span class="org-status"><?= isset($organizacoesOcupadas[21]) ? 'LIDERANÇA OCUPADA' : 'VAGA DISPONÍVEL' ?></span>
  <div class="org-price"><small>VALOR PARA ASSUMIR</small>R$ 50,00</div>
- <button class="org-action" type="button" disabled><?= isset($organizacoesOcupadas[21]) ? 'NÃO DISPONÍVEL' : 'PAGAMENTO EM INTEGRAÇÃO' ?></button></div></article><article class="org-card <?= isset($organizacoesOcupadas[22]) ? 'is-occupied' : '' ?>" style="--org-accent:#ef7777">
+ <?php if (isset($organizacoesOcupadas[21])): ?><button class="org-action" type="button" disabled>NÃO DISPONÍVEL</button><?php else: ?><form method="post" action="criar_pagamento.php"><input type="hidden" name="csrf" value="<?= hLoja($_SESSION['loja_csrf']) ?>"><input type="hidden" name="tipo" value="lideranca"><input type="hidden" name="organizacao" value="21"><button class="org-action" type="submit">COMPRAR LIDERANÇA</button></form><?php endif; ?></div></article><article class="org-card <?= isset($organizacoesOcupadas[22]) ? 'is-occupied' : '' ?>" style="--org-accent:#ef7777">
  <div class="org-art"><span class="org-symbol" aria-hidden="true">🔥</span></div>
  <div class="org-info"><span class="org-id">ORGANIZAÇÃO #22</span><h3>Máfia Cosa Nostra</h3>
  <span class="org-status"><?= isset($organizacoesOcupadas[22]) ? 'LIDERANÇA OCUPADA' : 'VAGA DISPONÍVEL' ?></span>
  <div class="org-price"><small>VALOR PARA ASSUMIR</small>R$ 50,00</div>
- <button class="org-action" type="button" disabled><?= isset($organizacoesOcupadas[22]) ? 'NÃO DISPONÍVEL' : 'PAGAMENTO EM INTEGRAÇÃO' ?></button></div></article><article class="org-card <?= isset($organizacoesOcupadas[23]) ? 'is-occupied' : '' ?>" style="--org-accent:#c69b76">
+ <?php if (isset($organizacoesOcupadas[22])): ?><button class="org-action" type="button" disabled>NÃO DISPONÍVEL</button><?php else: ?><form method="post" action="criar_pagamento.php"><input type="hidden" name="csrf" value="<?= hLoja($_SESSION['loja_csrf']) ?>"><input type="hidden" name="tipo" value="lideranca"><input type="hidden" name="organizacao" value="22"><button class="org-action" type="submit">COMPRAR LIDERANÇA</button></form><?php endif; ?></div></article><article class="org-card <?= isset($organizacoesOcupadas[23]) ? 'is-occupied' : '' ?>" style="--org-accent:#c69b76">
  <div class="org-art"><span class="org-symbol" aria-hidden="true">🏍️</span></div>
  <div class="org-info"><span class="org-id">ORGANIZAÇÃO #23</span><h3>Comando Vermelho</h3>
  <span class="org-status"><?= isset($organizacoesOcupadas[23]) ? 'LIDERANÇA OCUPADA' : 'VAGA DISPONÍVEL' ?></span>
  <div class="org-price"><small>VALOR PARA ASSUMIR</small>R$ 50,00</div>
- <button class="org-action" type="button" disabled><?= isset($organizacoesOcupadas[23]) ? 'NÃO DISPONÍVEL' : 'PAGAMENTO EM INTEGRAÇÃO' ?></button></div></article><article class="org-card <?= isset($organizacoesOcupadas[24]) ? 'is-occupied' : '' ?>" style="--org-accent:#9bc7e8">
+ <?php if (isset($organizacoesOcupadas[23])): ?><button class="org-action" type="button" disabled>NÃO DISPONÍVEL</button><?php else: ?><form method="post" action="criar_pagamento.php"><input type="hidden" name="csrf" value="<?= hLoja($_SESSION['loja_csrf']) ?>"><input type="hidden" name="tipo" value="lideranca"><input type="hidden" name="organizacao" value="23"><button class="org-action" type="submit">COMPRAR LIDERANÇA</button></form><?php endif; ?></div></article><article class="org-card <?= isset($organizacoesOcupadas[24]) ? 'is-occupied' : '' ?>" style="--org-accent:#9bc7e8">
  <div class="org-art"><span class="org-symbol" aria-hidden="true">⭐</span></div>
  <div class="org-info"><span class="org-id">ORGANIZAÇÃO #24</span><h3>Mayans</h3>
  <span class="org-status"><?= isset($organizacoesOcupadas[24]) ? 'LIDERANÇA OCUPADA' : 'VAGA DISPONÍVEL' ?></span>
  <div class="org-price"><small>VALOR PARA ASSUMIR</small>R$ 50,00</div>
- <button class="org-action" type="button" disabled><?= isset($organizacoesOcupadas[24]) ? 'NÃO DISPONÍVEL' : 'PAGAMENTO EM INTEGRAÇÃO' ?></button></div></article><article class="org-card <?= isset($organizacoesOcupadas[25]) ? 'is-occupied' : '' ?>" style="--org-accent:#e58b72">
+ <?php if (isset($organizacoesOcupadas[24])): ?><button class="org-action" type="button" disabled>NÃO DISPONÍVEL</button><?php else: ?><form method="post" action="criar_pagamento.php"><input type="hidden" name="csrf" value="<?= hLoja($_SESSION['loja_csrf']) ?>"><input type="hidden" name="tipo" value="lideranca"><input type="hidden" name="organizacao" value="24"><button class="org-action" type="submit">COMPRAR LIDERANÇA</button></form><?php endif; ?></div></article><article class="org-card <?= isset($organizacoesOcupadas[25]) ? 'is-occupied' : '' ?>" style="--org-accent:#e58b72">
  <div class="org-art"><span class="org-symbol" aria-hidden="true">🐲</span></div>
  <div class="org-info"><span class="org-id">ORGANIZAÇÃO #25</span><h3>Polícia Federal</h3>
  <span class="org-status"><?= isset($organizacoesOcupadas[25]) ? 'LIDERANÇA OCUPADA' : 'VAGA DISPONÍVEL' ?></span>
  <div class="org-price"><small>VALOR PARA ASSUMIR</small>R$ 50,00</div>
- <button class="org-action" type="button" disabled><?= isset($organizacoesOcupadas[25]) ? 'NÃO DISPONÍVEL' : 'PAGAMENTO EM INTEGRAÇÃO' ?></button></div></article><article class="org-card <?= isset($organizacoesOcupadas[26]) ? 'is-occupied' : '' ?>" style="--org-accent:#8ad9e8">
+ <?php if (isset($organizacoesOcupadas[25])): ?><button class="org-action" type="button" disabled>NÃO DISPONÍVEL</button><?php else: ?><form method="post" action="criar_pagamento.php"><input type="hidden" name="csrf" value="<?= hLoja($_SESSION['loja_csrf']) ?>"><input type="hidden" name="tipo" value="lideranca"><input type="hidden" name="organizacao" value="25"><button class="org-action" type="submit">COMPRAR LIDERANÇA</button></form><?php endif; ?></div></article><article class="org-card <?= isset($organizacoesOcupadas[26]) ? 'is-occupied' : '' ?>" style="--org-accent:#8ad9e8">
  <div class="org-art"><span class="org-symbol" aria-hidden="true">♜</span></div>
  <div class="org-info"><span class="org-id">ORGANIZAÇÃO #26</span><h3>Triads</h3>
  <span class="org-status"><?= isset($organizacoesOcupadas[26]) ? 'LIDERANÇA OCUPADA' : 'VAGA DISPONÍVEL' ?></span>
  <div class="org-price"><small>VALOR PARA ASSUMIR</small>R$ 50,00</div>
- <button class="org-action" type="button" disabled><?= isset($organizacoesOcupadas[26]) ? 'NÃO DISPONÍVEL' : 'PAGAMENTO EM INTEGRAÇÃO' ?></button></div></article></div>
+ <?php if (isset($organizacoesOcupadas[26])): ?><button class="org-action" type="button" disabled>NÃO DISPONÍVEL</button><?php else: ?><form method="post" action="criar_pagamento.php"><input type="hidden" name="csrf" value="<?= hLoja($_SESSION['loja_csrf']) ?>"><input type="hidden" name="tipo" value="lideranca"><input type="hidden" name="organizacao" value="26"><button class="org-action" type="submit">COMPRAR LIDERANÇA</button></form><?php endif; ?></div></article></div>
 <aside class="org-free-note"><strong>♜ Conquiste sua organização gratuitamente</strong><p>Você também pode assumir uma organização sem pagar os R$ 50,00. Para isso, é necessário reunir uma equipe com <b>no mínimo 5 membros</b> e atender aos requisitos da administração. A aprovação é feita pela equipe do Virtual Boost.</p></aside>
 <p class="note">A disponibilidade é consultada pelos registros <b>pLider</b> dos arquivos de jogadores. A contratação online será habilitada após a integração segura com a GameMode.</p>
 <div class="org-responsibility"><strong>⚠️ AVISO IMPORTANTE — RESPONSABILIDADE DA LIDERANÇA</strong><p>O Virtual Boost não se responsabiliza pela perda do cargo de líder decorrente de <b>má gestão, descumprimento das regras</b> ou outras condutas que justifiquem a remoção da liderança pela administração. A aquisição da liderança não concede imunidade às regras do servidor nem garante permanência no cargo.</p></div>
