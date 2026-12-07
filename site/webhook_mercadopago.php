@@ -24,7 +24,11 @@ try {
     $amount = (float)($payment['transaction_amount'] ?? 0);
     $currency = (string)($payment['currency_id'] ?? '');
     if ($currency !== 'BRL' || abs($amount - (float)($order['amount'] ?? 0)) > 0.001) exit;
-    if ((int)($order['coins'] ?? 0) < 1 || empty($order['nick'])) exit;
+    $orderType = (string)($order['type'] ?? 'coins');
+    if (empty($order['nick'])) exit;
+    if ($orderType === 'coins' && (int)($order['coins'] ?? 0) < 1) exit;
+    if ($orderType === 'dinheiro' && ((int)($order['dinheiro'] ?? 0) < 10000 || (int)$order['dinheiro'] > 1000000 || (int)$order['dinheiro'] % 10000 !== 0)) exit;
+    if (!in_array($orderType, ['coins', 'dinheiro'], true)) exit;
 
     $ordersDir = rtrim($config['private_dir'], '\\\\/') . DIRECTORY_SEPARATOR . 'orders';
     $lock = fopen($ordersDir . DIRECTORY_SEPARATOR . 'credits.lock', 'c');
@@ -49,14 +53,20 @@ try {
         if ($paymentStatus === 'approved' && ($order['status'] ?? '') !== 'credited') {
             $paymentFile = $ordersDir . DIRECTORY_SEPARATOR . 'payment-' . $paymentId . '.json';
             if (!is_file($paymentFile)) {
-                mpCreditAgendamento($config, (string)$order['nick'], (int)$order['coins']);
+                if ($orderType === 'dinheiro') {
+                    mpCreditDinheiroBanco((string)$order['nick'], (int)$order['dinheiro']);
+                } else {
+                    mpCreditAgendamento($config, (string)$order['nick'], (int)$order['coins']);
+                }
                 $order['status'] = 'credited';
                 $order['credited_at'] = date(DATE_ATOM);
                 mpWriteJsonAtomic($paymentFile, [
                     'payment_id' => $paymentId,
                     'reference' => $reference,
                     'nick' => $order['nick'],
-                    'coins' => (int)$order['coins'],
+                    'type' => $orderType,
+                    'coins' => (int)($order['coins'] ?? 0),
+                    'dinheiro' => (int)($order['dinheiro'] ?? 0),
                     'amount' => $amount,
                     'currency' => $currency,
                     'status' => 'approved',
