@@ -92,10 +92,14 @@ try {
 
     $totalApproved = 0.0;
     $countApproved = 0;
+    $totalDinheiroAprovado = 0;
     foreach ($orders as $row) {
         if (($row['status'] ?? '') === 'credited' || ($row['status'] ?? '') === 'approved') {
             $totalApproved += (float)($row['amount'] ?? 0);
             $countApproved++;
+            if (($row['status'] ?? '') === 'credited' && ($row['type'] ?? 'coins') === 'dinheiro') {
+                $totalDinheiroAprovado += (int)($row['dinheiro'] ?? 0);
+            }
         }
     }
     function eh($v): string { return htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8'); }
