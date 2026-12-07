@@ -73,6 +73,10 @@ try {
                     'credited_at' => $order['credited_at'],
                 ]);
             } else {
+                $existingPayment = json_decode((string)file_get_contents($paymentFile), true);
+                if (!is_array($existingPayment) || (string)($existingPayment['reference'] ?? '') !== $reference) {
+                    throw new RuntimeException('O pagamento já está vinculado a outro pedido.');
+                }
                 $order['status'] = 'credited';
             }
         }
