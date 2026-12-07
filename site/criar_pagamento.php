@@ -11,13 +11,33 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !hash_equals($_SESSION['loja_csrf']
     exit('Solicitação inválida.');
 }
 $nick = mpSafeNick($_SESSION['jogador_nick']);
-$coins = filter_var($_POST['pacote'] ?? null, FILTER_VALIDATE_INT);
-if ($coins === false || $coins < 5000 || $coins > 250000 || $coins % 5000 !== 0) {
+$purchaseType = (string)($_POST['tipo'] ?? 'coins');
+$coins = 0;
+$cash = 0;
+if ($purchaseType === 'dinheiro') {
+    $cash = filter_var($_POST['dinheiro'] ?? null, FILTER_VALIDATE_INT);
+    if ($cash === false || $cash < 10000 || $cash > 1000000 || $cash % 10000 !== 0) {
+        http_response_code(400);
+        exit('Quantidade de dinheiro inválida.');
+    }
+    $originalAmount = $cash / 10000;
+    $discountPercent = ($cash > 50000) ? 10 : 0;
+    $productTitle = number_format($cash, 0, ',', '.') . ' Dinheiro no Banco - Virtual Boost RP';
+    $itemId = 'dinheiro-' . $cash;
+} elseif ($purchaseType === 'coins') {
+    $coins = filter_var($_POST['pacote'] ?? null, FILTER_VALIDATE_INT);
+    if ($coins === false || $coins < 5000 || $coins > 250000 || $coins % 5000 !== 0) {
+        http_response_code(400);
+        exit('Quantidade de Coins inválida.');
+    }
+    $originalAmount = ($coins / 5000) * 2.00;
+    $discountPercent = ($coins >= 50000) ? 10 : 0;
+    $productTitle = number_format($coins, 0, ',', '.') . ' Coins - Virtual Boost RP';
+    $itemId = 'coins-' . $coins;
+} else {
     http_response_code(400);
-    exit('Quantidade de Coins inválida.');
+    exit('Tipo de compra inválido.');
 }
-$originalAmount = ($coins / 5000) * 2.00;
-$discountPercent = ($coins >= 50000) ? 10 : 0;
 $amount = $discountPercent > 0 ? round($originalAmount * 0.90, 2) : $originalAmount;
 try {
     $config = mpConfig();
@@ -28,7 +48,9 @@ try {
     $order = [
         'reference' => $reference,
         'nick' => $nick,
+        'type' => $purchaseType,
         'coins' => $coins,
+        'dinheiro' => $cash,
         'amount' => $amount,
         'original_amount' => $originalAmount,
         'discount_percent' => $discountPercent,
@@ -42,8 +64,8 @@ try {
     $base = rtrim($config['base_url'], '/');
     $preference = mpApi('POST', 'https://api.mercadopago.com/checkout/preferences', $config['access_token'], [
         'items' => [[
-            'id' => 'coins-' . $coins,
-            'title' => number_format($coins, 0, ',', '.') . ' Coins - Virtual Boost RP',
+            'id' => $itemId,
+            'title' => $productTitle,
             'quantity' => 1,
             'currency_id' => 'BRL',
             'unit_price' => $amount,
