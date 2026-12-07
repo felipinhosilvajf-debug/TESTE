@@ -102,7 +102,7 @@ body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 12% 12%,rgb
 <div class="vb-background" aria-hidden="true"><video autoplay muted loop playsinline preload="metadata" poster="/img/back.png"><source src="/img/video.mp4" type="video/mp4"></video></div>
 <main class="wrap">
 <a class="back" href="dashboard.php">← VOLTAR AO PAINEL</a>
-<header class="head"><div class="tag">VIRTUAL BOOST ROLEPLAY</div><h1>APOIE O PROJETO</h1><p>Escolha seu pacote de Coins. Após a confirmação do pagamento,<br>as moedas ficarão prontas para resgate dentro do servidor automaticamente.</p></header>
+<header class="head"><div class="tag">VIRTUAL BOOST ROLEPLAY</div><h1>APOIE O PROJETO</h1><p>Escolha Coins ou dinheiro para sua conta. Após a confirmação do pagamento,<br>sua compra será entregue automaticamente dentro do servidor.</p></header>
 <section class="shop-shell" aria-label="Loja Virtual Boost">
 <div class="shop-intro"><strong>Central de benefícios</strong><span>ESCOLHA SUA CATEGORIA</span></div>
 <nav class="categories" aria-label="Categorias da loja">
