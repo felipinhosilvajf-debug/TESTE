@@ -6,9 +6,9 @@ if (!isset($_SESSION['jogador_nick'])) {
 }
 $status = $_GET['status'] ?? 'pending';
 $mensagens = [
-    'success' => ['Pagamento recebido', 'O Mercado Pago está finalizando a confirmação. Suas Coins serão agendadas assim que o servidor confirmar o pagamento.'],
-    'pending' => ['Pagamento pendente', 'Assim que o pagamento for aprovado, suas Coins serão agendadas automaticamente.'],
-    'failure' => ['Pagamento não concluído', 'Nenhuma moeda foi agendada. Você pode voltar à loja e tentar novamente.'],
+    'success' => ['Pagamento recebido', 'O Mercado Pago está finalizando a confirmação. Sua compra será entregue automaticamente assim que o servidor confirmar o pagamento.'],
+    'pending' => ['Pagamento pendente', 'Assim que o pagamento for aprovado, seu benefício será entregue automaticamente.'],
+    'failure' => ['Pagamento não concluído', 'Nenhum item foi entregue. Você pode voltar à loja e tentar novamente.'],
 ];
 [$titulo, $mensagem] = $mensagens[$status] ?? $mensagens['pending'];
 ?>
