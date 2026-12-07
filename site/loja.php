@@ -36,7 +36,7 @@ body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 12% 12%,rgb
 .shop-shell{position:relative;padding:22px;border:1px solid rgba(115,151,221,.24);border-radius:18px;background:linear-gradient(145deg,rgba(13,26,46,.94),rgba(8,19,32,.96));box-shadow:0 25px 80px rgba(0,0,0,.36),inset 0 1px rgba(255,255,255,.05);overflow:hidden}
 .shop-shell:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(120deg,rgba(119,75,220,.08),transparent 35%,rgba(31,207,235,.07));}
 .shop-intro{position:relative;display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 17px}.shop-intro strong{font:800 22px 'Barlow Condensed';letter-spacing:.8px;text-transform:uppercase}.shop-intro span{font-size:9px;letter-spacing:1.5px;color:#8ca8b8}
-.categories{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:20px}
+.categories{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:20px}
 .category-tab{position:relative;overflow:hidden;min-height:68px;padding:13px 12px;border:1px solid rgba(125,153,190,.2);border-radius:10px;background:linear-gradient(140deg,rgba(31,42,67,.9),rgba(13,25,42,.95));color:#9db2c4;text-align:left;cursor:pointer;transition:transform .25s,border-color .25s,box-shadow .25s}
 .category-tab:hover{transform:translateY(-3px);border-color:rgba(116,115,255,.6);color:#fff}
 .category-tab.active{border-color:rgba(87,218,245,.75);background:linear-gradient(115deg,rgba(95,52,173,.48),rgba(13,112,145,.32));color:#fff;box-shadow:0 0 22px rgba(57,192,231,.12),inset 0 0 20px rgba(104,89,220,.12)}
@@ -92,7 +92,7 @@ body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 12% 12%,rgb
 @keyframes cardFloat{0%,100%{transform:translateY(0) rotateX(0)}50%{transform:translateY(-5px) rotateX(1deg)}}
 @keyframes cardShine{0%,55%{left:-65%;opacity:0}68%{opacity:1}100%{left:130%;opacity:0}}
 @keyframes panelIn{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
-@media(max-width:650px){.wrap{padding-top:25px}.head{margin:25px 0 20px}.shop-shell{padding:14px;border-radius:13px}.categories{grid-template-columns:repeat(2,1fr);gap:8px}.category-tab{min-height:61px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pack{padding:19px 12px 14px}.pack strong{font-size:32px}.price{font-size:23px}}
+@media(max-width:650px){.wrap{padding-top:25px}.head{margin:25px 0 20px}.shop-shell{padding:14px;border-radius:13px}.categories{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.category-tab{padding:11px 9px}.category-tab b{font-size:16px}.category-tab small{font-size:7px;letter-spacing:.7px}.category-tab{min-height:61px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pack{padding:19px 12px 14px}.pack strong{font-size:32px}.price{font-size:23px}}
 @media(max-width:390px){.grid{grid-template-columns:1fr}.shop-intro{align-items:flex-start;flex-direction:column}}
 @media(prefers-reduced-motion:reduce){.pack,.pack:after,.category-content{animation:none!important;transition:none!important}}
 </style>
@@ -107,6 +107,7 @@ body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 12% 12%,rgb
 <div class="shop-intro"><strong>Central de benefícios</strong><span>ESCOLHA SUA CATEGORIA</span></div>
 <nav class="categories" aria-label="Categorias da loja">
 <button class="category-tab active" type="button" data-category="coins" aria-selected="true"><b>✦ Coins</b><small>MOEDAS VIRTUAIS</small></button>
+<button class="category-tab" type="button" data-category="dinheiro" aria-selected="false"><b>＄ Dinheiro</b><small>CRÉDITO NO BANCO</small></button>
 <button class="category-tab" type="button" data-category="beneficios" aria-selected="false"><b>✧ Benefícios ao Apoiar</b><small>VANTAGENS NO JOGO</small></button>
 </nav>
 <div class="category-content" id="category-coins">
@@ -126,6 +127,26 @@ body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 12% 12%,rgb
 </form>
 <div class="coin-benefit"><span class="coin-benefit-icon">✦</span><span><b>Vantagem progressiva:</b> a partir de 50.000 Coins, você recebe automaticamente 10% de desconto. Quanto maior o pacote, maior sua economia!</span></div>
 <p class="coin-rate">Preço base: R$ 2,00 a cada 5.000 Coins · desconto aplicado automaticamente no pagamento.</p>
+</div>
+</div>
+<div class="category-content" id="category-dinheiro" hidden>
+<div class="category-title"><div><h2>Dinheiro para sua conta</h2><p>Escolha o valor e receba automaticamente no banco do seu personagem.</p></div></div>
+<div class="coin-selector">
+<div class="coin-total"><strong id="cashAmount">10.000</strong><span>DINHEIRO NO JOGO</span></div>
+<label class="range-label" for="cashRange"><span>Quantidade desejada</span><strong>10.000 a 1.000.000</strong></label>
+<input id="cashRange" class="coin-range" type="range" min="10000" max="1000000" step="10000" value="10000" data-discount-start="50000" data-discount-rate="0.10">
+<div class="range-limits"><span>10.000</span><span>1.000.000</span></div>
+<div class="coin-presets" aria-label="Atalhos de quantidade"><button class="coin-preset" type="button" data-cash="50000">50 MIL</button><button class="coin-preset" type="button" data-cash="100000">100 MIL</button><button class="coin-preset" type="button" data-cash="250000">250 MIL</button><button class="coin-preset" type="button" data-cash="500000">500 MIL</button><button class="coin-preset" type="button" data-cash="1000000">1 MILHÃO</button></div>
+<div class="coin-price"><span>Valor total</span><div class="price-values"><del class="old-price" id="cashOldPrice" hidden>R$ 1,00</del><strong class="new-price" id="cashPrice">R$ 1,00</strong><span class="discount-badge" id="cashDiscount" hidden>−10% OFF</span></div></div>
+<div class="discount-info" id="cashDiscountInfo" aria-live="polite">🎉 Desconto de 10% aplicado! Você economiza <b id="cashSavings">R$ 0,00</b> nesta compra.</div>
+<form method="post" action="criar_pagamento.php">
+<input type="hidden" name="csrf" value="<?= hLoja($_SESSION['loja_csrf']) ?>">
+<input type="hidden" name="tipo" value="dinheiro">
+<input type="hidden" name="dinheiro" id="cashPackage" value="10000">
+<button type="submit">COMPRAR DINHEIRO ↗</button>
+</form>
+<div class="coin-benefit"><span class="coin-benefit-icon">＄</span><span><b>Entrega automática no banco:</b> após a aprovação do Mercado Pago, o valor será somado à chave <b>Dinheiro Banco</b> do seu personagem. Seu dinheiro em mãos não será alterado.</span></div>
+<p class="coin-rate">Preço base: R$ 1,00 a cada 10.000 de dinheiro · acima de 50.000, desconto automático de 10%.</p>
 </div>
 </div>
 <div class="category-content" id="category-beneficios" hidden>
@@ -184,6 +205,36 @@ body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 12% 12%,rgb
   if('ResizeObserver'in window)new ResizeObserver(resize).observe(card);else window.addEventListener('resize',resize);
   resize();
  })();
+ const cashRange=document.getElementById('cashRange');
+ if(cashRange){
+  const amount=document.getElementById('cashAmount');
+  const price=document.getElementById('cashPrice');
+  const oldPrice=document.getElementById('cashOldPrice');
+  const discountBadge=document.getElementById('cashDiscount');
+  const discountInfo=document.getElementById('cashDiscountInfo');
+  const savings=document.getElementById('cashSavings');
+  const hidden=document.getElementById('cashPackage');
+  const presets=document.querySelectorAll('[data-cash]');
+  const formatMoney=value=>Number(value).toLocaleString('pt-BR');
+  const formatBRL=value=>value.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+  const updateCash=()=>{
+   const cash=Number(cashRange.value);
+   const original=cash/10000;
+   const discounted=cash>Number(cashRange.dataset.discountStart||50000);
+   const finalPrice=discounted?original*0.90:original;
+   amount.textContent=formatMoney(cash);
+   price.textContent=formatBRL(finalPrice);
+   hidden.value=String(cash);
+   oldPrice.hidden=!discounted;
+   discountBadge.hidden=!discounted;
+   discountInfo.classList.toggle('visible',discounted);
+   if(discounted){oldPrice.textContent=formatBRL(original);savings.textContent=formatBRL(original-finalPrice);}
+   presets.forEach(button=>{const active=Number(button.dataset.cash)===cash;button.classList.toggle('active',active);button.setAttribute('aria-pressed',active?'true':'false');});
+  };
+  cashRange.addEventListener('input',updateCash);
+  presets.forEach(button=>button.addEventListener('click',()=>{cashRange.value=button.dataset.cash;updateCash();}));
+  updateCash();
+ }
  const range=document.getElementById('coinRange');
  if(range){
   const amount=document.getElementById('coinAmount');
