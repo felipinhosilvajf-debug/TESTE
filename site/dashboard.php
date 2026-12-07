@@ -98,7 +98,7 @@ main{padding:38px 0 70px}.eyebrow,.section-kicker{font-size:10px;font-weight:800
 <header class="topbar"><div class="shell topinner">
   <a class="brand" href="../index.html" aria-label="Virtual Boost início"><img class="brand-logo" src="/img/logo2.png" alt="Virtual Boost"></a>
   <div class="topmeta">Central do cidadão · Área autenticada</div>
-  <a class="vb-support-btn" href="loja.php">APOIAR O PROJETO <span>✦</span></a>
+  <a class="vb-support-btn" href="loja.php">ACESSAR LOJA <span>✦</span></a>
   <a class="logout" href="logout.php">SAIR DA CONTA ↗</a>
 </div></header>
 <main class="shell">

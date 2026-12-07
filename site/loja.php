@@ -145,7 +145,7 @@ body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 12% 12%,rgb
 <div class="support-benefit"><span>⌁</span><div><b>Mais veículos</b><small>Amplie suas possibilidades de mobilidade pela cidade.</small></div></div>
 <div class="support-benefit"><span>★</span><div><b>Respeito e salário</b><small>Tenha acesso a vantagens e benefícios especiais relacionados à progressão.</small></div></div>
 </div>
-<div class="support-footer"><span>APOIE O PROJETO. VIVA MAIS EXPERIÊNCIAS.</span><span class="support-status"><i></i> BENEFÍCIOS NO JOGO</span></div>
+<div class="support-footer"><span>APOIE O PROJETO. VIVA MAIS EXPERIÊNCIAS.</span><span class="support-status"><i></i> BENEFÍCIOS E NÃO VANTAGENS SOBRE A EXPERIÊNCIA DO ROLEPLAY</span></div>
 </div>
 </article>
 </div>
