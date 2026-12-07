@@ -124,6 +124,65 @@ function mpCreditAgendamento(array $config, string $nick, int $coins): void {
     }
 }
 
+/**
+ * Credita dinheiro comprado na loja diretamente no banco do personagem.
+ * Atualiza somente a chave "Dinheiro Banco", preservando as demais linhas do INI.
+ */
+function mpCreditDinheiroBanco(string $nick, int $amount): void {
+    $nick = mpSafeNick($nick);
+    if ($amount < 10000 || $amount > 1000000 || $amount % 10000 !== 0) {
+        throw new RuntimeException('Quantidade de dinheiro inválida para crédito.');
+    }
+    $playersDir = realpath(__DIR__ . DIRECTORY_SEPARATOR . '..' . DIRECTORY_SEPARATOR . 'scriptfiles' . DIRECTORY_SEPARATOR . 'Players');
+    if ($playersDir === false || !is_dir($playersDir)) {
+        throw new RuntimeException('Pasta de contas dos jogadores não encontrada.');
+    }
+    $file = $playersDir . DIRECTORY_SEPARATOR . $nick . '.ini';
+    if (!is_file($file)) {
+        throw new RuntimeException('Arquivo de conta do jogador não encontrado.');
+    }
+    $lock = fopen($file . '.vb-bank.lock', 'c');
+    if (!$lock || !flock($lock, LOCK_EX)) {
+        throw new RuntimeException('Não foi possível bloquear a conta bancária do jogador.');
+    }
+    try {
+        $content = file_get_contents($file);
+        if ($content === false) throw new RuntimeException('Não foi possível ler a conta do jogador.');
+        $newline = (strpos($content, "\r\n") !== false) ? "\r\n" : "\n";
+        $lines = preg_split('/\r\n|\n|\r/', $content);
+        $found = false;
+        $updated = [];
+        foreach ($lines as $line) {
+            if (preg_match('/^\s*Dinheiro Banco\s*=(.*)$/i', $line, $match)) {
+                if (!$found) {
+                    $rawValue = trim($match[1]);
+                    if ($rawValue !== '' && !preg_match('/^-?\d+$/', $rawValue)) {
+                        throw new RuntimeException('Valor atual de Dinheiro Banco inválido no arquivo do jogador.');
+                    }
+                    $current = ($rawValue === '') ? 0 : (int)$rawValue;
+                    if ($current < 0 || $current > PHP_INT_MAX - $amount) {
+                        throw new RuntimeException('Saldo bancário fora do limite permitido.');
+                    }
+                    $updated[] = 'Dinheiro Banco=' . ($current + $amount);
+                    $found = true;
+                }
+                continue;
+            }
+            $updated[] = $line;
+        }
+        if (!$found) $updated[] = 'Dinheiro Banco=' . $amount;
+        $newContent = implode($newline, $updated);
+        if (substr($content, -1) === "\n" || substr($content, -1) === "\r") $newContent .= $newline;
+        if (file_put_contents($file, $newContent, LOCK_EX) === false) {
+            throw new RuntimeException('Não foi possível atualizar Dinheiro Banco.');
+        }
+    } finally {
+        flock($lock, LOCK_UN);
+        fclose($lock);
+    }
+}
+
+
 function mpLoadOrder(string $privateDir, string $reference): ?array {
     if (!preg_match('/^[a-f0-9-]{30,40}$/i', $reference)) return null;
     $path = rtrim($privateDir, '\\/') . DIRECTORY_SEPARATOR . 'orders' . DIRECTORY_SEPARATOR . $reference . '.json';
