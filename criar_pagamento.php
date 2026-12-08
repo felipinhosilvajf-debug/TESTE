@@ -16,12 +16,13 @@ $coins = 0;
 $cash = 0;
 if ($purchaseType === 'dinheiro') {
     $cash = filter_var($_POST['dinheiro'] ?? null, FILTER_VALIDATE_INT);
-    if ($cash === false || $cash < 10000 || $cash > 1000000 || $cash % 10000 !== 0) {
+    if ($cash === false || $cash < 10000 || $cash > 5000000 || $cash % 10000 !== 0) {
         http_response_code(400);
         exit('Quantidade de dinheiro inválida.');
     }
-    $originalAmount = $cash / 10000;
-    $discountPercent = ($cash > 50000) ? 10 : 0;
+    // R$ 20,00 por 1.000.000 de dinheiro no jogo; máximo de R$ 100,00.
+    $originalAmount = round(($cash / 1000000) * 20, 2);
+    $discountPercent = 0;
     $productTitle = number_format($cash, 0, ',', '.') . ' Dinheiro no Banco - Virtual Boost RP';
     $itemId = 'dinheiro-' . $cash;
 } elseif ($purchaseType === 'coins') {
