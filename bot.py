@@ -15,6 +15,7 @@ ID_CARGO_STAFF = 1549997645181886512        # Coloque o ID do cargo da equipe
 ID_CATEGORIA_TICKETS = 1552759812515958916
 ID_CANAL_LOGS = 1575972983778844782        # Canal onde vão os transcripts
 ID_CANAL_AVALIACOES = 1575989298316972174  # Canal onde vão as avaliações de 1 a 5
+ID_CANAL_AUDITORIA = 1579939347732373665  # Central de auditoria administrativa
 
 intents = discord.Intents.default()
 intents.members = True
@@ -229,29 +230,194 @@ async def on_member_join(member):
     if canal:
         await canal.send(f"**{member.name}**, entrou na cidade.")
 
+# --- CENTRAL DE AUDITORIA DA ADMINISTRAÇÃO ---
+async def enviar_auditoria(guild, titulo, descricao, cor=discord.Color.from_rgb(0, 170, 255)):
+    canal = guild.get_channel(ID_CANAL_AUDITORIA) or bot.get_channel(ID_CANAL_AUDITORIA)
+    if not canal:
+        return
+    embed = discord.Embed(title=titulo, description=descricao, color=cor, timestamp=discord.utils.utcnow())
+    embed.set_footer(text="Virtual Boost • Auditoria Administrativa")
+    try:
+        await canal.send(embed=embed)
+    except discord.Forbidden:
+        print("Sem permissão para enviar logs no canal de auditoria.")
+    except discord.HTTPException as erro:
+        print(f"Falha ao enviar auditoria: {erro}")
+
+async def buscar_responsavel(guild, acao, alvo_id=None, canal_id=None, janela=12):
+    try:
+        async for entry in guild.audit_logs(limit=8, action=acao):
+            idade = (discord.utils.utcnow() - entry.created_at).total_seconds()
+            if idade > janela:
+                continue
+            if alvo_id is not None and getattr(entry.target, "id", None) != alvo_id:
+                continue
+            if canal_id is not None:
+                extra_canal = getattr(getattr(entry, "extra", None), "channel", None)
+                if getattr(extra_canal, "id", None) != canal_id:
+                    continue
+            return entry
+    except (discord.Forbidden, discord.HTTPException):
+        pass
+    return None
+
+def nome_responsavel(entry):
+    return entry.user.mention if entry and entry.user else "Não identificado (verifique a permissão Ver registro de auditoria)"
+
+@bot.event
+async def on_message_delete(message):
+    if not message.guild or message.author.bot:
+        return
+    entry = await buscar_responsavel(message.guild, discord.AuditLogAction.message_delete,
+                                     alvo_id=message.author.id, canal_id=message.channel.id)
+    conteudo = message.content or "[Mensagem sem texto, embed ou anexo]"
+    await enviar_auditoria(message.guild, "🗑️ Mensagem apagada",
+        f"**Responsável:** {nome_responsavel(entry)}\n**Autor:** {message.author.mention}\n"
+        f"**Canal:** {message.channel.mention}\n**Conteúdo:**\n{conteudo[:900]}",
+        discord.Color.orange())
+
+@bot.event
+async def on_bulk_message_delete(messages):
+    mensagens = list(messages)
+    if not mensagens or not mensagens[0].guild:
+        return
+    guild, canal = mensagens[0].guild, mensagens[0].channel
+    entry = await buscar_responsavel(guild, discord.AuditLogAction.message_bulk_delete, canal_id=canal.id)
+    await enviar_auditoria(guild, "🧹 Exclusão em massa de mensagens",
+        f"**Responsável:** {nome_responsavel(entry)}\n**Canal:** {canal.mention}\n"
+        f"**Quantidade removida:** {len(mensagens)}", discord.Color.orange())
+
+@bot.event
+async def on_message_edit(before, after):
+    if not before.guild or before.author.bot or before.content == after.content:
+        return
+    await enviar_auditoria(before.guild, "✏️ Mensagem editada",
+        f"**Membro:** {before.author.mention}\n**Canal:** {before.channel.mention}\n"
+        f"**Antes:**\n{(before.content or '[vazio]')[:700]}\n"
+        f"**Depois:**\n{(after.content or '[vazio]')[:700]}", discord.Color.gold())
+
+@bot.event
+async def on_member_update(before, after):
+    guild = after.guild
+    adicionados = [c for c in after.roles if c not in before.roles and c.name != "@everyone"]
+    removidos = [c for c in before.roles if c not in after.roles and c.name != "@everyone"]
+    if adicionados or removidos:
+        entry = await buscar_responsavel(guild, discord.AuditLogAction.member_role_update, after.id)
+        partes = []
+        if adicionados:
+            partes.append("**Cargos adicionados:** " + ", ".join(c.mention for c in adicionados))
+        if removidos:
+            partes.append("**Cargos removidos:** " + ", ".join(c.mention for c in removidos))
+        await enviar_auditoria(guild, "🎖️ Cargos de membro alterados",
+            f"**Administrador:** {nome_responsavel(entry)}\n**Membro:** {after.mention}\n" + "\n".join(partes),
+            discord.Color.blurple())
+
+    if before.nick != after.nick:
+        entry = await buscar_responsavel(guild, discord.AuditLogAction.member_update, after.id)
+        await enviar_auditoria(guild, "📝 Apelido alterado",
+            f"**Administrador:** {nome_responsavel(entry)}\n**Membro:** {after.mention}\n"
+            f"**Antes:** {before.nick or before.name}\n**Agora:** {after.nick or after.name}",
+            discord.Color.blurple())
+
+    castigo_antes = getattr(before, "timed_out_until", None)
+    castigo_depois = getattr(after, "timed_out_until", None)
+    if castigo_antes != castigo_depois:
+        entry = await buscar_responsavel(guild, discord.AuditLogAction.member_update, after.id)
+        if castigo_depois and castigo_depois > discord.utils.utcnow():
+            await enviar_auditoria(guild, "🔇 Membro colocado de castigo",
+                f"**Administrador:** {nome_responsavel(entry)}\n**Membro:** {after.mention}\n"
+                f"**Castigo até:** {discord.utils.format_dt(castigo_depois, style='F')}", discord.Color.red())
+        else:
+            await enviar_auditoria(guild, "🔊 Castigo removido",
+                f"**Administrador:** {nome_responsavel(entry)}\n**Membro:** {after.mention}", discord.Color.green())
+
 @bot.event
 async def on_member_remove(member):
-    async for entry in member.guild.audit_logs(limit=1, action=discord.AuditLogAction.ban):
-        if entry.target.id == member.id and (discord.utils.utcnow() - entry.created_at).total_seconds() < 5:
-            return
-
+    entry = await buscar_responsavel(member.guild, discord.AuditLogAction.kick, member.id)
+    if entry:
+        await enviar_auditoria(member.guild, "👢 Membro expulso",
+            f"**Administrador:** {nome_responsavel(entry)}\n**Membro:** {member} (ID: {member.id})",
+            discord.Color.red())
+        return
+    ban = await buscar_responsavel(member.guild, discord.AuditLogAction.ban, member.id)
+    if ban:
+        return
     canal = bot.get_channel(ID_CANAL_BOAS_VINDAS)
     if canal:
         await canal.send(f"**{member.name}**, saiu da cidade.")
 
 @bot.event
 async def on_member_ban(guild, user):
+    entry = await buscar_responsavel(guild, discord.AuditLogAction.ban, user.id)
+    await enviar_auditoria(guild, "🔨 Membro banido",
+        f"**Administrador:** {nome_responsavel(entry)}\n**Membro:** {user} (ID: {user.id})", discord.Color.red())
     canal = bot.get_channel(ID_CANAL_BOAS_VINDAS)
-    if not canal:
-        return
+    if canal:
+        await canal.send(f"**{user.name}** foi banido da cidade. **STAFF:** {entry.user.display_name if entry and entry.user else 'Desconhecido'}.")
 
-    staff_nome = "Desconhecido"
-    async for entry in guild.audit_logs(limit=1, action=discord.AuditLogAction.ban):
-        if entry.target.id == user.id:
-            staff_nome = entry.user.display_name
-            break
+@bot.event
+async def on_member_unban(guild, user):
+    entry = await buscar_responsavel(guild, discord.AuditLogAction.unban, user.id)
+    await enviar_auditoria(guild, "♻️ Banimento removido",
+        f"**Administrador:** {nome_responsavel(entry)}\n**Membro:** {user} (ID: {user.id})", discord.Color.green())
 
-    await canal.send(f"**{user.name}** foi banido da cidade. **STAFF :** @{staff_nome}.")
+@bot.event
+async def on_guild_role_create(role):
+    entry = await buscar_responsavel(role.guild, discord.AuditLogAction.role_create, role.id)
+    await enviar_auditoria(role.guild, "➕ Cargo criado",
+        f"**Administrador:** {nome_responsavel(entry)}\n**Cargo:** {role.name} (ID: {role.id})")
+
+@bot.event
+async def on_guild_role_delete(role):
+    entry = await buscar_responsavel(role.guild, discord.AuditLogAction.role_delete, role.id)
+    await enviar_auditoria(role.guild, "➖ Cargo excluído",
+        f"**Administrador:** {nome_responsavel(entry)}\n**Cargo:** {role.name} (ID: {role.id})", discord.Color.orange())
+
+@bot.event
+async def on_guild_role_update(before, after):
+    entry = await buscar_responsavel(after.guild, discord.AuditLogAction.role_update, after.id)
+    mudancas = []
+    if before.name != after.name:
+        mudancas.append(f"**Nome:** {before.name} → {after.name}")
+    if before.permissions != after.permissions:
+        mudancas.append("**Permissões:** alteradas")
+    if before.color != after.color:
+        mudancas.append("**Cor:** alterada")
+    if before.hoist != after.hoist or before.mentionable != after.mentionable:
+        mudancas.append("**Exibição/mencionável:** configuração alterada")
+    if mudancas:
+        await enviar_auditoria(after.guild, "⚙️ Cargo modificado",
+            f"**Administrador:** {nome_responsavel(entry)}\n**Cargo:** {after.name}\n" + "\n".join(mudancas),
+            discord.Color.blurple())
+
+@bot.event
+async def on_guild_channel_create(channel):
+    entry = await buscar_responsavel(channel.guild, discord.AuditLogAction.channel_create, channel.id)
+    await enviar_auditoria(channel.guild, "📁 Canal criado",
+        f"**Administrador:** {nome_responsavel(entry)}\n**Canal:** {channel.name}")
+
+@bot.event
+async def on_guild_channel_delete(channel):
+    entry = await buscar_responsavel(channel.guild, discord.AuditLogAction.channel_delete, channel.id)
+    await enviar_auditoria(channel.guild, "🗑️ Canal excluído",
+        f"**Administrador:** {nome_responsavel(entry)}\n**Canal:** {channel.name} (ID: {channel.id})",
+        discord.Color.orange())
+
+@bot.event
+async def on_guild_channel_update(before, after):
+    entry = await buscar_responsavel(after.guild, discord.AuditLogAction.channel_update, after.id)
+    mudancas = []
+    if before.name != after.name:
+        mudancas.append(f"**Nome:** {before.name} → {after.name}")
+    if getattr(before, "topic", None) != getattr(after, "topic", None):
+        mudancas.append("**Descrição/tópico:** alterado")
+    if getattr(before, "category_id", None) != getattr(after, "category_id", None):
+        mudancas.append("**Categoria:** alterada")
+    if mudancas:
+        await enviar_auditoria(after.guild, "🛠️ Canal modificado",
+            f"**Administrador:** {nome_responsavel(entry)}\n**Canal:** {after.name}\n" + "\n".join(mudancas),
+            discord.Color.blurple())
+
 
 # --- COMANDO DO PAINEL ---
 @bot.command()
