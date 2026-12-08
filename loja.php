@@ -158,9 +158,60 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;bac
 
 /* No celular, ocultar apenas o balão de fala; desktop permanece igual. */
 @media(max-width:600px){.speech{display:none!important}}
+
+/* Loja renovada: vídeo, partículas, cards e destaque do total */
+body{background:transparent}
+body:before{z-index:-1;background:linear-gradient(115deg,rgba(3,8,13,.88),rgba(3,10,16,.72) 48%,rgba(3,8,13,.86))}
+body:after{z-index:1;opacity:.08}
+.vb-video-bg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:#05090d}
+.vb-video-bg video{width:100%;height:100%;object-fit:cover;opacity:.42;filter:saturate(.8) brightness(.62)}
+.vb-video-shade{position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(3,8,13,.9),rgba(3,8,13,.62) 52%,rgba(3,8,13,.48)),linear-gradient(0deg,rgba(3,8,13,.88),transparent 55%)}
+.page{position:relative;z-index:2}
+#vbParticles{position:fixed;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+.topbar,.stage,.footnote{position:relative;z-index:4}
+.stage{background:rgba(3,10,15,.26);border:1px solid rgba(34,211,238,.13);backdrop-filter:blur(2px)}
+.tabs{gap:10px;border:0;margin-bottom:19px}
+.tab{flex:1;text-align:center;padding:12px 10px;border:1px solid rgba(34,211,238,.15);border-radius:9px;background:linear-gradient(145deg,rgba(17,42,54,.82),rgba(5,15,22,.82));box-shadow:0 8px 22px rgba(0,0,0,.2);font-size:15px}
+.tab:after{display:none}
+.tab.active,.tab:hover{color:#eaffff;border-color:rgba(34,211,238,.7);background:linear-gradient(145deg,rgba(12,111,132,.55),rgba(5,28,39,.92));box-shadow:0 0 0 1px rgba(34,211,238,.12),0 0 24px rgba(34,211,238,.14);transform:translateY(-2px)}
+.presets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:18px 0}
+.preset{position:relative;min-height:54px;padding:11px 8px;border:1px solid rgba(34,211,238,.2);border-radius:9px;background:linear-gradient(145deg,rgba(16,42,54,.88),rgba(5,14,21,.92));color:#c8e5e9;font:800 12px 'Barlow Condensed';letter-spacing:.8px;box-shadow:0 8px 18px rgba(0,0,0,.2);transition:transform .22s,border-color .22s,box-shadow .22s,background .22s}
+.preset:before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(120deg,transparent,rgba(34,211,238,.13),transparent);opacity:0;transition:opacity .22s}
+.preset:hover,.preset.active{color:#efffff;border-color:rgba(34,211,238,.8);background:linear-gradient(145deg,rgba(11,105,127,.78),rgba(5,27,37,.96));box-shadow:0 0 0 1px rgba(34,211,238,.14),0 9px 24px rgba(0,0,0,.3),0 0 19px rgba(34,211,238,.16);transform:translateY(-3px)}
+.preset:hover:before,.preset.active:before{opacity:1}
+.price-row{position:relative;margin-top:17px;padding:17px 16px;border:1px solid rgba(34,211,238,.34);border-radius:11px;background:linear-gradient(110deg,rgba(9,43,54,.92),rgba(5,17,25,.94));box-shadow:0 0 0 1px rgba(34,211,238,.06),0 10px 30px rgba(0,0,0,.26),inset 0 0 25px rgba(34,211,238,.06);animation:totalPulse 3s ease-in-out infinite}
+.price-label{color:#c0dce0;font-weight:800;letter-spacing:1.4px}
+.new-price{display:inline-block;color:#a5f3fc;text-shadow:0 0 12px rgba(34,211,238,.42),0 0 26px rgba(34,211,238,.2);animation:priceGlow 2.4s ease-in-out infinite}
+.amount-line strong{text-shadow:0 0 14px rgba(34,211,238,.2),0 0 30px rgba(34,211,238,.12)}
+.buy-button{border-radius:9px;box-shadow:0 9px 26px rgba(34,211,238,.17),0 0 18px rgba(34,211,238,.1);font-size:11px}
+.buy-button:focus-visible,.preset:focus-visible,.tab:focus-visible{outline:2px solid #a5f3fc;outline-offset:3px}
+.benefit{padding:14px;border:1px solid rgba(34,211,238,.15);border-radius:10px;background:linear-gradient(145deg,rgba(13,39,51,.78),rgba(5,15,22,.82));transition:transform .22s,border-color .22s,box-shadow .22s}
+.benefit:hover{transform:translateY(-3px);border-color:rgba(34,211,238,.55);box-shadow:0 10px 25px rgba(0,0,0,.24),0 0 18px rgba(34,211,238,.1)}
+@keyframes totalPulse{0%,100%{box-shadow:0 0 0 1px rgba(34,211,238,.05),0 10px 28px rgba(0,0,0,.22),inset 0 0 20px rgba(34,211,238,.04)}50%{box-shadow:0 0 0 1px rgba(34,211,238,.16),0 12px 34px rgba(0,0,0,.28),inset 0 0 28px rgba(34,211,238,.1)}}
+@keyframes priceGlow{0%,100%{filter:brightness(1)}50%{filter:brightness(1.28)}}
+@media(max-width:600px){
+ .vb-video-bg video{opacity:.28}
+ .vb-video-shade{background:linear-gradient(180deg,rgba(3,8,13,.76),rgba(3,8,13,.66) 42%,rgba(3,8,13,.9))}
+ .tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+ .tab{padding:11px 5px;font-size:clamp(11px,3.4vw,14px);letter-spacing:.2px;min-width:0}
+ .presets{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .preset{min-height:48px;font-size:11px}
+ .price-row{padding:14px 12px;gap:8px}
+ .new-price{font-size:29px}
+ .price-stack{gap:6px}
+ .old-price{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){
+ .price-row,.new-price{animation:none!important}
+ .preset,.tab,.benefit{transition:none!important}
+}
+
 </style>
 </head>
 <body>
+<div class="vb-video-bg" aria-hidden="true"><video autoplay muted loop playsinline preload="metadata" poster="/img/back.png"><source src="/img/video.mp4" type="video/mp4"></video></div>
+<div class="vb-video-shade" aria-hidden="true"></div>
+<canvas id="vbParticles" aria-hidden="true"></canvas>
 <main class="page">
 <section class="stage" aria-label="Loja Virtual Boost">
 <header class="topbar"><a href="/site/dashboard.php" aria-label="Voltar ao painel"><img class="brand-logo" src="/site/artwork/logo.png" alt="Virtual Boost"></a><a class="back" href="/site/dashboard.php">← VOLTAR AO PAINEL</a></header>
@@ -170,16 +221,16 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;bac
 <div class="hero-copy">
 <div class="eyebrow">Sua cidade. Suas escolhas.</div>
 <h1 class="hero-title">FAÇA SEU <span>MOVIMENTO.</span></h1>
-<p class="hero-sub">Escolha suas Coins ou coloque mais dinheiro no bolso do seu personagem. Você decide o tamanho do corre.</p>
+<p class="hero-sub">Escolha suas Moedas ou coloque mais dinheiro no bolso do seu personagem. Você decide o tamanho do corre.</p>
 <div class="shop-layout">
 <nav class="tabs" aria-label="Categorias da loja">
-<button class="tab active" type="button" data-category="coins" aria-selected="true">COINS</button>
+<button class="tab active" type="button" data-category="coins" aria-selected="true">MOEDAS</button>
 <button class="tab" type="button" data-category="dinheiro" aria-selected="false">DINHEIRO</button>
 <button class="tab" type="button" data-category="beneficios" aria-selected="false">BENEFÍCIOS</button>
 </nav>
 <section class="panel" id="category-coins">
 <div class="panel-heading"><div><h2>Quanto vai querer?</h2><p>Escolhe o pacote. O valor atualiza na hora.</p></div><span class="live-tag">● LOJA ONLINE</span></div>
-<div class="amount-line"><div><strong id="coinAmount">5.000</strong><small>COINS</small></div><img class="money-gif" src="/site/money.gif" alt="" aria-hidden="true" onerror="this.style.display='none'"></div>
+<div class="amount-line"><div><strong id="coinAmount">5.000</strong><small>MOEDAS</small></div><img class="money-gif" src="/site/money.gif" alt="" aria-hidden="true" onerror="this.style.display='none'"></div>
 <div class="range-head"><span>Arraste para escolher</span><b>5.000 — 250.000</b></div>
 <input id="coinRange" type="range" min="<?= $coinsMin ?>" max="<?= $coinsMax ?>" step="<?= $coinsStep ?>" value="<?= $coinsMin ?>" data-discount-start="<?= $coinsDiscountStart ?>" data-discount-rate="<?= $coinsDiscount ?>">
 <div class="range-limits"><span>5.000</span><span>250.000</span></div>
@@ -274,6 +325,35 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;bac
  }
  setupRange({id:'coinRange',amount:'coinAmount',price:'coinPrice',old:'coinOldPrice',badge:'coinDiscount',info:'discountInfo',savings:'coinSavings',hidden:'coinPackage',presets:'[data-coins]',dataKey:'coins',divisor:5000,rate:2,discountMode:'gte'});
  setupRange({id:'cashRange',amount:'cashAmount',price:'cashPrice',old:'cashOldPrice',badge:'cashDiscount',info:'cashDiscountInfo',savings:'cashSavings',hidden:'cashPackage',presets:'[data-cash]',dataKey:'cash',divisor:10000,rate:0.2,discountMode:'gt'});
+
+ // Partículas ascendentes em toda a tela (decorativas, sem interferir nos controles).
+ (function(){
+  const canvas=document.getElementById('vbParticles');
+  if(!canvas || window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const ctx=canvas.getContext('2d'); if(!ctx)return;
+  let w=0,h=0,dpr=1,particles=[];
+  const resize=()=>{
+   dpr=Math.min(window.devicePixelRatio||1,1.5);w=window.innerWidth;h=window.innerHeight;
+   canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
+   canvas.style.width=w+'px';canvas.style.height=h+'px';ctx.setTransform(dpr,0,0,dpr,0,0);
+   const count=Math.min(72,Math.max(24,Math.floor(w*h/19000)));
+   particles=Array.from({length:count},()=>({x:Math.random()*w,y:Math.random()*h,r:.7+Math.random()*2.1,v:.18+Math.random()*.55,a:.15+Math.random()*.42,dr:(Math.random()-.5)*.22}));
+  };
+  let last=0;
+  const draw=(time)=>{
+   if(time-last>28){last=time;ctx.clearRect(0,0,w,h);
+    for(const p of particles){p.y-=p.v;p.x+=p.dr;
+     if(p.y<-8){p.y=h+8;p.x=Math.random()*w}
+     if(p.x<-8)p.x=w+8;if(p.x>w+8)p.x=-8;
+     ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+     ctx.fillStyle='rgba(105,232,247,'+p.a+')';ctx.shadowBlur=9;ctx.shadowColor='rgba(34,211,238,.55)';ctx.fill();
+    }
+   }
+   requestAnimationFrame(draw);
+  };
+  window.addEventListener('resize',resize,{passive:true});resize();requestAnimationFrame(draw);
+ })();
+
  // Bloqueio apenas como dissuasão de atalhos comuns de inspeção.
  // Não substitui validação/autorização no servidor: o código do navegador continua acessível.
  document.addEventListener('contextmenu',event=>event.preventDefault());
