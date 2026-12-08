@@ -54,6 +54,12 @@ body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 12% 12%,rgb
 .pack button{position:relative;width:100%;padding:13px;border:1px solid rgba(180,159,255,.4);border-radius:7px;background:linear-gradient(105deg,#713bd0,#397de5 55%,#20c8df);color:#fff;font-weight:900;letter-spacing:.7px;cursor:pointer;box-shadow:0 5px 18px rgba(83,82,219,.25);transition:.25s}
 .pack button:hover{filter:brightness(1.2);box-shadow:0 0 23px rgba(49,199,237,.42);transform:translateY(-2px)}
 .note{text-align:center;color:#819aaa;font-size:10px;line-height:1.7;margin:20px 0 0}.pack form{margin:0}
+/* Coins showcase */
+.coin-showcase{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 210px;align-items:center;gap:8px;min-height:205px;margin:-5px 0 22px;padding:15px 18px;overflow:hidden;border:1px solid rgba(96,213,239,.22);border-radius:12px;background:radial-gradient(ellipse at 78% 55%,rgba(28,177,204,.18),transparent 45%),linear-gradient(115deg,rgba(17,35,57,.9),rgba(8,20,35,.94))}
+.coin-showcase-copy{position:relative;z-index:2;text-align:left}.coin-showcase-kicker{color:#70e5f5;font-size:8px;font-weight:900;letter-spacing:2.4px}.coin-showcase-copy strong{display:block;margin:7px 0 5px;font:900 clamp(23px,4vw,34px)/.98 'Barlow Condensed';color:#fff;text-transform:uppercase}.coin-showcase-copy p{max-width:260px;margin:0;color:#91adbf;font-size:10px;line-height:1.6}.coin-showcase-copy b{color:#8cefff}.coin-art{position:relative;z-index:1;width:100%;max-width:220px;height:170px;justify-self:end;overflow:visible}.coin-art svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 10px 14px rgba(0,0,0,.28))}.coin-bill{position:absolute;z-index:3;top:-24px;left:var(--x);width:23px;height:12px;border:1px solid rgba(175,255,203,.85);border-radius:2px;background:linear-gradient(135deg,#a9f2b5,#4cbf80);color:#12653e;font:900 7px/10px Arial;text-align:center;opacity:0;transform:rotate(var(--r));pointer-events:none}.coin-showcase.is-active .coin-bill{animation:coinRain var(--duration,1.7s) linear var(--delay,0s) infinite}.coin-showcase[data-level="0"] .coin-bill{animation-play-state:paused}.coin-bag-glow{filter:drop-shadow(0 0 7px rgba(73,231,168,.3))}.coin-showcase-foot{position:absolute;right:15px;bottom:9px;color:rgba(138,244,255,.65);font-size:7px;font-weight:900;letter-spacing:1.4px}
+@keyframes coinRain{0%{opacity:0;transform:translate3d(0,-8px,0) rotate(var(--r))}12%{opacity:.95}78%{opacity:.95}100%{opacity:0;transform:translate3d(-24px,190px,0) rotate(150deg)}}
+@media(max-width:520px){.coin-showcase{grid-template-columns:1fr 135px;min-height:175px;padding:13px 12px}.coin-art{height:140px}.coin-showcase-copy strong{font-size:24px}.coin-showcase-copy p{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.coin-showcase .coin-bill{animation:none!important;opacity:.3}.coin-showcase svg{filter:none}}
 .coin-selector{max-width:560px;margin:8px auto 13px;padding:26px;border:1px solid rgba(104,204,235,.28);border-radius:13px;background:linear-gradient(155deg,rgba(16,36,58,.9),rgba(8,21,36,.96));box-shadow:0 15px 35px rgba(0,0,0,.26),inset 0 0 35px rgba(60,177,220,.06)}
 .coin-total{text-align:center;margin-bottom:24px}.coin-total strong{display:block;font:900 clamp(42px,8vw,58px)/1 'Barlow Condensed';color:#8cefff;text-shadow:0 0 18px rgba(52,209,239,.3)}.coin-total span{display:block;margin-top:7px;color:#a9c1d0;font-size:10px;font-weight:800;letter-spacing:2px}
 .range-label,.coin-price{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#a9c1d0;font-size:11px}.range-label strong{color:#8cefff;font-size:10px;letter-spacing:.5px}
@@ -113,6 +119,19 @@ body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 12% 12%,rgb
 <div class="category-content" id="category-coins">
 <div class="category-title"><div><h2>Pacotes de Coins</h2><p>Escolha a quantidade ideal e apoie o desenvolvimento da cidade.</p></div></div>
 <div class="coin-selector">
+<div class="coin-showcase" id="coinShowcase" data-level="0" aria-label="Animação de dinheiro enchendo uma bolsa conforme a quantidade de Coins aumenta">
+<div class="coin-showcase-copy"><span class="coin-showcase-kicker">VIRTUAL BOOST BANK</span><strong>Encha sua bolsa<br>de Coins!</strong><p>Aumente a quantidade e veja o dinheiro <b>voar direto para a bolsa.</b></p></div>
+<div class="coin-art" aria-hidden="true">
+<span class="coin-bill" style="--x:8%;--r:-18deg;--delay:-.2s">VB</span><span class="coin-bill" style="--x:28%;--r:16deg;--delay:-1.1s">＄</span><span class="coin-bill" style="--x:49%;--r:-9deg;--delay:-.7s">VB</span><span class="coin-bill" style="--x:70%;--r:22deg;--delay:-1.6s">＄</span><span class="coin-bill" style="--x:88%;--r:-24deg;--delay:-.4s">VB</span><span class="coin-bill" style="--x:38%;--r:8deg;--delay:-2s">＄</span>
+<svg viewBox="0 0 230 180" role="img" aria-label="Personagem segurando uma bolsa de dinheiro">
+<defs><linearGradient id="vbJacket" x2="1" y2="1"><stop stop-color="#4c5e87"/><stop offset="1" stop-color="#18283e"/></linearGradient><linearGradient id="vbBag" x2="0" y2="1"><stop stop-color="#d7a84d"/><stop offset="1" stop-color="#80501e"/></linearGradient><clipPath id="vbBagClip"><path d="M133 111 Q143 99 159 105 L191 108 Q204 112 205 127 L201 160 Q198 169 186 169 L145 165 Q132 162 132 149Z"/></clipPath></defs>
+<ellipse cx="142" cy="169" rx="77" ry="7" fill="#020a12" opacity=".55"/>
+<path d="M34 163 Q35 119 53 102 Q67 91 91 99 Q113 107 119 163Z" fill="url(#vbJacket)" stroke="#7085a7" stroke-width="2"/><path d="M55 105 L77 132 L94 104 L105 163 L45 163Z" fill="#263b57"/><path d="M68 107 L78 131 L89 107 L83 151 L74 151Z" fill="#d7e3eb"/>
+<path d="M63 82 Q58 64 67 48 Q78 31 98 40 Q113 48 108 74 L101 96 Q86 108 72 94Z" fill="#b97850"/><path d="M62 66 Q54 38 78 28 Q104 20 115 47 L108 58 Q94 45 79 52 L68 70Z" fill="#20212a"/><path d="M70 75 Q78 69 85 75 M94 75 Q100 70 105 74" fill="none" stroke="#30221e" stroke-width="2.5" stroke-linecap="round"/><path d="M82 88 Q91 94 100 86" fill="none" stroke="#512c27" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M52 112 Q39 118 49 137 L80 148" fill="none" stroke="#b97850" stroke-width="12" stroke-linecap="round"/><path d="M106 111 Q127 103 143 119" fill="none" stroke="#b97850" stroke-width="12" stroke-linecap="round"/>
+<g class="coin-bag-glow"><path d="M137 111 Q151 99 164 106 Q178 99 193 111 L202 126 L200 157 Q198 169 185 169 L146 165 Q132 162 132 148Z" fill="url(#vbBag)" stroke="#f2c66c" stroke-width="2.5"/><rect id="coinBagFill" x="128" y="158" width="80" height="0" fill="#48c982" clip-path="url(#vbBagClip)" opacity=".95"/><path d="M137 111 Q151 121 166 111 Q181 121 194 112" fill="none" stroke="#f7d98a" stroke-width="4" stroke-linecap="round"/><path d="M148 113 L151 105 L181 107 L184 115" fill="#9b672a" stroke="#f0c46c" stroke-width="2"/><path d="M165 130 Q178 122 187 134 Q179 146 165 130Z" fill="#f6d47c" opacity=".9"/><text x="176" y="146" text-anchor="middle" fill="#fff4c7" font-size="19" font-weight="900">$</text></g><path d="M128 121 Q119 128 130 139" fill="none" stroke="#b97850" stroke-width="10" stroke-linecap="round"/><path d="M125 136 Q132 142 141 137" fill="none" stroke="#d5966b" stroke-width="8" stroke-linecap="round"/>
+</svg></div><span class="coin-showcase-foot" id="coinShowcaseStatus">BOLSA AGUARDANDO COINS</span></div>
+
 <div class="coin-total"><strong id="coinAmount">5.000</strong><span>COINS</span></div>
 <label class="range-label" for="coinRange"><span>Quantidade desejada</span><strong>5.000 a 250.000</strong></label>
 <input id="coinRange" class="coin-range" type="range" min="<?= $coinsMin ?>" max="<?= $coinsMax ?>" step="<?= $coinsStep ?>" value="<?= $coinsMin ?>" data-discount-start="<?= $coinsDiscountStart ?>" data-discount-rate="<?= $coinsDiscount ?>">
@@ -254,6 +273,17 @@ body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 12% 12%,rgb
    const discountRate=Number(range.dataset.discountRate||0.10);
    const discounted=coins>=discountStart;
    const finalPrice=discounted?original*(1-discountRate):original;
+   const showcase=document.getElementById('coinShowcase');
+   if(showcase){
+    const level=Math.max(0,Math.min(1,(coins-Number(range.min))/(Number(range.max)-Number(range.min))));
+    const fill=document.getElementById('coinBagFill'),fillHeight=Math.round(8+level*47);
+    if(fill){fill.setAttribute('y',String(158-fillHeight));fill.setAttribute('height',String(fillHeight));}
+    showcase.dataset.level=String(Math.round(level*100));
+    showcase.style.setProperty('--duration',(2.5-level*1.45).toFixed(2)+'s');
+    showcase.classList.toggle('is-active',level>0);
+    const status=document.getElementById('coinShowcaseStatus');
+    if(status)status.textContent=level===0?'BOLSA AGUARDANDO COINS':level<.35?'A BOLSA ESTÁ COMEÇANDO A ENCHER':level<.75?'OLHA O DINHEIRO CHEGANDO!':'BOLSA CHEIA · MUITO PODER!';
+   }
    amount.textContent=formatCoins(coins);
    price.textContent=formatBRL(finalPrice);
    hidden.value=String(coins);
