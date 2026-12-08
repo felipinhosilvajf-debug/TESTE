@@ -3,6 +3,7 @@ from discord.ext import commands
 from discord import ui
 import io
 import datetime
+from collections import defaultdict, deque
 
 # --- CONFIGURAÇÕES ---
 TOKEN = ""
@@ -16,6 +17,17 @@ ID_CATEGORIA_TICKETS = 1552759812515958916
 ID_CANAL_LOGS = 1575972983778844782        # Canal onde vão os transcripts
 ID_CANAL_AVALIACOES = 1575989298316972174  # Canal onde vão as avaliações de 1 a 5
 ID_CANAL_AUDITORIA = 1579939347732373665  # Central de auditoria administrativa
+ID_CANAL_PUNICOES = 1576788740381348021  # Registro de punições automáticas
+
+# Limites da moderação automática
+TEMPO_TIMEOUT_PUNICAO = datetime.timedelta(hours=1)
+JANELA_FLOOD_SEGUNDOS = 5
+LIMITE_MENSAGENS_FLOOD = 5
+JANELA_REPETICAO_SEGUNDOS = 10
+LIMITE_MENSAGENS_REPETIDAS = 3
+LIMITE_MENCOES_MASSIVAS = 5
+_historico_mensagens = defaultdict(deque)
+_usuarios_punidos_automaticamente = set()
 
 intents = discord.Intents.default()
 intents.members = True
@@ -263,6 +275,91 @@ async def buscar_responsavel(guild, acao, alvo_id=None, canal_id=None, janela=12
 
 def nome_responsavel(entry):
     return entry.user.mention if entry and entry.user else "Não identificado (verifique a permissão Ver registro de auditoria)"
+
+# --- MODERAÇÃO AUTOMÁTICA: SPAM, FLOOD E ABUSOS ---
+def membro_equipe_ou_moderador(member):
+    cargo_staff = member.guild.get_role(ID_CARGO_STAFF)
+    return (
+        member.guild_permissions.administrator
+        or member.guild_permissions.manage_messages
+        or member.guild_permissions.moderate_members
+        or (cargo_staff is not None and cargo_staff in member.roles)
+    )
+
+def detectar_infracao_automatica(message):
+    agora = discord.utils.utcnow().timestamp()
+    chave = (message.guild.id, message.author.id)
+    historico = _historico_mensagens[chave]
+    texto = " ".join((message.content or "").lower().split())
+
+    # Mantém somente os últimos 10 segundos de atividade.
+    while historico and agora - historico[0][0] > JANELA_REPETICAO_SEGUNDOS:
+        historico.popleft()
+
+    historico.append((agora, texto))
+
+    mensagens_recentes = [item for item in historico if agora - item[0] <= JANELA_FLOOD_SEGUNDOS]
+    if len(mensagens_recentes) >= LIMITE_MENSAGENS_FLOOD:
+        return "Flood: envio de 5 ou mais mensagens em até 5 segundos."
+
+    if texto:
+        repetidas = sum(1 for _, conteudo in historico if conteudo and conteudo == texto)
+        if repetidas >= LIMITE_MENSAGENS_REPETIDAS:
+            return "Spam: envio repetido da mesma mensagem 3 ou mais vezes em até 10 segundos."
+
+    if len(message.mentions) + len(message.role_mentions) >= LIMITE_MENCOES_MASSIVAS:
+        return "Spam de menções: marcação excessiva de membros ou cargos em uma única mensagem."
+
+    return None
+
+@bot.event
+async def on_message(message):
+    if message.guild is None or message.author.bot:
+        return
+
+    # Não aplica punições automáticas à equipe nem a moderadores.
+    if not membro_equipe_ou_moderador(message.author):
+        chave = (message.guild.id, message.author.id)
+        if chave not in _usuarios_punidos_automaticamente:
+            motivo = detectar_infracao_automatica(message)
+            if motivo:
+                _usuarios_punidos_automaticamente.add(chave)
+                try:
+                    await message.author.timeout(
+                        TEMPO_TIMEOUT_PUNICAO,
+                        reason=f"Punição automática Virtual Boost: {motivo}"
+                    )
+                    try:
+                        await message.delete()
+                    except (discord.Forbidden, discord.NotFound, discord.HTTPException):
+                        pass
+
+                    canal_punicoes = message.guild.get_channel(ID_CANAL_PUNICOES) or bot.get_channel(ID_CANAL_PUNICOES)
+                    if canal_punicoes:
+                        embed = discord.Embed(
+                            title="🔨 PUNIÇÃO AUTOMÁTICA — VIRTUAL BOOST",
+                            description=(
+                                f"{message.author.mention} foi punido por **1 hora** pelo seguinte motivo:\n\n"
+                                f"**Motivo:** {motivo}\n\n"
+                                "-# Caso você se sinta injustiçado ou acredite que houve algum engano, "
+                                "abra um ticket em nosso atendimento para solicitar uma revisão da punição."
+                            ),
+                            color=discord.Color.red(),
+                            timestamp=discord.utils.utcnow()
+                        )
+                        embed.set_thumbnail(url=message.author.display_avatar.url)
+                        embed.set_footer(text="Virtual Boost • Sistema de Moderação")
+                        await canal_punicoes.send(embed=embed)
+                except discord.Forbidden:
+                    print(f"Sem permissão para aplicar timeout automático em {message.author} ({message.author.id}).")
+                except discord.HTTPException as erro:
+                    print(f"Falha ao aplicar punição automática em {message.author}: {erro}")
+                finally:
+                    _usuarios_punidos_automaticamente.discard(chave)
+
+    # Mantém funcionando os comandos prefixados do bot.
+    await bot.process_commands(message)
+
 
 @bot.event
 async def on_message_delete(message):
