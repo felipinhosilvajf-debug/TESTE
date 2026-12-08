@@ -208,7 +208,7 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;bac
 <input type="hidden" name="dinheiro" id="cashPackage" value="10000">
 <button class="buy-button" type="submit"><span>QUERO ESSE DINHEIRO</span><span>↗</span></button>
 </form>
-<p class="helper cash-note">Cada 1 milhão custa R$ 20,00. Escolha até 5 milhões (R$ 100,00). Após a aprovação do Mercado Pago, o valor será somado à chave Dinheiro Banco. Seu dinheiro em mãos não será alterado.</p>
+<p class="helper cash-note">Cada 1 milhão custa R$ 20,00. Escolha até 5 milhões (R$ 100,00). Após a aprovação do Mercado Pago, o valor será adicionado ao Banco automaticamente. Seu dinheiro em mãos não será alterado.</p>
 </section>
 <section class="panel" id="category-beneficios" hidden>
 <div class="panel-heading"><div><h2>Você fortalece a cidade.</h2><p>Seu apoio ajuda a manter o Virtual Boost evoluindo.</p></div></div>
