@@ -57,20 +57,28 @@ static stock Inv_GetCaminho(playerid, dest[], len = sizeof(dest)) {
     format(dest, len, "inv_%s.txt", nome);
 }
 
+// =========================================================================
+// PERSISTENCIA SQL - BHC.db
+// A tabela investimentos_pessoais e criada no OnGameModeInit principal.
+// =========================================================================
+
 static stock Inv_SalvarJogador(playerid) {
-    new caminho[64], linha[128];
-    Inv_GetCaminho(playerid, caminho);
-    new File:arq = fopen(caminho, io_write);
-    if(arq) {
-        format(linha, sizeof(linha), "%d|%d|%d|%d|%d",
-            InvInfo[playerid][invTipo],
-            InvInfo[playerid][invCapital],
-            InvInfo[playerid][invSaldoAtual],
-            InvInfo[playerid][invSegundosOnline],
-            InvInfo[playerid][invSegundosCiclo]);
-        fwrite(arq, linha);
-        fclose(arq);
-    }
+    new nomeEsc[MAX_PLAYER_NAME * 2], query[512];
+    SQL_Escape(PlayerName(playerid), nomeEsc, sizeof(nomeEsc));
+
+    format(query, sizeof(query),
+        "INSERT OR REPLACE INTO investimentos_pessoais \
+        (DonoNome, Tipo, Capital, SaldoAtual, SegundosOnline, SegundosCiclo) \
+        VALUES ('%s', %d, %d, %d, %d, %d);",
+        nomeEsc,
+        InvInfo[playerid][invTipo],
+        InvInfo[playerid][invCapital],
+        InvInfo[playerid][invSaldoAtual],
+        InvInfo[playerid][invSegundosOnline],
+        InvInfo[playerid][invSegundosCiclo]
+    );
+    db_query(Conexao, query);
+    return 1;
 }
 
 static stock Inv_CarregarJogador(playerid) {
@@ -80,29 +88,59 @@ static stock Inv_CarregarJogador(playerid) {
     InvInfo[playerid][invSegundosOnline] = 0;
     InvInfo[playerid][invSegundosCiclo] = 0;
 
+    new nomeEsc[MAX_PLAYER_NAME * 2], query[256];
+    SQL_Escape(PlayerName(playerid), nomeEsc, sizeof(nomeEsc));
+
+    // 1. SQL e sempre consultado primeiro.
+    format(query, sizeof(query),
+        "SELECT Tipo, Capital, SaldoAtual, SegundosOnline, SegundosCiclo \
+        FROM investimentos_pessoais WHERE DonoNome = '%s';",
+        nomeEsc
+    );
+
+    new DBResult:res = db_query(Conexao, query);
+    if(res) {
+        if(db_num_rows(res) > 0) {
+            InvInfo[playerid][invTipo] = db_get_field_assoc_int(res, "Tipo");
+            InvInfo[playerid][invCapital] = db_get_field_assoc_int(res, "Capital");
+            InvInfo[playerid][invSaldoAtual] = db_get_field_assoc_int(res, "SaldoAtual");
+            InvInfo[playerid][invSegundosOnline] = db_get_field_assoc_int(res, "SegundosOnline");
+            InvInfo[playerid][invSegundosCiclo] = db_get_field_assoc_int(res, "SegundosCiclo");
+            db_free_result(res);
+            return 1;
+        }
+        db_free_result(res);
+    }
+
+    // 2. Sem registro no SQL: tenta importar o arquivo legado.
     new caminho[64];
     Inv_GetCaminho(playerid, caminho);
-    if(!fexist(caminho)) return;
+    if(!fexist(caminho)) return 1;
 
     new File:arq = fopen(caminho, io_read);
     if(arq) {
         new linha[128];
         if(fread(arq, linha)) {
             new p1 = strfind(linha, "|");
-            new p2 = strfind(linha, "|", false, p1 + 1);
-            new p3 = strfind(linha, "|", false, p2 + 1);
-            new p4 = strfind(linha, "|", false, p3 + 1);
-            if(p4 != -1) {
+            new p2 = (p1 == -1) ? -1 : strfind(linha, "|", false, p1 + 1);
+            new p3 = (p2 == -1) ? -1 : strfind(linha, "|", false, p2 + 1);
+            new p4 = (p3 == -1) ? -1 : strfind(linha, "|", false, p3 + 1);
+
+            if(p1 != -1 && p2 != -1 && p3 != -1 && p4 != -1) {
                 new tmp[32];
                 strmid(tmp, linha, 0, p1); InvInfo[playerid][invTipo] = strval(tmp);
                 strmid(tmp, linha, p1 + 1, p2); InvInfo[playerid][invCapital] = strval(tmp);
                 strmid(tmp, linha, p2 + 1, p3); InvInfo[playerid][invSaldoAtual] = strval(tmp);
                 strmid(tmp, linha, p3 + 1, p4); InvInfo[playerid][invSegundosOnline] = strval(tmp);
                 strmid(tmp, linha, p4 + 1, strlen(linha)); InvInfo[playerid][invSegundosCiclo] = strval(tmp);
+
+                // 3. Importa para SQL imediatamente; o arquivo fica como backup.
+                Inv_SalvarJogador(playerid);
             }
         }
         fclose(arq);
     }
+    return 1;
 }
 // =========================================================================
 // ATUALIZAÇÃO DOS DADOS NA TELA E RENDIMENTOS (APENAS ONLINE)
@@ -377,10 +415,6 @@ static stock Inv_CriarPlayerTextDraws(playerid) {
 }
 stock AbrirMenuInvestimentos(playerid) {
     if(InvMenuAberto[playerid]) return 1;
-
-    if(InvInfo[playerid][invTipo] == 0) {
-        Inv_CarregarJogador(playerid);
-    }
 
     InvMenuAberto[playerid] = true;
 
@@ -664,6 +698,12 @@ return 1;
 forward Inv_OnGameModeInit();
 #endif
 public OnGameModeExit() {
+// Persiste o estado de todos os jogadores antes do encerramento do modo.
+for(new playerid = 0; playerid < MAX_PLAYERS; playerid++) {
+    if(IsPlayerConnected(playerid) && InvInfo[playerid][invTipo] != 0) {
+        Inv_SalvarJogador(playerid);
+    }
+}
 if(TimerInvGlobal != -1) KillTimer(TimerInvGlobal);
 if(ActorNuInvest != INVALID_ACTOR_ID) {
 DestroyActor(ActorNuInvest);
