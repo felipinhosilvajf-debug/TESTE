@@ -57,6 +57,23 @@ static stock Inv_GetCaminho(playerid, dest[], len = sizeof(dest)) {
     format(dest, len, "inv_%s.txt", nome);
 }
 
+// Escapa aspas simples para uso seguro em consultas SQLite.
+static stock Inv_SQL_Escape(const source[], dest[], size) {
+    new i, j;
+    while(source[i] != '\0' && j < size - 1) {
+        if(source[i] == 39) {
+            if(j + 2 >= size) break;
+            dest[j++] = 39;
+            dest[j++] = 39;
+        } else {
+            dest[j++] = source[i];
+        }
+        i++;
+    }
+    dest[j] = '\0';
+    return 1;
+}
+
 // =========================================================================
 // PERSISTENCIA SQL - BHC.db
 // A tabela investimentos_pessoais e criada no OnGameModeInit principal.
@@ -64,7 +81,7 @@ static stock Inv_GetCaminho(playerid, dest[], len = sizeof(dest)) {
 
 static stock Inv_SalvarJogador(playerid) {
     new nomeEsc[MAX_PLAYER_NAME * 2], query[512];
-    SQL_Escape(PlayerName(playerid), nomeEsc, sizeof(nomeEsc));
+    Inv_SQL_Escape(PlayerName(playerid), nomeEsc, sizeof(nomeEsc));
 
     format(query, sizeof(query),
         "INSERT OR REPLACE INTO investimentos_pessoais \
