@@ -155,6 +155,9 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;bac
  .price-label{max-width:85px;line-height:1.4}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.rain-layer.active .cash-drop{display:none}}
+
+/* No celular, ocultar apenas o balão de fala; desktop permanece igual. */
+@media(max-width:600px){.speech{display:none!important}}
 </style>
 </head>
 <body>
