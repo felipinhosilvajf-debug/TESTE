@@ -53,7 +53,7 @@ button,input{font:inherit}
 .hero-title{margin:17px 0 8px;font:900 clamp(52px,7.4vw,104px)/.78 'Barlow Condensed';letter-spacing:-1.5px;text-transform:uppercase;text-shadow:0 8px 30px #000}.hero-title span{display:block;color:var(--cyan)}
 .hero-sub{max-width:410px;color:#b9b5aa;font-size:12px;line-height:1.8;margin:18px 0 25px}
 .speech{position:absolute;z-index:9;right:29%;top:46%;width:min(310px,29vw);padding:16px 20px;background:#f5edda;color:#171713;border-radius:18px;clip-path:none;filter:drop-shadow(0 12px 20px rgba(0,0,0,.35));animation:speechIn .8s .45s both}
-.speech:after{content:"";position:absolute;left:24px;bottom:-12px;width:0;height:0;border-top:14px solid #f5edda;border-right:14px solid transparent}
+.speech:after{content:"";position:absolute;right:24px;bottom:-12px;width:0;height:0;border-top:14px solid #f5edda;border-left:14px solid transparent}
 .speech small{display:block;color:#087e99;font-size:8px;font-weight:900;letter-spacing:2px;text-transform:uppercase;margin-bottom:5px}
 .speech strong{display:block;font:800 clamp(16px,2vw,22px)/1.1 'Barlow Condensed';text-transform:uppercase}
 .speech em{font-style:normal;color:#087e99}
