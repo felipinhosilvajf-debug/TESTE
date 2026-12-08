@@ -38,10 +38,12 @@ body:before{content:"";position:fixed;inset:0;z-index:-3;background:radial-gradi
 body:after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.24'/%3E%3C/svg%3E")}
 button,input{font:inherit}
 .page{width:min(1380px,94%);margin:auto;padding:24px 0 60px}
-.topbar{height:48px;display:flex;justify-content:space-between;align-items:center;position:relative;z-index:20}
+.topbar{height:76px;display:flex;justify-content:space-between;align-items:center;position:relative;z-index:20;padding:12px 4.2%;background:linear-gradient(90deg,rgba(3,12,18,.92),rgba(3,12,18,.58));backdrop-filter:blur(8px)}
+.brand-logo{display:block;width:auto;height:48px;max-width:min(220px,48vw);object-fit:contain;object-position:left center;filter:drop-shadow(0 0 12px rgba(34,211,238,.18))}
+.back{display:inline-flex;align-items:center;gap:8px;padding:12px 15px;background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.35);color:#dffaff;border-radius:3px}.back:hover{background:rgba(34,211,238,.2);color:#fff}
 .brand{font:900 20px 'Barlow Condensed';letter-spacing:2px;text-transform:uppercase;color:#f8f3e8}.brand span{color:var(--cyan)}
 .back{color:#c6c0b2;text-decoration:none;font-size:10px;font-weight:800;letter-spacing:1.5px;transition:.2s}.back:hover{color:var(--cyan)}
-.stage{position:relative;isolation:isolate;min-height:690px;margin-top:12px;overflow:hidden}
+.stage{position:relative;isolation:isolate;min-height:690px;margin-top:12px;overflow:hidden;border-radius:8px;background:rgba(3,10,15,.28);box-shadow:0 18px 70px rgba(0,0,0,.32)}
 .stage:before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(ellipse at 78% 54%,rgba(20,184,220,.2),transparent 36%),linear-gradient(90deg,rgba(5,9,13,.98) 0%,rgba(5,9,13,.91) 34%,rgba(5,9,13,.32) 66%,rgba(5,9,13,.16) 100%)}
 .stage:after{content:"";position:absolute;inset:auto 0 0;height:32%;z-index:2;pointer-events:none;background:linear-gradient(0deg,#080b0e,transparent)}
 .artwork-main{position:absolute;z-index:-1;right:-1.5%;bottom:-3%;height:108%;width:66%;object-fit:contain;object-position:right bottom;filter:drop-shadow(-22px 8px 42px rgba(0,0,0,.7));animation:characterEnter 1.1s cubic-bezier(.2,.8,.2,1) both}
@@ -100,17 +102,17 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;bac
 @keyframes speechIn{from{opacity:0;transform:translateY(12px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}
 @keyframes panelIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:900px){.stage{min-height:740px}.artwork-main{right:-12%;height:83%;width:78%;opacity:.82}.artwork-ghost{display:none}.hero-copy{width:68%;padding-top:35px}.speech{right:20%;top:7%;width:260px}.shop-layout{width:min(560px,80%);margin-top:15px}.stage:before{background:linear-gradient(90deg,rgba(8,11,14,.98),rgba(8,11,14,.8) 52%,rgba(8,11,14,.2))}}
-@media(max-width:600px){.page{width:92%;padding-top:14px}.topbar{height:42px}.brand{font-size:17px}.stage{min-height:890px;margin-top:0}.hero-copy{width:100%;padding:38px 0 20px}.hero-title{font-size:65px}.hero-sub{max-width:300px;font-size:11px}.artwork-main{height:57%;width:115%;right:-23%;bottom:0;opacity:.62;object-position:right bottom}.speech{top:37%;right:3%;width:215px;padding:12px 15px 16px}.speech strong{font-size:18px}.shop-layout{width:100%;margin-top:245px}.tabs{gap:20px;margin-bottom:18px}.tab{font-size:15px}.panel-heading h2{font-size:25px}.amount-line strong{font-size:52px}.benefits{grid-template-columns:1fr;gap:12px}.rain-flash{right:0}.footnote{text-align:center}}
-@media(max-width:380px){.stage{min-height:920px}.hero-title{font-size:57px}.shop-layout{margin-top:245px}.tabs{gap:13px}.tab{font-size:14px}.speech{top:36%;width:195px}}
+@media(max-width:600px){.page{width:92%;padding-top:14px}.topbar{height:62px;padding:9px 4%}.brand-logo{height:38px;max-width:46vw}.back{padding:9px 10px;font-size:8px;letter-spacing:.8px}.brand{font-size:17px}.stage{min-height:890px;margin-top:0}.hero-copy{width:100%;padding:38px 0 20px}.hero-title{font-size:65px}.hero-sub{max-width:300px;font-size:11px}.artwork-main{height:57%;width:115%;right:-23%;bottom:0;opacity:.62;object-position:right bottom}.speech{top:37%;right:3%;width:215px;padding:12px 15px 16px}.speech strong{font-size:18px}.shop-layout{width:100%;margin-top:245px}.tabs{gap:20px;margin-bottom:18px}.tab{font-size:15px}.panel-heading h2{font-size:25px}.amount-line strong{font-size:52px}.benefits{grid-template-columns:1fr;gap:12px}.rain-flash{right:0}.footnote{text-align:center}}
+@media(max-width:380px){.brand-logo{height:32px}.back{font-size:7px;padding:8px}.stage{min-height:920px}.hero-title{font-size:57px}.shop-layout{margin-top:245px}.tabs{gap:13px}.tab{font-size:14px}.speech{top:36%;width:195px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.rain-layer.active .cash-drop{display:none}}
 </style>
 </head>
 <body>
 <main class="page">
-<header class="topbar"><div class="brand">VIRTUAL <span>BOOST</span> / CITY</div><a class="back" href="dashboard.php">← VOLTAR AO PAINEL</a></header>
 <section class="stage" aria-label="Loja Virtual Boost">
-<img class="artwork-ghost" src="/artwork/loja2.png" alt="" aria-hidden="true" onerror="this.style.display='none'">
-<img class="artwork-main" src="/artwork/loja3.png" alt="Personagem da arte da loja Virtual Boost" fetchpriority="high">
+<header class="topbar"><a href="/site/dashboard.php" aria-label="Voltar ao painel"><img class="brand-logo" src="/site/artwork/logo.png" alt="Virtual Boost"></a><a class="back" href="/site/dashboard.php">← VOLTAR AO PAINEL</a></header>
+<img class="artwork-ghost" src="/site/artwork/loja2.png" alt="" aria-hidden="true" onerror="this.style.display='none'">
+<img class="artwork-main" src="/site/artwork/loja3.png" alt="Personagem da arte da loja Virtual Boost" fetchpriority="high">
 <div class="speech" aria-live="polite"><small>Mensagem do parceiro · Virtual Boost</small><strong id="speechLine">E aí, irmão? <em>Quanto vai querer?</em></strong></div>
 <div class="hero-copy">
 <div class="eyebrow">Sua cidade. Suas escolhas.</div>
@@ -124,7 +126,7 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;bac
 </nav>
 <section class="panel" id="category-coins">
 <div class="panel-heading"><div><h2>Quanto vai querer?</h2><p>Escolhe o pacote. O valor atualiza na hora.</p></div><span class="live-tag">● LOJA ONLINE</span></div>
-<div class="amount-line"><div><strong id="coinAmount">5.000</strong><small>COINS</small></div><img class="money-gif" src="/money.gif" alt="" aria-hidden="true" onerror="this.style.display='none'"></div>
+<div class="amount-line"><div><strong id="coinAmount">5.000</strong><small>COINS</small></div><img class="money-gif" src="/site/money.gif" alt="" aria-hidden="true" onerror="this.style.display='none'"></div>
 <div class="range-head"><span>Arraste para escolher</span><b>5.000 — 250.000</b></div>
 <input id="coinRange" type="range" min="<?= $coinsMin ?>" max="<?= $coinsMax ?>" step="<?= $coinsStep ?>" value="<?= $coinsMin ?>" data-discount-start="<?= $coinsDiscountStart ?>" data-discount-rate="<?= $coinsDiscount ?>">
 <div class="range-limits"><span>5.000</span><span>250.000</span></div>
