@@ -242,7 +242,7 @@ body:after{z-index:1;opacity:.08}
 <input type="hidden" name="pacote" id="coinPackage" value="<?= $coinsMin ?>">
 <button class="buy-button" type="submit"><span>FECHAR MEU PACOTE</span><span>↗</span></button>
 </form>
-<p class="helper">Preço base: R$ 2,00 a cada 5.000 Coins. A partir de 50.000 Coins, desconto automático de 10%.</p>
+<p class="helper">Preço base: R$ 2,00 a cada 5.000 Moedas. A partir de 50.000 Moedas, desconto automático de 10%.</p>
 </section>
 <section class="panel" id="category-dinheiro" hidden>
 <div class="panel-heading"><div><h2>Mais dinheiro no bolso.</h2><p>Escolha quanto quer adicionar ao banco do personagem.</p></div><span class="live-tag">● ENTREGA AUTOMÁTICA</span></div>
