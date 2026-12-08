@@ -230,9 +230,15 @@ async def on_ready():
     atividade = discord.Game(name="Virtual Boost • RolePlay")
     await bot.change_presence(status=discord.Status.online, activity=atividade)
 
+    # Sincroniza globalmente e também em cada servidor para aparecer imediatamente.
     try:
         comandos = await bot.tree.sync()
-        print(f"Comandos slash sincronizados: {len(comandos)}")
+        print(f"Comandos slash globais sincronizados: {len(comandos)}")
+
+        for guild in bot.guilds:
+            bot.tree.copy_global_to(guild=guild)
+            comandos_guild = await bot.tree.sync(guild=guild)
+            print(f"Comandos slash sincronizados no servidor {guild.name} ({guild.id}): {len(comandos_guild)}")
     except discord.HTTPException as erro:
         print(f"Falha ao sincronizar comandos slash: {erro}")
     
