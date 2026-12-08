@@ -229,6 +229,12 @@ async def on_ready():
     
     atividade = discord.Game(name="Virtual Boost • RolePlay")
     await bot.change_presence(status=discord.Status.online, activity=atividade)
+
+    try:
+        comandos = await bot.tree.sync()
+        print(f"Comandos slash sincronizados: {len(comandos)}")
+    except discord.HTTPException as erro:
+        print(f"Falha ao sincronizar comandos slash: {erro}")
     
     print(f"VBoost conectado como {bot.user}!")
 
@@ -537,6 +543,42 @@ async def painel(ctx):
     embed.set_footer(text="Virtual Boost • Selecione uma categoria abaixo")
     
     await ctx.send(embed=embed, view=PainelView())
+
+# --- COMANDO SLASH /BOOTVB ---
+@bot.tree.command(name="bootvb", description="Publica o comunicado oficial do Virtual Boost neste canal.")
+@discord.app_commands.checks.has_permissions(administrator=True)
+async def bootvb(interaction: discord.Interaction):
+    if interaction.guild is None or interaction.channel is None:
+        await interaction.response.send_message("Este comando só pode ser usado em um canal do servidor.", ephemeral=True)
+        return
+
+    # A confirmação é privada; a mensagem pública aparece somente no canal atual.
+    await interaction.response.defer(ephemeral=True)
+
+    embed = discord.Embed(
+        title="⚡ VIRTUAL BOOST — A EVOLUÇÃO NÃO PARA!",
+        description=(
+            "🚀 **Acabei de receber mais um upgrade pelo desenvolvedor!**\n"
+            "Cada atualização me deixa mais forte, mais preparado e com novidades para nossa cidade.\n\n"
+            "🛡️ **SEGURANÇA E ATENÇÃO REDOBRADA**\n"
+            "Nossa equipe Virtual Boost está sempre de olho para manter um ambiente seguro, organizado e justo para todos. "
+            "Respeite as regras, fique atento e aproveite a experiência!\n\n"
+            "🌐 **Acesse:** https://VirtualBoost.Online\n\n"
+            "🔥 **Virtual Boost: em constante evolução. O próximo nível começa agora!**"
+        ),
+        color=discord.Color.from_rgb(0, 170, 255),
+        timestamp=discord.utils.utcnow()
+    )
+    embed.set_footer(text="Virtual Boost • Segurança, evolução e RolePlay")
+
+    try:
+        await interaction.channel.send(embed=embed)
+        await interaction.followup.send("✅ Comunicado publicado neste canal. Seu comando ficou privado.", ephemeral=True)
+    except discord.Forbidden:
+        await interaction.followup.send("❌ Não tenho permissão para enviar mensagens ou embeds neste canal.", ephemeral=True)
+    except discord.HTTPException:
+        await interaction.followup.send("❌ Não foi possível publicar o comunicado. Tente novamente.", ephemeral=True)
+
 
 bot.run(TOKEN)
 
