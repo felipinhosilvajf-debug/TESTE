@@ -144,11 +144,11 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;bac
 <section class="panel" id="category-dinheiro" hidden>
 <div class="panel-heading"><div><h2>Mais dinheiro no bolso.</h2><p>Escolha quanto quer adicionar ao banco do personagem.</p></div><span class="live-tag">● ENTREGA AUTOMÁTICA</span></div>
 <div class="amount-line"><div><strong id="cashAmount">10.000</strong><small>DINHEIRO NO JOGO</small></div><img class="money-gif" src="/money.gif" alt="" aria-hidden="true" onerror="this.style.display='none'"></div>
-<div class="range-head"><span>Arraste para escolher</span><b>10.000 — 1.000.000</b></div>
-<input id="cashRange" type="range" min="10000" max="1000000" step="10000" value="10000" data-discount-start="50000" data-discount-rate="0.10">
-<div class="range-limits"><span>10.000</span><span>1.000.000</span></div>
-<div class="presets" aria-label="Quantidades rápidas"><button class="preset" type="button" data-cash="50000">50 MIL</button><button class="preset" type="button" data-cash="100000">100 MIL</button><button class="preset" type="button" data-cash="250000">250 MIL</button><button class="preset" type="button" data-cash="500000">500 MIL</button><button class="preset" type="button" data-cash="1000000">1 MILHÃO</button></div>
-<div class="price-row"><span class="price-label">Total da compra</span><div class="price-stack"><del class="old-price" id="cashOldPrice" hidden></del><strong class="new-price" id="cashPrice">R$ 1,00</strong><span class="discount" id="cashDiscount" hidden>−10% OFF</span></div></div>
+<div class="range-head"><span>Arraste para escolher</span><b>10.000 — 5.000.000</b></div>
+<input id="cashRange" type="range" min="10000" max="5000000" step="10000" value="10000" data-discount-start="5000000" data-discount-rate="0.10">
+<div class="range-limits"><span>10.000</span><span>5.000.000</span></div>
+<div class="presets" aria-label="Quantidades rápidas"><button class="preset" type="button" data-cash="500000">500 MIL</button><button class="preset" type="button" data-cash="1000000">1 MILHÃO</button><button class="preset" type="button" data-cash="2000000">2 MILHÕES</button><button class="preset" type="button" data-cash="3000000">3 MILHÕES</button><button class="preset" type="button" data-cash="4000000">4 MILHÕES</button><button class="preset" type="button" data-cash="5000000">5 MILHÕES</button></div>
+<div class="price-row"><span class="price-label">Total da compra</span><div class="price-stack"><del class="old-price" id="cashOldPrice" hidden></del><strong class="new-price" id="cashPrice">R$ 0,20</strong><span class="discount" id="cashDiscount" hidden>−10% OFF</span></div></div>
 <div class="discount-info" id="cashDiscountInfo" aria-live="polite">Você economiza <b id="cashSavings">R$ 0,00</b> nesta compra.</div>
 <form method="post" action="criar_pagamento.php">
 <input type="hidden" name="csrf" value="<?= hLoja($_SESSION['loja_csrf']) ?>">
@@ -156,7 +156,7 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;bac
 <input type="hidden" name="dinheiro" id="cashPackage" value="10000">
 <button class="buy-button" type="submit"><span>QUERO ESSE DINHEIRO</span><span>↗</span></button>
 </form>
-<p class="helper cash-note">Após a aprovação do Mercado Pago, o valor será somado à chave Dinheiro Banco. Seu dinheiro em mãos não será alterado.</p>
+<p class="helper cash-note">Cada 1 milhão custa R$ 20,00. Escolha até 5 milhões (R$ 100,00). Após a aprovação do Mercado Pago, o valor será somado à chave Dinheiro Banco. Seu dinheiro em mãos não será alterado.</p>
 </section>
 <section class="panel" id="category-beneficios" hidden>
 <div class="panel-heading"><div><h2>Você fortalece a cidade.</h2><p>Seu apoio ajuda a manter o Virtual Boost evoluindo.</p></div></div>
@@ -208,7 +208,7 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;bac
  }
  const rain=document.getElementById('rainLayer'),flash=document.getElementById('rainFlash');
  function animateMoney(value,category){
-  const min=category==='coins'?5000:10000,max=category==='coins'?250000:1000000;
+  const min=category==='coins'?5000:10000,max=category==='coins'?250000:5000000;
   const level=Math.max(0,Math.min(1,(value-min)/(max-min)));
   if(rain){rain.classList.toggle('active',level>.01);rain.style.setProperty('--speed',(3.2-level*1.8).toFixed(2)+'s')}
   if(flash){flash.classList.toggle('on',level>.35)}
@@ -221,7 +221,7 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;bac
   }
  }
  setupRange({id:'coinRange',amount:'coinAmount',price:'coinPrice',old:'coinOldPrice',badge:'coinDiscount',info:'discountInfo',savings:'coinSavings',hidden:'coinPackage',presets:'[data-coins]',dataKey:'coins',divisor:5000,rate:2,discountMode:'gte'});
- setupRange({id:'cashRange',amount:'cashAmount',price:'cashPrice',old:'cashOldPrice',badge:'cashDiscount',info:'cashDiscountInfo',savings:'cashSavings',hidden:'cashPackage',presets:'[data-cash]',dataKey:'cash',divisor:10000,rate:1,discountMode:'gt'});
+ setupRange({id:'cashRange',amount:'cashAmount',price:'cashPrice',old:'cashOldPrice',badge:'cashDiscount',info:'cashDiscountInfo',savings:'cashSavings',hidden:'cashPackage',presets:'[data-cash]',dataKey:'cash',divisor:10000,rate:0.2,discountMode:'gt'});
 })();
 </script>
 </body>
