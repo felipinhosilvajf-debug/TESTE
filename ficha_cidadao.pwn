@@ -270,7 +270,11 @@ stock MostrarAbaFicha(playerid,aba)
     if(aba<0||aba>3)aba=0;AbaFicha[playerid]=aba;
     for(new i=0;i<4;i++){TextDrawBoxColor(G_TD(14+i),(i==aba)?0x087E91FF:0x263746FF);TextDrawColor(G_TD(14+i),(i==aba)?0xFFFFFFFF:0xB8C8D6FF);}
     for(new j=0;j<MAX_PLAYER_TD;j++)PlayerTextDrawHide(playerid,P_TD(j));
-    if(aba==0){for(new j=0;j<=10;j++)PlayerTextDrawShow(playerid,P_TD(j));// Titulo fixo para nao alterar o texto global de outros jogadores.}
+    if(aba==0)
+    {
+        for(new j=0;j<=10;j++) PlayerTextDrawShow(playerid,P_TD(j));
+        // Titulo fixo para nao alterar o texto global de outros jogadores.
+    }
     else
     {
         // O titulo permanece fixo; os dados da aba selecionada aparecem abaixo.
