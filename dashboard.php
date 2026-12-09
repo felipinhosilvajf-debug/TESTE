@@ -24,6 +24,58 @@ $horas = (int)($d['HorasJogadas'] ?? 0);
 
 $ultimoLogin = $d['LU'] ?? 'Desconhecido';
 
+/*
+ * Dados complementares do BHC.db.
+ * dashboard.php está em /public/site e o banco em /public/scriptfiles.
+ * O caminho relativo correto é ../scriptfiles/BHC.db.
+ */
+$investimentoJogador = null;
+$veiculosJogador = [];
+$erroBancoJogo = false;
+$caminhoBancoJogo = dirname(__DIR__) . DIRECTORY_SEPARATOR . 'scriptfiles' . DIRECTORY_SEPARATOR . 'BHC.db';
+
+try {
+    if (!is_file($caminhoBancoJogo) || !is_readable($caminhoBancoJogo)) {
+        throw new RuntimeException('BHC.db não encontrado ou sem permissão de leitura: ' . $caminhoBancoJogo);
+    }
+
+    if (!in_array('sqlite', PDO::getAvailableDrivers(), true)) {
+        throw new RuntimeException('A extensão PDO_SQLITE não está habilitada no PHP.');
+    }
+
+    $pdoJogo = new PDO('sqlite:' . $caminhoBancoJogo, null, null, [
+        PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+        PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+    ]);
+
+    $stmtInvestimento = $pdoJogo->prepare(
+        'SELECT Tipo, Capital, SaldoAtual, SegundosOnline, SegundosCiclo
+         FROM investimentos_pessoais WHERE DonoNome = :nick LIMIT 1'
+    );
+    $stmtInvestimento->execute([':nick' => $nick]);
+    $investimentoJogador = $stmtInvestimento->fetch() ?: null;
+
+    $stmtVeiculos = $pdoJogo->prepare(
+        'SELECT Modelo, Placa, Gasolina, Estacionou, Trancado
+         FROM veiculos_pessoais WHERE DonoNome = :nick ORDER BY Slot ASC'
+    );
+    $stmtVeiculos->execute([':nick' => $nick]);
+    $veiculosJogador = $stmtVeiculos->fetchAll();
+} catch (Throwable $e) {
+    $erroBancoJogo = true;
+    error_log('[VirtualBoost Dashboard/BHC.db] ' . $e->getMessage());
+}
+
+$nomePlanoInvestimento = 'Sem investimento ativo';
+if ($investimentoJogador) {
+    $nomePlanoInvestimento = ((int)($investimentoJogador['Tipo'] ?? 0) === 1)
+        ? 'Curto Prazo · 1% por ciclo'
+        : (((int)($investimentoJogador['Tipo'] ?? 0) === 2)
+            ? 'Profissional · 2% por ciclo'
+            : 'Plano não identificado');
+}
+
+
 // Exibe o aviso enquanto houver Coins aguardando resgate no arquivo do jogador.
 $moedasAguardando = 0;
 try {
@@ -130,6 +182,46 @@ main{padding:38px 0 70px}.eyebrow,.section-kicker{font-size:10px;font-weight:800
     <article class="stat bank"><small>Saldo bancário</small><strong>R$ <?= number_format($dinheiroBanco, 0, ',', '.') ?></strong></article>
     <article class="stat coins"><small>Moedas / VIP</small><strong><?= number_format($coins, 0, ',', '.') ?> <span style="font:700 11px Inter">COINS</span></strong></article>
   </section>
+
+  <div class="content-grid">
+    <section class="panel">
+      <div class="panel-head"><h2>Investimentos</h2><span>RENDIMENTO ONLINE</span></div>
+      <?php if ($erroBancoJogo): ?>
+        <div class="data-row"><span class="label">Banco de dados</span><strong class="status off">INDISPONÍVEL</strong></div>
+        <p style="color:var(--muted);font-size:11px;line-height:1.6">Não foi possível consultar os dados do jogo. Verifique a extensão SQLite e as permissões de leitura da pasta scriptfiles.</p>
+      <?php elseif ($investimentoJogador): ?>
+        <div class="data-row"><span class="label">Plano contratado</span><strong><?= h($nomePlanoInvestimento) ?></strong></div>
+        <div class="data-row"><span class="label">Capital investido</span><strong style="color:var(--gold)">R$ <?= number_format((int)$investimentoJogador['Capital'], 0, ',', '.') ?></strong></div>
+        <div class="data-row"><span class="label">Saldo com rendimentos</span><strong style="color:var(--green)">R$ <?= number_format((int)$investimentoJogador['SaldoAtual'], 0, ',', '.') ?></strong></div>
+        <div class="data-row"><span class="label">Tempo online acumulado</span><strong><?= number_format((int)$investimentoJogador['SegundosOnline'] / 3600, 1, ',', '.') ?> horas</strong></div>
+      <?php else: ?>
+        <div class="data-row"><span class="label">Situação</span><strong>Você ainda não possui investimento</strong></div>
+      <?php endif; ?>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head"><h2>Minha garagem</h2><span><?= count($veiculosJogador) ?> VEÍCULO(S)</span></div>
+      <?php if ($erroBancoJogo): ?>
+        <div class="data-row"><span class="label">Garagem</span><strong class="status off">INDISPONÍVEL</strong></div>
+      <?php elseif (!$veiculosJogador): ?>
+        <div class="data-row"><span class="label">Garagem</span><strong>Você ainda não possui veículos</strong></div>
+      <?php else: ?>
+        <?php foreach ($veiculosJogador as $veiculo): ?>
+          <div class="data-row" style="align-items:flex-start">
+            <div style="min-width:0">
+              <strong style="display:block;color:var(--cyan2);font-size:13px">Modelo <?= h($veiculo['Modelo'] ?? '—') ?></strong>
+              <span class="label" style="display:block;margin-top:5px">Placa: <b style="color:#fff;letter-spacing:1px"><?= h(($veiculo['Placa'] ?? '') !== '' ? $veiculo['Placa'] : 'SEM PLACA') ?></b></span>
+              <span class="label" style="display:block;margin-top:4px">Gasolina: <?= h($veiculo['Gasolina'] ?? 0) ?>%</span>
+            </div>
+            <div style="text-align:right;flex-shrink:0">
+              <span class="status <?= !empty($veiculo['Estacionou']) ? 'on' : 'off' ?>"><?= !empty($veiculo['Estacionou']) ? 'ESTACIONADO' : 'FORA DA GARAGEM' ?></span>
+              <span class="label" style="display:block;margin-top:6px"><?= !empty($veiculo['Trancado']) ? 'TRANCADO' : 'DESTRANCADO' ?></span>
+            </div>
+          </div>
+        <?php endforeach; ?>
+      <?php endif; ?>
+    </section>
+  </div>
 
   <div class="content-grid">
     <section class="panel">
