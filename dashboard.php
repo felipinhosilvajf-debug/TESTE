@@ -202,6 +202,22 @@ main{padding:38px 0 70px}.eyebrow,.section-kicker{font-size:10px;font-weight:800
 .content-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.panel{background:linear-gradient(145deg,rgba(15,35,47,.98),rgba(10,26,37,.98));border:1px solid var(--line);border-radius:7px;padding:23px}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:8px}.panel h2{font:800 23px "Barlow Condensed";text-transform:uppercase;margin:0}.panel-head span{font-size:8px;color:var(--cyan);letter-spacing:1.4px}.data-row{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:13px 0;border-bottom:1px solid rgba(112,207,222,.09);font-size:11px}.data-row:last-child{border:0}.data-row .label{color:#a9c0c7}.data-row strong{text-align:right;font-size:11px;overflow-wrap:anywhere}.status{font-size:9px;font-weight:800;letter-spacing:.7px}.status.on{color:var(--green)}.status.off{color:var(--red)}.footer-note{margin-top:24px;text-align:center;color:#617f8a;font-size:9px;letter-spacing:1px}
 @media(max-width:760px){.id-card{grid-template-columns:105px 1fr;gap:16px;padding:17px}.portrait{height:125px;font-size:43px}.id-stamp{grid-column:1/-1;border-left:0;border-top:1px solid var(--line);padding:14px 0 0}.stamp{max-width:210px;margin:auto}.id-fields{grid-template-columns:1fr 1fr}.content-grid{grid-template-columns:1fr}.pagehead{align-items:flex-start;flex-direction:column}}
 @media(max-width:480px){.stats{grid-template-columns:1fr;gap:9px}.stat{padding:15px}.stat strong{font-size:26px}.topmeta{display:none}.id-card{grid-template-columns:1fr}.portrait{width:112px}.id-fields{grid-template-columns:1fr 1fr}.panel{padding:17px}.data-row{font-size:10px}}
+
+/* CARTEIRA DIGITAL VIRTUAL BOOST */
+.wallet-wrap{position:relative;isolation:isolate;margin:8px 0 30px;padding:30px;border:1px solid rgba(40,217,239,.28);border-radius:16px;background:linear-gradient(115deg,rgba(5,17,27,.97),rgba(10,35,49,.94));box-shadow:0 25px 70px #0007;overflow:hidden}
+.wallet-wrap:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 80% 15%,rgba(40,217,239,.18),transparent 35%),linear-gradient(125deg,transparent 45%,rgba(40,217,239,.05));pointer-events:none}
+.wallet-art{position:absolute;right:-15px;bottom:-70px;width:min(43%,390px);height:115%;object-fit:contain;object-position:right bottom;opacity:.32;filter:drop-shadow(0 0 28px rgba(40,217,239,.22));pointer-events:none;mask-image:linear-gradient(90deg,transparent 0%,#000 32%)}
+.wallet-top,.wallet-content{position:relative;z-index:1}.wallet-top{display:flex;align-items:center;justify-content:space-between;gap:16px}.wallet-brand{display:flex;align-items:center;gap:12px}.wallet-brand img{width:52px;height:52px;object-fit:contain;filter:drop-shadow(0 0 12px #28d9ef55)}.wallet-brand small{display:block;color:#82aab7;font-size:9px;letter-spacing:2px}.wallet-brand strong{display:block;font:800 23px "Barlow Condensed";letter-spacing:1.2px}.wallet-chip{padding:8px 12px;border:1px solid #28d9ef66;border-radius:5px;color:#8af4ff;font-size:9px;font-weight:900;letter-spacing:1.5px;background:#071b27aa}
+.wallet-content{margin-top:30px;max-width:660px}.wallet-label{color:#82aab7;font-size:9px;letter-spacing:2px;text-transform:uppercase}.wallet-name{margin:5px 0 20px;font:900 clamp(35px,6vw,58px)/.95 "Barlow Condensed";text-transform:uppercase;overflow-wrap:anywhere;text-shadow:0 5px 24px #000}.wallet-numbers{display:flex;flex-wrap:wrap;gap:34px}.wallet-number small{display:block;color:#86aab5;font-size:8px;letter-spacing:1.4px;text-transform:uppercase}.wallet-number strong{display:block;margin-top:5px;font:800 23px "Barlow Condensed";color:#eafcff}.wallet-number.primary strong{color:#8af4ff}.wallet-footer{position:relative;z-index:1;display:flex;justify-content:space-between;gap:12px;margin-top:28px;padding-top:15px;border-top:1px solid #8af4ff25;color:#7296a2;font-size:8px;letter-spacing:1.4px}
+.documents-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:28px 0 16px}.documents-head h2{margin:5px 0 0;font:800 28px "Barlow Condensed";text-transform:uppercase}.documents-head p{margin:0;color:var(--muted);font-size:10px}.document-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px;perspective:1000px}
+.document-card{--tilt:0deg;position:relative;min-height:190px;padding:18px 16px 15px;text-align:left;color:#eafaff;border:1px solid rgba(112,207,222,.3);border-radius:9px;background:linear-gradient(145deg,rgba(18,48,62,.98),rgba(7,23,34,.98));cursor:pointer;overflow:hidden;box-shadow:0 12px 25px #0004;transform:rotate(var(--tilt));transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .3s}
+.document-card:nth-child(1){--tilt:-1.5deg}.document-card:nth-child(2){--tilt:1.2deg}.document-card:nth-child(3){--tilt:-.8deg}.document-card:nth-child(4){--tilt:1.7deg}.document-card:hover,.document-card:focus-visible{transform:translateY(-12px) rotate(0) scale(1.035);border-color:#49e8fa;box-shadow:0 22px 42px #0008,0 0 24px #28d9ef22;z-index:2;outline:none}.document-card:before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 20%,#8af4ff12 50%,transparent 75%);transform:translateX(-120%);transition:transform .65s}.document-card:hover:before{transform:translateX(120%)}.doc-top{display:flex;align-items:center;justify-content:space-between}.doc-icon{display:grid;place-items:center;width:38px;height:38px;border:1px solid #53ddec55;border-radius:7px;background:#28d9ef12;color:#8af4ff;font-size:18px}.doc-code{font-size:8px;color:#668e9b;letter-spacing:1px}.doc-title{position:relative;margin:22px 0 5px;font:800 22px "Barlow Condensed";text-transform:uppercase}.doc-sub{color:#8baab5;font-size:9px;line-height:1.5}.doc-open{display:block;margin-top:15px;color:#55ddec;font-size:8px;font-weight:900;letter-spacing:1.5px}.doc-card-watermark{position:absolute;right:8px;bottom:-17px;font:900 90px "Barlow Condensed";color:#8af4ff08;pointer-events:none}
+.doc-overlay{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(1,8,13,.82);backdrop-filter:blur(10px)}.doc-overlay.open{display:flex;animation:docFade .2s ease}.doc-modal{position:relative;width:min(650px,100%);max-height:min(82vh,760px);overflow:auto;padding:26px;border:1px solid #36d9ec66;border-radius:13px;background:linear-gradient(145deg,#102d3b,#071923);box-shadow:0 30px 100px #000b,0 0 35px #28d9ef16;animation:docRise .3s ease}.doc-modal:before{content:"VIRTUAL BOOST";position:absolute;right:20px;top:18px;color:#8af4ff13;font:900 30px "Barlow Condensed";pointer-events:none}.doc-modal-head{position:relative;display:flex;justify-content:space-between;align-items:start;gap:15px;padding-bottom:17px;border-bottom:1px solid #8af4ff22}.doc-modal-head small{color:#4dddec;font-size:9px;font-weight:900;letter-spacing:2px}.doc-modal-head h2{margin:5px 0 0;font:800 32px "Barlow Condensed";text-transform:uppercase}.doc-close{width:34px;height:34px;border:1px solid #8af4ff44;border-radius:6px;background:#0b2532;color:#a8f6ff;font-size:20px;cursor:pointer}.doc-body{position:relative;padding-top:14px}.doc-line{display:flex;justify-content:space-between;gap:18px;padding:13px 0;border-bottom:1px solid #8af4ff15;font-size:11px}.doc-line span{color:#91adb7}.doc-line strong{text-align:right;color:#eafaff;overflow-wrap:anywhere}.doc-empty{padding:20px 0;color:#91adb7;font-size:12px;line-height:1.7}.doc-pill{display:inline-block;padding:5px 8px;border:1px solid #47d9e766;border-radius:4px;color:#8af4ff;font-size:8px;font-weight:900;letter-spacing:1px}
+@keyframes docFade{from{opacity:0}to{opacity:1}}@keyframes docRise{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
+@media(max-width:850px){.document-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.wallet-art{width:55%;opacity:.22}}
+@media(max-width:520px){.wallet-wrap{padding:20px}.wallet-art{width:80%;right:-35px;opacity:.16}.wallet-content{margin-top:24px}.wallet-numbers{gap:18px}.wallet-number strong{font-size:20px}.wallet-footer{font-size:7px}.documents-head{align-items:flex-start;flex-direction:column}.document-grid{gap:11px}.document-card{min-height:170px;padding:14px}.doc-title{font-size:19px;margin-top:17px}.doc-modal{padding:20px}.doc-line{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.document-card,.doc-overlay,.doc-modal{animation:none;transition:none}}
+
 </style>
 <link rel="stylesheet" href="visual.css?v=1">
 </head>
@@ -215,99 +231,62 @@ main{padding:38px 0 70px}.eyebrow,.section-kicker{font-size:10px;font-weight:800
   <a class="vb-support-btn" href="loja.php">ACESSAR LOJA <span>✦</span></a>
   <a class="logout" href="logout.php">SAIR DA CONTA ↗</a>
 </div></header>
-<main class="shell">
-  <div class="pagehead"><div><div class="eyebrow">REGISTRO MUNICIPAL · ACESSO RESTRITO</div><h1>Ficha do cidadão</h1><p>Consulte seus dados, habilitações e patrimônio na cidade.</p></div></div>
 
-  <section class="id-card" aria-label="Identificação do jogador">
-    <div class="portrait"><?php if ($skinImagem !== null): ?><img src="<?= h($skinImagem) ?>" alt="Personagem do jogador — skin <?= h($skinId) ?>" loading="lazy" onerror="this.onerror=null;this.src='/img/logo.png';this.classList.add('skin-fallback');"><?php else: ?><img class="skin-fallback" src="/img/logo.png" alt="Virtual Boost" loading="lazy"><?php endif; ?></div>
-    <div class="id-data">
-      <div class="id-label">Nome de identificação / cidadão</div>
-      <div class="id-name"><?= h($nick) ?></div>
-      <div class="id-fields">
-        <div class="field"><small>Registro</small><strong>#<?= h($nivel) ?>-<?= h($respeito) ?></strong></div>
-        <div class="field"><small>Horas registradas</small><strong><?= h($horas) ?> horas</strong></div>
-        <div class="field"><small>Último acesso</small><strong><?= h($ultimoLogin) ?></strong></div>
+<main class="shell">
+  <div class="pagehead"><div><div class="eyebrow">VIRTUAL BOOST · CENTRAL DO CIDADÃO</div><h1>Carteira digital</h1><p>Seus documentos, registros e patrimônio em um só lugar.</p></div></div>
+  <section class="wallet-wrap" aria-label="Carteira digital Virtual Boost">
+    <img class="wallet-art" src="artwork/loja1.png" alt="" onerror="this.style.display='none'">
+    <div class="wallet-top"><div class="wallet-brand"><img src="/img/logo.png" alt="Virtual Boost"><div><small>DOCUMENTO OFICIAL DIGITAL</small><strong>VIRTUAL BOOST</strong></div></div><span class="wallet-chip">CIDADÃO REGISTRADO</span></div>
+    <div class="wallet-content"><div class="wallet-label">Titular da carteira</div><div class="wallet-name"><?= h($nick) ?></div>
+      <div class="wallet-numbers">
+        <div class="wallet-number primary"><small>Dinheiro em mãos</small><strong>R$ <?= number_format($dinheiroMao, 0, ',', '.') ?></strong></div>
+        <div class="wallet-number"><small>Saldo bancário</small><strong>R$ <?= number_format($dinheiroBanco, 0, ',', '.') ?></strong></div>
+        <div class="wallet-number"><small>Moedas</small><strong><?= number_format($coins, 0, ',', '.') ?> VB</strong></div>
       </div>
     </div>
-    <div class="id-stamp"><div class="stamp">VIRTUAL BOOST RP<small>DOCUMENTO DIGITAL · SAMP</small></div></div>
+    <div class="wallet-footer"><span>ID CIVIL · #<?= h($nivel) ?>-<?= h($respeito) ?></span><span>EMITIDO PELO SISTEMA MUNICIPAL RP</span></div>
   </section>
 
   <?php if ($moedasAguardando > 0): ?>
-  <section class="payment-notice" role="status" aria-live="polite">
-    <strong>✓ Pagamento confirmado!</strong>
-    <p>Suas <span class="pending-coins"><?= number_format($moedasAguardando, 0, ',', '.') ?> Coins</span> estão aguardando seu resgate. Entre no servidor e use <b>/menuvip</b> → <b>Receber Moedas</b>.</p>
-  </section>
+  <section class="payment-notice" role="status" aria-live="polite"><strong>✓ Pagamento confirmado!</strong><p>Suas <span class="pending-coins"><?= number_format($moedasAguardando, 0, ',', '.') ?> Coins</span> estão aguardando seu resgate. Entre no servidor e use <b>/menuvip</b> → <b>Receber Moedas</b>.</p></section>
   <?php endif; ?>
 
-  <section class="stats" aria-label="Resumo financeiro">
-    <article class="stat money"><small>Dinheiro em mãos</small><strong>R$ <?= number_format($dinheiroMao, 0, ',', '.') ?></strong></article>
-    <article class="stat bank"><small>Saldo bancário</small><strong>R$ <?= number_format($dinheiroBanco, 0, ',', '.') ?></strong></article>
-    <article class="stat coins"><small>Moedas / VIP</small><strong><?= number_format($coins, 0, ',', '.') ?> <span style="font:700 11px Inter">COINS</span></strong></article>
+  <div class="documents-head"><div><div class="section-kicker">ARQUIVO PESSOAL</div><h2>Seus documentos</h2></div><p>Passe o mouse para visualizar · Clique para abrir</p></div>
+  <section class="document-grid" aria-label="Documentos do cidadão">
+    <button class="document-card" type="button" data-document="identidade"><span class="doc-top"><span class="doc-icon">▤</span><span class="doc-code">VB · 001</span></span><span class="doc-title">Identidade</span><span class="doc-sub">Documento civil e identificação pessoal.</span><span class="doc-open">ABRIR DOCUMENTO ↗</span><span class="doc-card-watermark">ID</span></button>
+    <button class="document-card" type="button" data-document="habilitacao"><span class="doc-top"><span class="doc-icon">⌁</span><span class="doc-code">DETRAN · 002</span></span><span class="doc-title">Habilitação</span><span class="doc-sub">CNH, categorias e licenças registradas.</span><span class="doc-open">ABRIR DOCUMENTO ↗</span><span class="doc-card-watermark">CNH</span></button>
+    <button class="document-card" type="button" data-document="registros"><span class="doc-top"><span class="doc-icon">▧</span><span class="doc-code">RP · 003</span></span><span class="doc-title">Registros</span><span class="doc-sub">Histórico, atividade e dados de cidadão.</span><span class="doc-open">ABRIR DOCUMENTO ↗</span><span class="doc-card-watermark">RP</span></button>
+    <button class="document-card" type="button" data-document="patrimonio"><span class="doc-top"><span class="doc-icon">⌂</span><span class="doc-code">BENS · 004</span></span><span class="doc-title">Patrimônio</span><span class="doc-sub">Garagem, propriedades e investimentos.</span><span class="doc-open">ABRIR DOCUMENTO ↗</span><span class="doc-card-watermark">BENS</span></button>
   </section>
 
-  <div class="content-grid">
-    <section class="panel">
-      <div class="panel-head"><h2>Investimentos</h2><span>RENDIMENTO ONLINE</span></div>
-      <?php if ($erroBancoJogo): ?>
-        <div class="data-row"><span class="label">Banco de dados</span><strong class="status off">INDISPONÍVEL</strong></div>
-        <p style="color:var(--muted);font-size:11px;line-height:1.6">Não foi possível consultar os dados do jogo. Verifique a extensão SQLite e as permissões de leitura da pasta scriptfiles.</p>
-      <?php elseif ($investimentoJogador): ?>
-        <div class="data-row"><span class="label">Plano contratado</span><strong><?= h($nomePlanoInvestimento) ?></strong></div>
-        <div class="data-row"><span class="label">Capital investido</span><strong style="color:var(--gold)">R$ <?= number_format((int)$investimentoJogador['Capital'], 0, ',', '.') ?></strong></div>
-        <div class="data-row"><span class="label">Saldo com rendimentos</span><strong style="color:var(--green)">R$ <?= number_format((int)$investimentoJogador['SaldoAtual'], 0, ',', '.') ?></strong></div>
-        <div class="data-row"><span class="label">Tempo online acumulado</span><strong><?= number_format((int)$investimentoJogador['SegundosOnline'] / 3600, 1, ',', '.') ?> horas</strong></div>
-      <?php else: ?>
-        <div class="data-row"><span class="label">Situação</span><strong>Você ainda não possui investimento</strong></div>
-      <?php endif; ?>
-    </section>
+  <section class="stats" style="margin-top:25px" aria-label="Resumo financeiro">
+    <article class="stat money"><small>Dinheiro total</small><strong>R$ <?= number_format($dinheiroMao + $dinheiroBanco, 0, ',', '.') ?></strong></article>
+    <article class="stat bank"><small>Capital investido</small><strong>R$ <?= number_format((int)($investimentoJogador['Capital'] ?? 0), 0, ',', '.') ?></strong></article>
+    <article class="stat coins"><small>Veículos registrados</small><strong><?= count($veiculosJogador) ?> <span style="font:700 11px Inter">VEÍCULO(S)</span></strong></article>
+  </section>
 
-    <section class="panel">
-      <div class="panel-head"><h2>Minha garagem</h2><span><?= count($veiculosJogador) ?> VEÍCULO(S)</span></div>
-      <?php if ($erroBancoJogo): ?>
-        <div class="data-row"><span class="label">Garagem</span><strong class="status off">INDISPONÍVEL</strong></div>
-      <?php elseif (!$veiculosJogador): ?>
-        <div class="data-row"><span class="label">Garagem</span><strong>Você ainda não possui veículos</strong></div>
-      <?php else: ?>
-        <?php foreach ($veiculosJogador as $veiculo): ?>
-          <div class="data-row" style="align-items:flex-start">
-            <div style="min-width:0">
-              <strong style="display:block;color:var(--cyan2);font-size:13px"><?= h(nomeVeiculoSA($veiculo['Modelo'] ?? 0)) ?> <span style="color:var(--muted);font-size:10px;font-weight:600">(<?= h($veiculo['Modelo'] ?? '—') ?>)</span></strong>
-              <span class="label" style="display:block;margin-top:5px">Placa: <b style="color:#fff;letter-spacing:1px"><?= h(($veiculo['Placa'] ?? '') !== '' ? $veiculo['Placa'] : 'SEM PLACA') ?></b></span>
-              <span class="label" style="display:block;margin-top:4px">Gasolina: <?= h($veiculo['Gasolina'] ?? 0) ?>%</span>
-            </div>
-            <div style="text-align:right;flex-shrink:0">
-              <span class="status <?= !empty($veiculo['Estacionou']) ? 'on' : 'off' ?>"><?= !empty($veiculo['Estacionou']) ? 'ESTACIONADO' : 'FORA DA GARAGEM' ?></span>
-              <span class="label" style="display:block;margin-top:6px"><?= !empty($veiculo['Trancado']) ? 'TRANCADO' : 'DESTRANCADO' ?></span>
-            </div>
-          </div>
-        <?php endforeach; ?>
-      <?php endif; ?>
-    </section>
+  <div class="doc-overlay" id="documentOverlay" role="dialog" aria-modal="true" aria-labelledby="documentTitle">
+    <div class="doc-modal"><div class="doc-modal-head"><div><small id="documentKicker">VIRTUAL BOOST · DOCUMENTO DIGITAL</small><h2 id="documentTitle">Documento</h2></div><button class="doc-close" type="button" aria-label="Fechar documento">×</button></div><div class="doc-body" id="documentBody"></div></div>
   </div>
 
-  <div class="content-grid">
-    <section class="panel">
-      <div class="panel-head"><h2>Habilitações & licenças</h2><span>DETRAN · REGISTRO</span></div>
-      <div class="data-row"><span class="label">CNH · Automóvel</span><?= statusLicenca(!empty($d['CarLic']), $d['ValidadeCarro'] ?? 0) ?></div>
-      <div class="data-row"><span class="label">CNH · Motocicleta</span><?= statusLicenca(!empty($d['MotoLic']), $d['ValidadeMoto'] ?? 0) ?></div>
-      <div class="data-row"><span class="label">Categoria · Caminhão / ônibus</span><?= statusLicenca(!empty($d['CamOniLic']), $d['ValidadeOnibus'] ?? 0) ?></div>
-      <div class="data-row"><span class="label">Licença · Aeronaves</span><?= statusLicenca(!empty($d['FlyLic']), $d['ValidadeAviao'] ?? 0) ?></div>
-      <div class="data-row"><span class="label">Licença · Embarcações</span><?= statusLicenca(!empty($d['BoatLic']), $d['ValidadeBarco'] ?? 0) ?></div>
-      <div class="data-row"><span class="label">Porte de arma</span><?= statusLicenca(!empty($d['GunLic'])) ?></div>
-    </section>
-
-    <section class="panel">
-      <div class="panel-head"><h2>Patrimônio & dados civis</h2><span>CADASTRO GERAL</span></div>
-      <div class="data-row"><span class="label">Residência</span><strong><?= h($casa) ?></strong></div>
-      <div class="data-row"><span class="label">Empresa</span><strong><?= h($empresa) ?></strong></div>
-      <div class="data-row"><span class="label">Propriedade rural</span><strong><?= h($fazenda) ?></strong></div>
-      <div class="data-row"><span class="label">Estado civil</span><strong><?= ($d['Married'] ?? 0) == 1 ? 'Casado com ' . h($d['MarriedTo'] ?? '') : 'Solteiro(a)' ?></strong></div>
-      <div class="data-row"><span class="label">Telefone celular</span><strong><?= ($d['Celular'] ?? 0) > 0 ? h($d['Celular']) : 'Não possui' ?></strong></div>
-      <div class="data-row"><span class="label">Abates / mortes</span><strong><?= h($d['Kills'] ?? 0) ?> / <?= h($d['Deaths'] ?? 0) ?></strong></div>
-    </section>
-  </div>
-  <div class="footer-note">BRASIL VIDA REAL · SISTEMA DE IDENTIFICAÇÃO DO CIDADÃO</div>
+  <div class="footer-note">VIRTUAL BOOST ROLEPLAY · IDENTIFICAÇÃO DIGITAL DO CIDADÃO</div>
 </main>
+<script>
+(function(){
+ const overlay=document.getElementById('documentOverlay'), body=document.getElementById('documentBody'), title=document.getElementById('documentTitle');
+ const docs={
+ identidade:{title:'Identidade civil',html:`<div class="doc-line"><span>Nome completo</span><strong><?= h($nick) ?></strong></div><div class="doc-line"><span>Número de registro</span><strong>#<?= h($nivel) ?>-<?= h($respeito) ?></strong></div><div class="doc-line"><span>Skin registrada</span><strong><?= $skinId !== null ? h($skinId) : 'Não identificada' ?></strong></div><div class="doc-line"><span>Estado civil</span><strong><?= ($d['Married'] ?? 0) == 1 ? 'Casado com ' . h($d['MarriedTo'] ?? '') : 'Solteiro(a)' ?></strong></div><div class="doc-line"><span>Telefone</span><strong><?= ($d['Celular'] ?? 0) > 0 ? h($d['Celular']) : 'Não possui' ?></strong></div><div class="doc-line"><span>Situação</span><strong><span class="doc-pill">CADASTRO ATIVO</span></strong></div>`},
+ habilitacao:{title:'Carteira de habilitação',html:`<div class="doc-line"><span>Automóvel</span><strong><?= statusLicenca(!empty($d['CarLic']), $d['ValidadeCarro'] ?? 0) ?></strong></div><div class="doc-line"><span>Motocicleta</span><strong><?= statusLicenca(!empty($d['MotoLic']), $d['ValidadeMoto'] ?? 0) ?></strong></div><div class="doc-line"><span>Caminhão / ônibus</span><strong><?= statusLicenca(!empty($d['CamOniLic']), $d['ValidadeOnibus'] ?? 0) ?></strong></div><div class="doc-line"><span>Aeronaves</span><strong><?= statusLicenca(!empty($d['FlyLic']), $d['ValidadeAviao'] ?? 0) ?></strong></div><div class="doc-line"><span>Embarcações</span><strong><?= statusLicenca(!empty($d['BoatLic']), $d['ValidadeBarco'] ?? 0) ?></strong></div><div class="doc-line"><span>Porte de arma</span><strong><?= statusLicenca(!empty($d['GunLic'])) ?></strong></div>`},
+ registros:{title:'Registros do cidadão',html:`<div class="doc-line"><span>Nível / respeito</span><strong><?= h($nivel) ?> / <?= h($respeito) ?></strong></div><div class="doc-line"><span>Horas jogadas</span><strong><?= h($horas) ?> horas</strong></div><div class="doc-line"><span>Último acesso</span><strong><?= h($ultimoLogin) ?></strong></div><div class="doc-line"><span>Abates / mortes</span><strong><?= h($d['Kills'] ?? 0) ?> / <?= h($d['Deaths'] ?? 0) ?></strong></div><div class="doc-line"><span>Dinheiro em mãos</span><strong>R$ <?= number_format($dinheiroMao,0,',','.') ?></strong></div><div class="doc-line"><span>Saldo bancário</span><strong>R$ <?= number_format($dinheiroBanco,0,',','.') ?></strong></div>`},
+ patrimonio:{title:'Patrimônio registrado',html:`<div class="doc-line"><span>Residência</span><strong><?= h($casa) ?></strong></div><div class="doc-line"><span>Empresa</span><strong><?= h($empresa) ?></strong></div><div class="doc-line"><span>Propriedade rural</span><strong><?= h($fazenda) ?></strong></div><div class="doc-line"><span>Plano de investimento</span><strong><?= h($nomePlanoInvestimento) ?></strong></div><div class="doc-line"><span>Capital investido</span><strong>R$ <?= number_format((int)($investimentoJogador['Capital'] ?? 0),0,',','.') ?></strong></div><div class="doc-line"><span>Saldo do investimento</span><strong>R$ <?= number_format((int)($investimentoJogador['SaldoAtual'] ?? 0),0,',','.') ?></strong></div><?php if ($veiculosJogador): ?><?php foreach ($veiculosJogador as $v): ?><div class="doc-line"><span><?= h(nomeVeiculoSA($v['Modelo'] ?? 0)) ?> · <?= h($v['Modelo'] ?? '') ?></span><strong><?= h(($v['Placa'] ?? '') !== '' ? $v['Placa'] : 'SEM PLACA') ?></strong></div><?php endforeach; ?><?php else: ?><div class="doc-line"><span>Garagem</span><strong>Nenhum veículo registrado</strong></div><?php endif; ?>`}
+ };
+ function close(){overlay.classList.remove('open');document.body.style.overflow=''}
+ document.querySelectorAll('[data-document]').forEach(btn=>btn.addEventListener('click',()=>{const d=docs[btn.dataset.document];if(!d)return;title.textContent=d.title;body.innerHTML=d.html;overlay.classList.add('open');document.body.style.overflow='hidden'}));
+ overlay.querySelector('.doc-close').addEventListener('click',close);overlay.addEventListener('click',e=>{if(e.target===overlay)close()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&overlay.classList.contains('open'))close()});
+})();
+</script>
+
 <script src="visual.js?v=1" defer></script>
 <script>
   // 1. Bloqueia o clique com o botão direito do mouse
