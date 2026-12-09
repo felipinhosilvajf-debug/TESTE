@@ -50,14 +50,14 @@ try {
 
     $stmtInvestimento = $pdoJogo->prepare(
         'SELECT Tipo, Capital, SaldoAtual, SegundosOnline, SegundosCiclo
-         FROM investimentos_pessoais WHERE DonoNome = :nick LIMIT 1'
+         FROM investimentos_pessoais WHERE DonoNome = :nick COLLATE NOCASE LIMIT 1'
     );
     $stmtInvestimento->execute([':nick' => $nick]);
     $investimentoJogador = $stmtInvestimento->fetch() ?: null;
 
     $stmtVeiculos = $pdoJogo->prepare(
         'SELECT Modelo, Placa, Gasolina, Estacionou, Trancado
-         FROM veiculos_pessoais WHERE DonoNome = :nick ORDER BY Slot ASC'
+         FROM veiculos_pessoais WHERE DonoNome = :nick COLLATE NOCASE ORDER BY Slot ASC'
     );
     $stmtVeiculos->execute([':nick' => $nick]);
     $veiculosJogador = $stmtVeiculos->fetchAll();
