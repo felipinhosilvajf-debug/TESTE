@@ -179,6 +179,7 @@ public OnFilterScriptInit()
     for(new playerid = 0; playerid < MAX_PLAYERS; playerid++)
     {
         FichaAberta[playerid] = false;
+        AbaFicha[playerid] = 0;
         TempoAbriuFicha[playerid] = 0;
         for(new j = 0; j < MAX_PLAYER_TD; j++)
         {
@@ -190,10 +191,7 @@ public OnFilterScriptInit()
 
 public OnFilterScriptExit()
 {
-    for(new i = 0; i < MAX_GLOBAL_TD; i++)
-    {
-        TextDrawDestroy(G_TD(i));
-    }
+    for(new i=0;i<=20;i++) TextDrawDestroy(G_TD(i));
     for(new playerid = 0; playerid < MAX_PLAYERS; playerid++)
     {
         if(IsPlayerConnected(playerid))
@@ -207,6 +205,7 @@ public OnFilterScriptExit()
 public OnPlayerConnect(playerid)
 {
     FichaAberta[playerid] = false;
+    AbaFicha[playerid] = 0;
     TempoAbriuFicha[playerid] = 0;
     for(new j = 0; j < MAX_PLAYER_TD; j++)
     {
@@ -271,12 +270,12 @@ stock MostrarAbaFicha(playerid,aba)
     if(aba<0||aba>3)aba=0;AbaFicha[playerid]=aba;
     for(new i=0;i<4;i++){TextDrawBoxColor(G_TD(14+i),(i==aba)?0x087E91FF:0x263746FF);TextDrawColor(G_TD(14+i),(i==aba)?0xFFFFFFFF:0xB8C8D6FF);}
     for(new j=0;j<MAX_PLAYER_TD;j++)PlayerTextDrawHide(playerid,P_TD(j));
-    if(aba==0){for(new j=0;j<=10;j++)PlayerTextDrawShow(playerid,P_TD(j));TextDrawSetString(G_TD(19),"IDENTIFICACAO E RESUMO FINANCEIRO");}
+    if(aba==0){for(new j=0;j<=10;j++)PlayerTextDrawShow(playerid,P_TD(j));// Titulo fixo para nao alterar o texto global de outros jogadores.}
     else
     {
-        TextDrawSetString(G_TD(19),(aba==1)?"CARREIRA E FICHA CIVIL":(aba==2)?"HABILITACAO E DETRAN":"PATRIMONIO E BENS");
+        // O titulo permanece fixo; os dados da aba selecionada aparecem abaixo.
         new primeiro=(aba==1)?11:(aba==2)?20:23;new ultimo=(aba==1)?19:(aba==2)?22:26;
-        for(new j=primeiro;j<=ultimo;j++){PlayerTextDrawSetPos(playerid,P_TD(j),105.0,320.0+((j-primeiro)*15.0));PlayerTextDrawShow(playerid,P_TD(j));}
+        for(new j=primeiro;j<=ultimo;j++){PlayerTextDrawSetPos(playerid,P_TD(j),105.0,315.0+((j-primeiro)*13.5));PlayerTextDrawShow(playerid,P_TD(j));}
     }
 }
 // =========================================================================
@@ -453,14 +452,9 @@ stock MostrarAbaFicha(playerid,aba)
 	PlayerTextDrawSetString(playerid, P_TD(25), str);
 	format(str, sizeof(str), "Cofres - Mac:%d Coc:%d Cra:%d LSD:%d Mats:%d", sMac, sCoc, sCra, sLsd, sMat);
 	PlayerTextDrawSetString(playerid, P_TD(26), str);
-	for(new i = 0; i < MAX_GLOBAL_TD; i++)
-	{
-	TextDrawShowForPlayer(playerid, G_TD(i));
-	}
-	for(new j = 0; j < MAX_PLAYER_TD; j++)
-	{
-	PlayerTextDrawShow(playerid, P_TD(j));
-	}
+	for(new i=0;i<=20;i++) TextDrawShowForPlayer(playerid,G_TD(i));
+	AbaFicha[playerid]=0;
+    MostrarAbaFicha(playerid,0);
 	FichaAberta[playerid] = true;
 	TempoAbriuFicha[playerid] = GetTickCount();
 	SelectTextDraw(playerid, 0x22D3EEFF);
@@ -469,10 +463,7 @@ stock MostrarAbaFicha(playerid,aba)
 	forward FecharFichaCidadao(playerid);
 	public FecharFichaCidadao(playerid)
 	{
-	for(new i = 0; i < MAX_GLOBAL_TD; i++)
-	{
-	TextDrawHideForPlayer(playerid, G_TD(i));
-	}
+	for(new i=0;i<=20;i++) TextDrawHideForPlayer(playerid,G_TD(i));
 	DestruirTextDrawsPlayer(playerid);
 	FichaAberta[playerid] = false;
 	CancelSelectTextDraw(playerid);
