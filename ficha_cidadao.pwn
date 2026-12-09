@@ -262,14 +262,14 @@ stock CriarTextDrawsGlobais()
     G_TD(15) = TextDrawCreate(75.0, 184.0, "_");
     G_TD(17) = TextDrawCreate(240.0, 184.0, "_");
     G_TD(19) = TextDrawCreate(405.0, 184.0, "_");
-    for(new i = 15; i <= 19; i += 2) { TextDrawFont(G_TD(i), 1); TextDrawLetterSize(G_TD(i), 0.0, 4.4); TextDrawTextSize(G_TD(i), (i == 15) ? 230.0 : ((i == 17) ? 395.0 : 565.0), 0.0); TextDrawUseBox(G_TD(i), 1); TextDrawBoxColor(G_TD(i), 0x1C2A38FF); }
+    for(new i = 15; i <= 19; i += 2) { TextDrawFont(G_TD(i), 1); TextDrawLetterSize(G_TD(i), 0.0, 4.4); TextDrawTextSize(G_TD(i), (i == 19) ? 160.0 : 155.0, 0.0); TextDrawUseBox(G_TD(i), 1); TextDrawBoxColor(G_TD(i), 0x1C2A38FF); }
     G_TD(16) = TextDrawCreate(87.0, 190.0, "DINHEIRO EM MAOS");
     G_TD(18) = TextDrawCreate(252.0, 190.0, "SALDO BANCARIO");
     G_TD(20) = TextDrawCreate(417.0, 190.0, "VIP / MOEDAS / CAIXAS");
     for(new i = 16; i <= 20; i += 2) { TextDrawFont(G_TD(i), 1); TextDrawLetterSize(G_TD(i), 0.13, 0.62); TextDrawColor(G_TD(i), 0x8295A9FF); }
     // Painel esquerdo: carreira e ficha civil
     G_TD(21) = TextDrawCreate(75.0, 224.0, "_");
-    TextDrawFont(G_TD(21), 1); TextDrawLetterSize(G_TD(21), 0.0, 26.0); TextDrawTextSize(G_TD(21), 315.0, 0.0);
+    TextDrawFont(G_TD(21), 1); TextDrawLetterSize(G_TD(21), 0.0, 26.0); TextDrawTextSize(G_TD(21), 240.0, 0.0);
     TextDrawUseBox(G_TD(21), 1); TextDrawBoxColor(G_TD(21), 0x1A2734FF);
     G_TD(22) = TextDrawCreate(88.0, 235.0, "CARREIRA & FICHA CIVIL");
     TextDrawFont(G_TD(22), 2); TextDrawLetterSize(G_TD(22), 0.18, 0.82); TextDrawColor(G_TD(22), 0xF8FAFCFF);
@@ -287,7 +287,7 @@ stock CriarTextDrawsGlobais()
     for(new i = 24; i <= 32; i++) { TextDrawFont(G_TD(i), 1); TextDrawLetterSize(G_TD(i), 0.145, 0.72); TextDrawColor(G_TD(i), 0x9AABBCFF); }
     // Painel direito: habilitacao e patrimonio
     G_TD(33) = TextDrawCreate(325.0, 224.0, "_");
-    TextDrawFont(G_TD(33), 1); TextDrawLetterSize(G_TD(33), 0.0, 26.0); TextDrawTextSize(G_TD(33), 565.0, 0.0);
+    TextDrawFont(G_TD(33), 1); TextDrawLetterSize(G_TD(33), 0.0, 26.0); TextDrawTextSize(G_TD(33), 240.0, 0.0);
     TextDrawUseBox(G_TD(33), 1); TextDrawBoxColor(G_TD(33), 0x1A2734FF);
     G_TD(34) = TextDrawCreate(338.0, 235.0, "HABILITACAO  /  DETRAN");
     TextDrawFont(G_TD(34), 2); TextDrawLetterSize(G_TD(34), 0.18, 0.82); TextDrawColor(G_TD(34), 0x22D3EEFF);
@@ -310,10 +310,10 @@ stock CriarTextDrawsGlobais()
     {
         G_TD(44 + k) = TextDrawCreate(88.0, linhaY[k], "_");
         TextDrawFont(G_TD(44 + k), 1); TextDrawLetterSize(G_TD(44 + k), 0.0, 0.02);
-        TextDrawTextSize(G_TD(44 + k), 302.0, 0.0); TextDrawUseBox(G_TD(44 + k), 1); TextDrawBoxColor(G_TD(44 + k), 0x40536599);
+        TextDrawTextSize(G_TD(44 + k), 214.0, 0.0); TextDrawUseBox(G_TD(44 + k), 1); TextDrawBoxColor(G_TD(44 + k), 0x40536599);
         G_TD(52 + k) = TextDrawCreate(338.0, linhaY[k], "_");
         TextDrawFont(G_TD(52 + k), 1); TextDrawLetterSize(G_TD(52 + k), 0.0, 0.02);
-        TextDrawTextSize(G_TD(52 + k), 552.0, 0.0); TextDrawUseBox(G_TD(52 + k), 1); TextDrawBoxColor(G_TD(52 + k), 0x40536599);
+        TextDrawTextSize(G_TD(52 + k), 214.0, 0.0); TextDrawUseBox(G_TD(52 + k), 1); TextDrawBoxColor(G_TD(52 + k), 0x40536599);
     }
     for(new i = 0; i < MAX_GLOBAL_TD; i++) { TextDrawSetOutline(G_TD(i), 0); TextDrawSetShadow(G_TD(i), 0); TextDrawSetProportional(G_TD(i), 1); }
 }
