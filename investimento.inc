@@ -58,18 +58,27 @@ static stock Inv_GetCaminho(playerid, dest[], len = sizeof(dest)) {
 }
 
 // Escapa aspas simples para uso seguro em consultas SQLite.
-static stock Inv_SQL_Escape(const source[], dest[], size) {
+static stock Inv_SQL_Escape(const source[], dest[], size)
+{
     new i, j;
-    while(source[i] != '\0' && j < size - 1) {
-        if(source[i] == 39) {
+
+    while(source[i] != '\0' && j < size - 1)
+    {
+        if(source[i] == 39)
+        {
             if(j + 2 >= size) break;
+
             dest[j++] = 39;
             dest[j++] = 39;
-        } else {
+        }
+        else
+        {
             dest[j++] = source[i];
         }
+
         i++;
     }
+
     dest[j] = '\0';
     return 1;
 }
@@ -106,7 +115,7 @@ static stock Inv_CarregarJogador(playerid) {
     InvInfo[playerid][invSegundosCiclo] = 0;
 
     new nomeEsc[MAX_PLAYER_NAME * 2], query[256];
-    SQL_Escape(PlayerName(playerid), nomeEsc, sizeof(nomeEsc));
+    Inv_SQL_Escape(PlayerName(playerid), nomeEsc, sizeof(nomeEsc));
 
     // 1. SQL e sempre consultado primeiro.
     format(query, sizeof(query),
