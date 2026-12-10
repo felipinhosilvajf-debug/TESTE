@@ -239,7 +239,7 @@ stock CriarTextDrawsGlobais()
     G_TD(7)=TextDrawCreate(430.0,158.0,"VIRTUAL BOOST"); TextDrawFont(G_TD(7),1); TextDrawLetterSize(G_TD(7),0.085,0.45); TextDrawAlignment(G_TD(7),2); TextDrawColor(G_TD(7),0x22D3EEFF);
 
     // Tres indicadores financeiros
-    for(new i=8;i<=10;i++){new Float:bx=178.0+((i-8)*96.0); G_TD(i)=TextDrawCreate(bx,202.0,"_");TextDrawFont(G_TD(i),1);TextDrawLetterSize(G_TD(i),0.0,2.9);TextDrawTextSize(G_TD(i),bx+88.0,0.0);TextDrawUseBox(G_TD(i),1);TextDrawBoxColor(G_TD(i),0x1B2A38FF);}
+    for(new i=8;i<=10;i++){new Float:bx=178.0+((i-8)*96.0); G_TD(i)=TextDrawCreate(bx,202.0,"_");TextDrawFont(G_TD(i),1);TextDrawLetterSize(G_TD(i),0.0,2.9);TextDrawTextSize(G_TD(i),88.0,0.0);TextDrawUseBox(G_TD(i),1);TextDrawBoxColor(G_TD(i),0x1B2A38FF);}
     G_TD(11)=TextDrawCreate(184.0,207.0,"EM MAOS"); G_TD(12)=TextDrawCreate(280.0,207.0,"NO BANCO"); G_TD(13)=TextDrawCreate(376.0,207.0,"VIP / COINS");
     for(new i=11;i<=13;i++){TextDrawFont(G_TD(i),1);TextDrawLetterSize(G_TD(i),0.09,0.45);TextDrawColor(G_TD(i),0x8295A9FF);}
 
