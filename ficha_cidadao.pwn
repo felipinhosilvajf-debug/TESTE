@@ -227,14 +227,14 @@ public OnPlayerDisconnect(playerid, reason)
 stock CriarTextDrawsGlobais()
 {
     // Painel compacto centralizado: X 165..475 / Y 75..455
-    G_TD(0)=TextDrawCreate(165.0,75.0,"_"); TextDrawFont(G_TD(0),1); TextDrawLetterSize(G_TD(0),0.0,31.5); TextDrawTextSize(G_TD(0),475.0,0.0); TextDrawUseBox(G_TD(0),1); TextDrawBoxColor(G_TD(0),0x101923F7);
+    G_TD(0)=TextDrawCreate(165.0,75.0,"_"); TextDrawFont(G_TD(0),1); TextDrawLetterSize(G_TD(0),0.0,38.0); TextDrawTextSize(G_TD(0),310.0,0.0); TextDrawUseBox(G_TD(0),1); TextDrawBoxColor(G_TD(0),0x101923F7);
     G_TD(1)=TextDrawCreate(180.0,84.0,"VIRTUAL BOOST  /  IDENTIDADE DIGITAL"); TextDrawFont(G_TD(1),1); TextDrawLetterSize(G_TD(1),0.13,0.58); TextDrawColor(G_TD(1),0x22D3EEFF);
     G_TD(2)=TextDrawCreate(180.0,99.0,"REGISTRO GERAL"); TextDrawFont(G_TD(2),2); TextDrawLetterSize(G_TD(2),0.25,0.95); TextDrawColor(G_TD(2),0xF8FAFCFF);
     G_TD(3)=TextDrawCreate(180.0,115.0,"DOCUMENTO DIGITAL  |  VIRTUAL BOOST RP"); TextDrawFont(G_TD(3),1); TextDrawLetterSize(G_TD(3),0.095,0.48); TextDrawColor(G_TD(3),0x8295A9FF);
     G_TD(4)=TextDrawCreate(447.0,86.0,"X"); TextDrawFont(G_TD(4),2); TextDrawLetterSize(G_TD(4),0.18,0.8); TextDrawTextSize(G_TD(4),18.0,22.0); TextDrawAlignment(G_TD(4),2); TextDrawColor(G_TD(4),0xFCA5A5FF); TextDrawUseBox(G_TD(4),1); TextDrawBoxColor(G_TD(4),0x263746FF); TextDrawSetSelectable(G_TD(4),1);
 
     // Identificacao
-    G_TD(5)=TextDrawCreate(178.0,126.0,"_"); TextDrawFont(G_TD(5),1); TextDrawLetterSize(G_TD(5),0.0,6.0); TextDrawTextSize(G_TD(5),462.0,0.0); TextDrawUseBox(G_TD(5),1); TextDrawBoxColor(G_TD(5),0x1B2A38FF);
+    G_TD(5)=TextDrawCreate(178.0,126.0,"_"); TextDrawFont(G_TD(5),1); TextDrawLetterSize(G_TD(5),0.0,6.0); TextDrawTextSize(G_TD(5),284.0,0.0); TextDrawUseBox(G_TD(5),1); TextDrawBoxColor(G_TD(5),0x1B2A38FF);
     G_TD(6)=TextDrawCreate(430.0,130.0,"VB"); TextDrawFont(G_TD(6),2); TextDrawLetterSize(G_TD(6),0.48,1.9); TextDrawColor(G_TD(6),0x22D3EE35);
     G_TD(7)=TextDrawCreate(430.0,158.0,"VIRTUAL BOOST"); TextDrawFont(G_TD(7),1); TextDrawLetterSize(G_TD(7),0.085,0.45); TextDrawAlignment(G_TD(7),2); TextDrawColor(G_TD(7),0x22D3EEFF);
 
@@ -245,13 +245,13 @@ stock CriarTextDrawsGlobais()
 
     // Abas
     G_TD(14)=TextDrawCreate(213.0,245.0,"GERAL"); G_TD(15)=TextDrawCreate(288.0,245.0,"CARREIRA"); G_TD(16)=TextDrawCreate(363.0,245.0,"CNH"); G_TD(17)=TextDrawCreate(438.0,245.0,"BENS");
-    for(new i=14;i<=17;i++){TextDrawFont(G_TD(i),2);TextDrawLetterSize(G_TD(i),0.105,0.7);TextDrawTextSize(G_TD(i),14.0,65.0);TextDrawAlignment(G_TD(i),2);TextDrawUseBox(G_TD(i),1);TextDrawBoxColor(G_TD(i),0x263746FF);TextDrawColor(G_TD(i),0xB8C8D6FF);TextDrawSetSelectable(G_TD(i),1);}
+    for(new i=14;i<=17;i++){TextDrawFont(G_TD(i),2);TextDrawLetterSize(G_TD(i),0.105,0.7);TextDrawTextSize(G_TD(i),68.0,22.0);TextDrawAlignment(G_TD(i),2);TextDrawUseBox(G_TD(i),1);TextDrawBoxColor(G_TD(i),0x263746FF);TextDrawColor(G_TD(i),0xB8C8D6FF);TextDrawSetSelectable(G_TD(i),1);}
 
     // Area de conteudo
-    G_TD(18)=TextDrawCreate(178.0,269.0,"_");TextDrawFont(G_TD(18),1);TextDrawLetterSize(G_TD(18),0.0,14.2);TextDrawTextSize(G_TD(18),462.0,0.0);TextDrawUseBox(G_TD(18),1);TextDrawBoxColor(G_TD(18),0x172330FF);
+    G_TD(18)=TextDrawCreate(178.0,269.0,"_");TextDrawFont(G_TD(18),1);TextDrawLetterSize(G_TD(18),0.0,14.2);TextDrawTextSize(G_TD(18),284.0,0.0);TextDrawUseBox(G_TD(18),1);TextDrawBoxColor(G_TD(18),0x172330FF);
     G_TD(19)=TextDrawCreate(190.0,276.0,"DADOS DO CIDADAO");TextDrawFont(G_TD(19),2);TextDrawLetterSize(G_TD(19),0.13,0.65);TextDrawColor(G_TD(19),0x22D3EEFF);
     G_TD(20)=TextDrawCreate(326.0,432.0,"VIRTUAL BOOST  |  RG DIGITAL");TextDrawFont(G_TD(20),1);TextDrawLetterSize(G_TD(20),0.09,0.45);TextDrawAlignment(G_TD(20),2);TextDrawColor(G_TD(20),0x64798DFF);
-    for(new k=0;k<5;k++){new Float:ly=303.0+(k*23.0); G_TD(21+k)=TextDrawCreate(190.0,ly,"_");TextDrawFont(G_TD(21+k),1);TextDrawLetterSize(G_TD(21+k),0.0,0.02);TextDrawTextSize(G_TD(21+k),450.0,0.0);TextDrawUseBox(G_TD(21+k),1);TextDrawBoxColor(G_TD(21+k),0x2B3D4FFF);}
+    for(new k=0;k<5;k++){new Float:ly=303.0+(k*23.0); G_TD(21+k)=TextDrawCreate(190.0,ly,"_");TextDrawFont(G_TD(21+k),1);TextDrawLetterSize(G_TD(21+k),0.0,0.02);TextDrawTextSize(G_TD(21+k),260.0,0.0);TextDrawUseBox(G_TD(21+k),1);TextDrawBoxColor(G_TD(21+k),0x2B3D4FFF);}
     for(new i=0;i<MAX_GLOBAL_TD;i++){TextDrawSetOutline(G_TD(i),0);TextDrawSetShadow(G_TD(i),0);TextDrawSetProportional(G_TD(i),1);}
 }
 
