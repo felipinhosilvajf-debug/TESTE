@@ -9,13 +9,12 @@
 #define STR_NOME 64
 #define STR_FMT 128
 
-#define MAX_GLOBAL_TD 28
+#define MAX_GLOBAL_TD 60
 #define MAX_PLAYER_TD 27
 
 new Text:FichaGlobal[MAX_GLOBAL_TD];
 new PlayerText:FichaPlayer[MAX_PLAYERS][MAX_PLAYER_TD];
 new bool:FichaAberta[MAX_PLAYERS];
-new AbaFicha[MAX_PLAYERS];
 new TempoAbriuFicha[MAX_PLAYERS];
 
 #define G_TD(%0) FichaGlobal[%0]
@@ -106,21 +105,31 @@ stock ObterNomeOrg(orgid)
     {
         case 0: nome = "Civil";
         case 1: nome = "Policia Militar";
-        case 2: nome = "BOPE / Tatica";
+        case 2: nome = "BOPE";
         case 3: nome = "Exercito";
-        case 4: nome = "SAMU / Medicos";
-        case 5: nome = "Aztecas";
+        case 4: nome = "Medicos";
+        case 5: nome = "Los Aztecas";
         case 6: nome = "Taliban";
-        case 7: nome = "Prefeitura";
+        case 7: nome = "Governo";
         case 8: nome = "Hitmans";
-        case 9: nome = "Reporteres";
+        case 9: nome = "Rede Globo";
         case 10: nome = "Taxistas";
-        case 11: nome = "Policia Federal";
-        case 12: nome = "Cosa Nostra";
-        case 13: nome = "Yakuza";
-        case 14: nome = "Groove Street";
-        case 15: nome = "Ballas";
-        case 16: nome = "Vagos";
+        case 11: nome = "PCC";
+        case 12: nome = "Rota";
+        case 13: nome = "GATE";
+        case 14: nome = "DETRAN";
+        case 15: nome = "Groove Street";
+        case 16: nome = "Al'qaeda";
+        case 17: nome = "Policia Civil";
+        case 18: nome = "Ballas";
+        case 19: nome = "Los Vagos";
+        case 20: nome = "Mafia Yakuza";
+        case 21: nome = "Sons Of Anarchy";
+        case 22: nome = "Mafia CN";
+        case 23: nome = "Comando Vermelho";
+        case 24: nome = "Mayans";
+        case 25: nome = "Policia Federal";
+        case 26: nome = "Triads";
         default: format(nome, sizeof(nome), "Org ID %d", orgid);
     }
     return nome;
@@ -131,7 +140,7 @@ stock ObterNomeEmprego(empid)
     new nome[STR_NOME];
     switch(empid)
     {
-        case 0: nome = "Nenhum (Prefeitura)";
+        case 0: nome = "Desempregado";
         case 1: nome = "Detetive";
         case 2: nome = "Advogado";
         case 3: nome = "Seguranca";
@@ -141,12 +150,12 @@ stock ObterNomeEmprego(empid)
         case 7: nome = "Agente Penitenciario";
         case 8: nome = "Lixeiro";
         case 9: nome = "Ladrao de Carros";
-        case 10: nome = "Motorista de Onibus";
-        case 11: nome = "Fazendeiro";
-        case 12: nome = "Coveiro";
-        case 14: nome = "Traficante";
-        case 15: nome = "Vendedor Armas";
-        case 16: nome = "Motoboy";
+        case 10: nome = "Fazendeiro";
+        case 11: nome = "Coveiro";
+        case 12: nome = "Carteiro";
+        case 13: nome = "Vendedor De Drogas";
+        case 14: nome = "Vendedor De Armas";
+        case 15: nome = "PizzaBoy";
         default: format(nome, sizeof(nome), "Emprego ID %d", empid);
     }
     return nome;
@@ -179,7 +188,6 @@ public OnFilterScriptInit()
     for(new playerid = 0; playerid < MAX_PLAYERS; playerid++)
     {
         FichaAberta[playerid] = false;
-        AbaFicha[playerid] = 0;
         TempoAbriuFicha[playerid] = 0;
         for(new j = 0; j < MAX_PLAYER_TD; j++)
         {
@@ -191,7 +199,10 @@ public OnFilterScriptInit()
 
 public OnFilterScriptExit()
 {
-    for(new i = 0; i < MAX_GLOBAL_TD; i++) TextDrawDestroy(G_TD(i));
+    for(new i = 0; i < MAX_GLOBAL_TD; i++)
+    {
+        TextDrawDestroy(G_TD(i));
+    }
     for(new playerid = 0; playerid < MAX_PLAYERS; playerid++)
     {
         if(IsPlayerConnected(playerid))
@@ -205,7 +216,6 @@ public OnFilterScriptExit()
 public OnPlayerConnect(playerid)
 {
     FichaAberta[playerid] = false;
-    AbaFicha[playerid] = 0;
     TempoAbriuFicha[playerid] = 0;
     for(new j = 0; j < MAX_PLAYER_TD; j++)
     {
@@ -226,336 +236,320 @@ public OnPlayerDisconnect(playerid, reason)
 // =========================================================================
 stock CriarTextDrawsGlobais()
 {
-    // Painel principal e cabecalho
-    G_TD(0) = TextDrawCreate(165.000, 75.000, "_");
-    TextDrawLetterSize(G_TD(0), 0.4800, 38.0000);
-    TextDrawTextSize(G_TD(0), 475.000, 0.000);
-    TextDrawAlignment(G_TD(0), 1);
-    TextDrawColor(G_TD(0), -1);
+	// Fundo escuro geral cobrindo 100% dos cards internos com margem inferior limpa
+    G_TD(0) = TextDrawCreate(88.000000, 67.000000, "_");
+	TextDrawFont(G_TD(0), 1);
+	TextDrawLetterSize(G_TD(0), 0.600000, 40.200000);
+    TextDrawTextSize(G_TD(0), 552.000000, 0.000000);
     TextDrawUseBox(G_TD(0), 1);
-    TextDrawBoxColor(G_TD(0), 270083063);
+    TextDrawBoxColor(G_TD(0), 0x252D35F5);
 
-    G_TD(1) = TextDrawCreate(180.000, 84.000, "VIRTUAL BOOST  /  IDENTIDADE DIGITAL");
-    TextDrawLetterSize(G_TD(1), 0.1300, 0.5800);
-    TextDrawAlignment(G_TD(1), 1);
-    TextDrawColor(G_TD(1), 584314623);
 
-    G_TD(2) = TextDrawCreate(180.000, 99.000, "REGISTRO GERAL");
-    TextDrawLetterSize(G_TD(2), 0.2500, 0.9500);
-    TextDrawAlignment(G_TD(2), 1);
-    TextDrawColor(G_TD(2), -117768961);
+    G_TD(1) = TextDrawCreate(100.000000, 69.000000, "REGISTRO MUNICIPAL  -  DOCUMENTO OFICIAL");
+    TextDrawFont(G_TD(1), 1);
+    TextDrawLetterSize(G_TD(1), 0.165000, 0.750000);
+    TextDrawColor(G_TD(1), 0x22D3EEFF);
+
+    G_TD(2) = TextDrawCreate(99.000000, 77.000000, "IDENTIDADE DO CIDADAO");
     TextDrawFont(G_TD(2), 2);
+    TextDrawLetterSize(G_TD(2), 0.350000, 1.400000);
+    TextDrawColor(G_TD(2), 0xFFFFFFFF);
 
-    G_TD(3) = TextDrawCreate(180.000, 115.000, "DOCUMENTO DIGITAL  |  VIRTUAL BOOST RP");
-    TextDrawLetterSize(G_TD(3), 0.0950, 0.4800);
-    TextDrawAlignment(G_TD(3), 1);
-    TextDrawColor(G_TD(3), -2104120833);
+    G_TD(3) = TextDrawCreate(100.000000, 92.000000, "Registro civil, organizacao, emprego, habilitacao (CNH) e patrimonio.");
+    TextDrawFont(G_TD(3), 1);
+    TextDrawLetterSize(G_TD(3), 0.170000, 0.780000);
+    TextDrawColor(G_TD(3), 0x94A3B8FF);
 
-    G_TD(4) = TextDrawCreate(447.000, 86.000, "X");
-    TextDrawLetterSize(G_TD(4), 0.1800, 0.8000);
-    TextDrawTextSize(G_TD(4), 18.000, 22.000);
-    TextDrawAlignment(G_TD(4), 2);
-    TextDrawColor(G_TD(4), -56252929);
-    TextDrawUseBox(G_TD(4), 1);
-    TextDrawBoxColor(G_TD(4), 641156863);
+    G_TD(4) = TextDrawCreate(518.000000, 73.000000, "FECHAR (X)");
     TextDrawFont(G_TD(4), 2);
+    TextDrawLetterSize(G_TD(4), 0.180000, 0.950000);
+    TextDrawTextSize(G_TD(4), 22.000000, 56.000000);
+    TextDrawAlignment(G_TD(4), 2);
+    TextDrawColor(G_TD(4), 0xF87171FF);
+    TextDrawUseBox(G_TD(4), 1);
+    TextDrawBoxColor(G_TD(4), 0x3A444DFF);
     TextDrawSetSelectable(G_TD(4), 1);
 
-    // Cartao de identificacao
-    G_TD(5) = TextDrawCreate(178.000, 126.000, "_");
-    TextDrawLetterSize(G_TD(5), 0.4800, 6.0000);
-    TextDrawTextSize(G_TD(5), 462.000, 0.000);
-    TextDrawAlignment(G_TD(5), 1);
-    TextDrawColor(G_TD(5), -1);
+    G_TD(5) = TextDrawCreate(99.000000, 105.000000, "_");
+    TextDrawFont(G_TD(5), 1);
+    TextDrawLetterSize(G_TD(5), 0.600000, 8.200000);
+    TextDrawTextSize(G_TD(5), 541.000000, 0.000000);
     TextDrawUseBox(G_TD(5), 1);
-    TextDrawBoxColor(G_TD(5), 455751935);
+    TextDrawBoxColor(G_TD(5), 0x303A43FF);
 
-    G_TD(6) = TextDrawCreate(430.000, 130.000, "VB");
-    TextDrawLetterSize(G_TD(6), 0.4800, 1.9000);
-    TextDrawAlignment(G_TD(6), 1);
-    TextDrawColor(G_TD(6), 584314421);
+    G_TD(6) = TextDrawCreate(425.000000, 106.000000, "BR");
     TextDrawFont(G_TD(6), 2);
+    TextDrawLetterSize(G_TD(6), 1.350000, 5.800000);
+    TextDrawColor(G_TD(6), 0x1A2C3B77);
 
-    G_TD(7) = TextDrawCreate(430.000, 158.000, "VIRTUAL BOOST");
-    TextDrawLetterSize(G_TD(7), 0.0850, 0.4500);
+    G_TD(7) = TextDrawCreate(506.000000, 121.000000, "VIRTUAL BOOST RPG~n~~w~REGISTRO GERAL~n~SA-MP");
+    TextDrawFont(G_TD(7), 1);
+    TextDrawLetterSize(G_TD(7), 0.155000, 0.780000);
     TextDrawAlignment(G_TD(7), 2);
-    TextDrawColor(G_TD(7), 584314623);
+    TextDrawColor(G_TD(7), 0x22D3EEFF);
+    TextDrawUseBox(G_TD(7), 1);
+    TextDrawBoxColor(G_TD(7), 0x303A43FF);
+    TextDrawTextSize(G_TD(7), 0.000000, 58.000000);
 
-    // Indicadores financeiros
-    G_TD(8) = TextDrawCreate(178.000, 202.000, "_");
-    G_TD(9) = TextDrawCreate(274.000, 202.000, "_");
-    G_TD(10) = TextDrawCreate(370.000, 202.000, "_");
-    for(new i = 8; i <= 10; i++)
+    G_TD(8) = TextDrawCreate(162.000000, 109.000000, "NOME COMPLETO / IDENTIFICACAO");
+    G_TD(9) = TextDrawCreate(162.000000, 135.000000, "NIVEL / EXP");
+    G_TD(10) = TextDrawCreate(255.000000, 135.000000, "SEXO");
+    G_TD(11) = TextDrawCreate(335.000000, 135.000000, "HORAS JOGADAS");
+    G_TD(12) = TextDrawCreate(162.000000, 157.000000, "CONJUGE");
+    G_TD(13) = TextDrawCreate(255.000000, 157.000000, "CELULAR / CREDITOS");
+    G_TD(14) = TextDrawCreate(335.000000, 157.000000, "ULTIMO ACESSO");
+
+    for(new i = 8; i <= 14; i++)
     {
-        TextDrawLetterSize(G_TD(i), 0.4800, 2.9000);
-        TextDrawTextSize(G_TD(i), (i == 8) ? 266.000 : ((i == 9) ? 362.000 : 458.000), 0.000);
-        TextDrawAlignment(G_TD(i), 1);
-        TextDrawColor(G_TD(i), -1);
-        TextDrawUseBox(G_TD(i), 1);
-        TextDrawBoxColor(G_TD(i), 455751935);
+        TextDrawFont(G_TD(i), 1);
+        TextDrawLetterSize(G_TD(i), 0.145000, 0.680000);
+        TextDrawColor(G_TD(i), 0x64748BFF);
     }
 
-    G_TD(11) = TextDrawCreate(184.000, 207.000, "EM MAOS");
-    G_TD(12) = TextDrawCreate(280.000, 207.000, "NO BANCO");
-    G_TD(13) = TextDrawCreate(376.000, 207.000, "VIP / COINS");
-    for(new i = 11; i <= 13; i++)
-    {
-        TextDrawLetterSize(G_TD(i), 0.0900, 0.4500);
-        TextDrawAlignment(G_TD(i), 1);
-        TextDrawColor(G_TD(i), -2104120833);
-    }
+    G_TD(15) = TextDrawCreate(99.000000, 185.000000, "_");
+    TextDrawFont(G_TD(15), 1);
+    TextDrawLetterSize(G_TD(15), 0.600000, 3.400000);
+    TextDrawTextSize(G_TD(15), 242.000000, 0.000000);
+    TextDrawUseBox(G_TD(15), 1);
+    TextDrawBoxColor(G_TD(15), 0x303A43FF);
 
-    // Abas
-    G_TD(14) = TextDrawCreate(213.000, 245.000, "GERAL");
-    G_TD(15) = TextDrawCreate(288.000, 245.000, "CARREIRA");
-    G_TD(16) = TextDrawCreate(363.000, 245.000, "CNH");
-    G_TD(17) = TextDrawCreate(438.000, 245.000, "BENS");
-    for(new i = 14; i <= 17; i++)
-    {
-        TextDrawLetterSize(G_TD(i), 0.1050, 0.7000);
-        TextDrawTextSize(G_TD(i), 68.000, 22.000);
-        TextDrawAlignment(G_TD(i), 2);
-        TextDrawColor(G_TD(i), -1194797313);
-        TextDrawUseBox(G_TD(i), 1);
-        TextDrawBoxColor(G_TD(i), 641156863);
-        TextDrawFont(G_TD(i), 2);
-        TextDrawSetSelectable(G_TD(i), 1);
-    }
+    G_TD(16) = TextDrawCreate(106.000000, 188.000000, "DINHEIRO EM MAOS (CARTEIRA)");
+    TextDrawFont(G_TD(16), 1);
+    TextDrawLetterSize(G_TD(16), 0.145000, 0.680000);
+    TextDrawColor(G_TD(16), 0x64748BFF);
 
-    // Conteudo, titulo e linhas horizontais
-    G_TD(18) = TextDrawCreate(178.000, 269.000, "_");
-    TextDrawLetterSize(G_TD(18), 0.4800, 14.2000);
-    TextDrawTextSize(G_TD(18), 462.000, 0.000);
-    TextDrawAlignment(G_TD(18), 1);
-    TextDrawColor(G_TD(18), -1);
-    TextDrawUseBox(G_TD(18), 1);
-    TextDrawBoxColor(G_TD(18), 388182271);
+    G_TD(17) = TextDrawCreate(248.000000, 185.000000, "_");
+    TextDrawFont(G_TD(17), 1);
+    TextDrawLetterSize(G_TD(17), 0.600000, 3.400000);
+    TextDrawTextSize(G_TD(17), 392.000000, 0.000000);
+    TextDrawUseBox(G_TD(17), 1);
+    TextDrawBoxColor(G_TD(17), 0x303A43FF);
 
-    G_TD(19) = TextDrawCreate(190.000, 276.000, "DADOS DO CIDADAO");
-    TextDrawLetterSize(G_TD(19), 0.1300, 0.6500);
-    TextDrawAlignment(G_TD(19), 1);
-    TextDrawColor(G_TD(19), 584314623);
-    TextDrawFont(G_TD(19), 2);
-
-    G_TD(20) = TextDrawCreate(326.000, 432.000, "VIRTUAL BOOST  |  RG DIGITAL");
-    TextDrawLetterSize(G_TD(20), 0.0900, 0.4500);
-    TextDrawAlignment(G_TD(20), 2);
-    TextDrawColor(G_TD(20), 1685687807);
-
-    G_TD(21) = TextDrawCreate(190.000, 303.000, "_");
-    G_TD(22) = TextDrawCreate(190.000, 326.000, "_");
-    G_TD(23) = TextDrawCreate(190.000, 349.000, "_");
-    G_TD(24) = TextDrawCreate(190.000, 372.000, "_");
-    G_TD(25) = TextDrawCreate(190.000, 395.000, "_");
-    for(new i = 21; i <= 25; i++)
-    {
-        TextDrawLetterSize(G_TD(i), 0.4800, 0.0200);
-        TextDrawTextSize(G_TD(i), 450.000, 0.000);
-        TextDrawAlignment(G_TD(i), 1);
-        TextDrawColor(G_TD(i), -1);
-        TextDrawUseBox(G_TD(i), 1);
-        TextDrawBoxColor(G_TD(i), 725438463);
-    }
-
-    // Divisoria vertical e linha superior da area de dados
-    G_TD(26) = TextDrawCreate(313.098, 270.748, "_");
-    TextDrawLetterSize(G_TD(26), 0.4800, 13.7058);
-    TextDrawTextSize(G_TD(26), 314.098, 0.000);
-    TextDrawAlignment(G_TD(26), 1);
-    TextDrawColor(G_TD(26), -1);
-    TextDrawUseBox(G_TD(26), 1);
-    TextDrawBoxColor(G_TD(26), 725438463);
-
-    G_TD(27) = TextDrawCreate(189.667, 269.124, "_");
-    TextDrawLetterSize(G_TD(27), 0.4800, 0.1111);
-    TextDrawTextSize(G_TD(27), 450.000, 0.000);
-    TextDrawAlignment(G_TD(27), 1);
-    TextDrawColor(G_TD(27), -1);
-    TextDrawUseBox(G_TD(27), 1);
-    TextDrawBoxColor(G_TD(27), 725438463);
-
-    for(new i = 0; i < MAX_GLOBAL_TD; i++)
-    {
-        TextDrawSetShadow(G_TD(i), 0);
-        TextDrawSetOutline(G_TD(i), 0);
-        TextDrawBackgroundColor(G_TD(i), 255);
-        TextDrawFont(G_TD(i), (i == 2 || i == 4 || i == 6 || i == 14 || i == 15 || i == 16 || i == 17 || i == 19) ? 2 : 1);
-        TextDrawSetProportional(G_TD(i), 1);
-    }
-}
-// =========================================================================
+    G_TD(18) = TextDrawCreate(255.000000, 188.000000, "SALDO BANCARIO");
+    TextDrawFont(G_TD(18), 1);
+    TextDrawLetterSize(G_TD(18), 0.145000, 0.680000);
+	TextDrawColor(G_TD(18), 0x64748BFF);
+	G_TD(19) = TextDrawCreate(398.000000, 185.000000, "_");
+	TextDrawFont(G_TD(19), 1);
+	TextDrawLetterSize(G_TD(19), 0.600000, 3.400000);
+	TextDrawTextSize(G_TD(19), 541.000000, 0.000000);
+	TextDrawUseBox(G_TD(19), 1);
+	TextDrawBoxColor(G_TD(19), 0x303A43FF);
+	G_TD(20) = TextDrawCreate(405.000000, 188.000000, "VIP - MOEDAS - CAIXAS RS");
+	TextDrawFont(G_TD(20), 1);
+	TextDrawLetterSize(G_TD(20), 0.145000, 0.680000);
+	TextDrawColor(G_TD(20), 0x64748BFF);
+	G_TD(21) = TextDrawCreate(99.000000, 222.000000, "_");
+	TextDrawFont(G_TD(21), 1);
+	TextDrawLetterSize(G_TD(21), 0.600000, 22.500000);
+	TextDrawTextSize(G_TD(21), 317.000000, 0.000000);
+	TextDrawUseBox(G_TD(21), 1);
+	TextDrawBoxColor(G_TD(21), 0x303A43FF);
+	G_TD(22) = TextDrawCreate(106.000000, 226.000000, "CARREIRA & FICHA CIVIL");
+	TextDrawFont(G_TD(22), 2);
+	TextDrawLetterSize(G_TD(22), 0.200000, 0.900000);
+	TextDrawColor(G_TD(22), 0xFFFFFFFF);
+	G_TD(23) = TextDrawCreate(310.000000, 228.000000, "MINISTERIO DO TRABALHO");
+	TextDrawFont(G_TD(23), 1);
+	TextDrawLetterSize(G_TD(23), 0.135000, 0.650000);
+	TextDrawAlignment(G_TD(23), 3);
+	TextDrawColor(G_TD(23), 0x22D3EEFF);
+	G_TD(24) = TextDrawCreate(106.000000, 244.000000, "Organizacao / Cargo:");
+	G_TD(25) = TextDrawCreate(106.000000, 262.000000, "Corporacao / Licenca:");
+	G_TD(26) = TextDrawCreate(106.000000, 280.000000, "Emprego Secundario:");
+	G_TD(27) = TextDrawCreate(106.000000, 298.000000, "Salario Base:");
+	G_TD(28) = TextDrawCreate(106.000000, 316.000000, "Procurado / Crimes:");
+	G_TD(29) = TextDrawCreate(106.000000, 334.000000, "Matou / Morreu:");
+	G_TD(30) = TextDrawCreate(106.000000, 352.000000, "Saude / Doenca:");
+	G_TD(31) = TextDrawCreate(106.000000, 370.000000, "Avisos / Troca Nick:");
+	G_TD(32) = TextDrawCreate(106.000000, 388.000000, "Titulo / Conquistas:");
+	for(new i = 24; i <= 32; i++)
+	{
+	TextDrawFont(G_TD(i), 1);
+	TextDrawLetterSize(G_TD(i), 0.165000, 0.850000);
+	TextDrawColor(G_TD(i), 0x94A3B8FF);
+	}
+	G_TD(33) = TextDrawCreate(323.000000, 222.000000, "_");
+	TextDrawFont(G_TD(33), 1);
+	TextDrawLetterSize(G_TD(33), 0.600000, 22.500000);
+	TextDrawTextSize(G_TD(33), 541.000000, 0.000000);
+	TextDrawUseBox(G_TD(33), 1);
+	TextDrawBoxColor(G_TD(33), 0x303A43FF);
+	G_TD(34) = TextDrawCreate(330.000000, 226.000000, "HABILITACAO (CNH - DETRAN)");
+	TextDrawFont(G_TD(34), 2);
+	TextDrawLetterSize(G_TD(34), 0.200000, 0.900000);
+	TextDrawColor(G_TD(34), 0x22D3EEFF);
+	G_TD(35) = TextDrawCreate(330.000000, 244.000000, "Categorias:");
+	G_TD(36) = TextDrawCreate(330.000000, 262.000000, "Especial / Porte:");
+	G_TD(37) = TextDrawCreate(330.000000, 280.000000, "Validade / Pontos:");
+	for(new i = 35; i <= 37; i++)
+	{
+	TextDrawFont(G_TD(i), 1);
+	TextDrawLetterSize(G_TD(i), 0.165000, 0.850000);
+	TextDrawColor(G_TD(i), 0x94A3B8FF);
+	}
+	G_TD(38) = TextDrawCreate(330.000000, 304.000000, "VEICULOS, BENS & COFRE");
+	TextDrawFont(G_TD(38), 2);
+	TextDrawLetterSize(G_TD(38), 0.200000, 0.900000);
+	TextDrawColor(G_TD(38), 0x22D3EEFF);
+	G_TD(39) = TextDrawCreate(330.000000, 322.000000, "Veiculo / Placa:");
+	G_TD(40) = TextDrawCreate(330.000000, 340.000000, "Casa / Empresa / Faz:");
+	G_TD(41) = TextDrawCreate(330.000000, 358.000000, "Materiais / Loterica:");
+	G_TD(42) = TextDrawCreate(330.000000, 376.000000, "Cofre:");
+	for(new i = 39; i <= 42; i++)
+	{
+	TextDrawFont(G_TD(i), 1);
+	TextDrawLetterSize(G_TD(i), 0.165000, 0.850000);
+	TextDrawColor(G_TD(i), 0x94A3B8FF);
+	}
+ 	G_TD(43) = TextDrawCreate(320.000000, 421.000000, "VIRTUAL BOOST RPG  -  SISTEMA INTEGRADO DE IDENTIFICACAO");
+	TextDrawFont(G_TD(43), 1);
+	TextDrawLetterSize(G_TD(43), 0.145000, 0.680000);
+	TextDrawAlignment(G_TD(43), 2);
+	TextDrawColor(G_TD(43), 0x9AA8B5FF);
+	// Divisorias discretas entre as informacoes de cada painel.
+	new Float:linhaY[] = {258.0, 276.0, 294.0, 312.0, 330.0, 348.0, 366.0, 384.0};
+	for(new k = 0; k < sizeof(linhaY); k++)
+	{
+		G_TD(44 + k) = TextDrawCreate(106.000000, linhaY[k], "_");
+		TextDrawFont(G_TD(44 + k), 1);
+		TextDrawLetterSize(G_TD(44 + k), 0.000000, 0.025000);
+		TextDrawTextSize(G_TD(44 + k), 310.000000, 0.000000);
+		TextDrawUseBox(G_TD(44 + k), 1);
+		TextDrawBoxColor(G_TD(44 + k), 0x53616D99);
+		G_TD(52 + k) = TextDrawCreate(330.000000, linhaY[k], "_");
+		TextDrawFont(G_TD(52 + k), 1);
+		TextDrawLetterSize(G_TD(52 + k), 0.000000, 0.025000);
+		TextDrawTextSize(G_TD(52 + k), 534.000000, 0.000000);
+		TextDrawUseBox(G_TD(52 + k), 1);
+		TextDrawBoxColor(G_TD(52 + k), 0x53616D99);
+	}
+	for(new i = 0; i < MAX_GLOBAL_TD; i++)
+	{
+	TextDrawSetOutline(G_TD(i), 0);
+	TextDrawSetShadow(G_TD(i), 0);
+	TextDrawSetProportional(G_TD(i), 1);
+	}
+	}
+	// =========================================================================
 	// PLAYER TEXTDRAWS (CRIA??O E DESTRUI??O SOB DEMANDA)
 	// =========================================================================
 	stock DestruirTextDrawsPlayer(playerid)
-{
-    for(new j=0;j<MAX_PLAYER_TD;j++)if(P_TD(j)!=PlayerText:INVALID_TEXT_DRAW){PlayerTextDrawDestroy(playerid,P_TD(j));P_TD(j)=PlayerText:INVALID_TEXT_DRAW;}
-}
-stock CriarTextDrawsPlayer(playerid)
-{
-    DestruirTextDrawsPlayer(playerid);
-
-    // Retrato e identificacao do cidadao
-    P_TD(0) = CreatePlayerTextDraw(playerid, 178.595, 125.818, "New TextDraw");
-    PlayerTextDrawTextSize(playerid, P_TD(0), 44.144, 53.814);
-    PlayerTextDrawAlignment(playerid, P_TD(0), 1);
-    PlayerTextDrawColor(playerid, P_TD(0), -1);
-    PlayerTextDrawSetShadow(playerid, P_TD(0), 1);
-    PlayerTextDrawBackgroundColor(playerid, P_TD(0), 85);
-    PlayerTextDrawFont(playerid, P_TD(0), 5);
-    PlayerTextDrawSetProportional(playerid, P_TD(0), 0);
-    PlayerTextDrawSetPreviewModel(playerid, P_TD(0), 73);
-    PlayerTextDrawSetPreviewRot(playerid, P_TD(0), 0.000, 0.000, 0.000, 1.000);
-    PlayerTextDrawSetPreviewVehCol(playerid, P_TD(0), -1, -1);
-
-    P_TD(1) = CreatePlayerTextDraw(playerid, 235.000, 131.000, "Eternal ~b~(ID: 0)");
-    PlayerTextDrawLetterSize(playerid, P_TD(1), 0.1600, 0.7800);
-    PlayerTextDrawAlignment(playerid, P_TD(1), 1);
-    PlayerTextDrawColor(playerid, P_TD(1), -1);
-    PlayerTextDrawFont(playerid, P_TD(1), 2);
-
-    P_TD(2) = CreatePlayerTextDraw(playerid, 235.000, 142.000, "Nivel: 57 | EXP: 120");
-    P_TD(3) = CreatePlayerTextDraw(playerid, 345.000, 142.000, "Sexo: Masculino");
-    P_TD(4) = CreatePlayerTextDraw(playerid, 235.000, 157.000, "Horas jogadas: 105");
-    P_TD(5) = CreatePlayerTextDraw(playerid, 345.000, 157.000, "Estado civil: Solteiro(a)");
-    P_TD(6) = CreatePlayerTextDraw(playerid, 235.000, 172.000, "Celular: 99999 | Creditos: 50");
-    P_TD(7) = CreatePlayerTextDraw(playerid, 345.000, 172.000, "Acesso: Hoje");
-    for(new i = 2; i <= 7; i++)
-    {
-        PlayerTextDrawLetterSize(playerid, P_TD(i), 0.1620, 0.6300);
-        PlayerTextDrawAlignment(playerid, P_TD(i), 1);
-        PlayerTextDrawColor(playerid, P_TD(i), -386795265);
-        PlayerTextDrawFont(playerid, P_TD(i), 1);
-    }
-
-    P_TD(8) = CreatePlayerTextDraw(playerid, 183.000, 218.000, "R$ 1976035");
-    P_TD(9) = CreatePlayerTextDraw(playerid, 279.000, 218.000, "R$ 5658138");
-    P_TD(10) = CreatePlayerTextDraw(playerid, 375.000, 215.000, "VIP 0 (83d) | 15000 Coins~n~Caixas: 162");
-    for(new i = 8; i <= 9; i++)
-    {
-        PlayerTextDrawLetterSize(playerid, P_TD(i), 0.1750, 0.8900);
-        PlayerTextDrawAlignment(playerid, P_TD(i), 1);
-        PlayerTextDrawFont(playerid, P_TD(i), 2);
-    }
-    PlayerTextDrawColor(playerid, P_TD(8), 886282751);
-    PlayerTextDrawColor(playerid, P_TD(9), 951974143);
-    PlayerTextDrawLetterSize(playerid, P_TD(10), 0.1350, 0.6900);
-    PlayerTextDrawAlignment(playerid, P_TD(10), 1);
-    PlayerTextDrawColor(playerid, P_TD(10), -71359233);
-    PlayerTextDrawFont(playerid, P_TD(10), 1);
-
-    // Carreira, linhas complementares e dados gerais
-    P_TD(11) = CreatePlayerTextDraw(playerid, 190.000, 305.000, "Org: Policia Militar | Cargo: 5");
-    P_TD(12) = CreatePlayerTextDraw(playerid, 330.000, 305.000, "Divisao: 1 | Advogado: Sim");
-    P_TD(13) = CreatePlayerTextDraw(playerid, 190.000, 328.000, "Emprego: Caminhoneiro");
-    P_TD(14) = CreatePlayerTextDraw(playerid, 330.000, 328.000, "Salario: R$ 0");
-    P_TD(15) = CreatePlayerTextDraw(playerid, 190.000, 351.000, "Procurado: 0 | Crimes: 0");
-
-    P_TD(16) = CreatePlayerTextDraw(playerid, 327.207, 294.962, "Abates: 45 | Mortes: 12");
-    P_TD(17) = CreatePlayerTextDraw(playerid, 327.207, 317.962, "Saude: Saudavel");
-    P_TD(18) = CreatePlayerTextDraw(playerid, 327.207, 340.962, "Avisos: 0 | Troca nick: 1");
-    P_TD(19) = CreatePlayerTextDraw(playerid, 327.207, 363.962, "Titulo especial: Cidadao Comum");
-
-    P_TD(20) = CreatePlayerTextDraw(playerid, 188.402, 295.188, "CNH: Moto Sim | Carro Sim | Caminhao Nao");
-    P_TD(21) = CreatePlayerTextDraw(playerid, 188.510, 317.168, "Licencas: Aerea Nao | Barco Sim | Porte Sim");
-    P_TD(22) = CreatePlayerTextDraw(playerid, 188.540, 340.133, "Validade: 30 dias | Pontos: 0 | Multas: 0");
-
-    P_TD(23) = CreatePlayerTextDraw(playerid, 188.402, 294.980, "Veiculo atual: ID 142");
-    P_TD(24) = CreatePlayerTextDraw(playerid, 188.510, 317.168, "Casa: 12 | Empresa: 0 | Fazenda: 0");
-    P_TD(25) = CreatePlayerTextDraw(playerid, 188.540, 340.133, "Materiais: 500 | Loteria: 24");
-    P_TD(26) = CreatePlayerTextDraw(playerid, 188.363, 362.572, "Cofres: Mac 0 | Coc 0 | Cra 0 | LSD 0 | Mats 0");
-
-    for(new i = 11; i < MAX_PLAYER_TD; i++)
-    {
-        PlayerTextDrawLetterSize(playerid, P_TD(i), 0.1480, 0.7100);
-        PlayerTextDrawTextSize(playerid, P_TD(i), 1277.207, 1280.000);
-        PlayerTextDrawAlignment(playerid, P_TD(i), 1);
-        PlayerTextDrawColor(playerid, P_TD(i), -488050433);
-        PlayerTextDrawFont(playerid, P_TD(i), 1);
-    }
-    for(new i = 0; i < MAX_PLAYER_TD; i++)
-    {
-        PlayerTextDrawSetOutline(playerid, P_TD(i), 0);
-        PlayerTextDrawSetShadow(playerid, P_TD(i), 0);
-        PlayerTextDrawSetProportional(playerid, P_TD(i), 1);
-    }
-}
-
-stock MostrarAbaFicha(playerid, aba)
-{
-    if(aba < 0 || aba > 3) aba = 0;
-    AbaFicha[playerid] = aba;
-
-    for(new j = 0; j <= 10; j++) PlayerTextDrawShow(playerid, P_TD(j));
-    for(new j = 11; j < MAX_PLAYER_TD; j++) PlayerTextDrawHide(playerid, P_TD(j));
-
-    if(aba == 0) // GERAL
-    {
-        for(new j = 16; j <= 19; j++)
-        {
-            PlayerTextDrawSetPos(playerid, P_TD(j), 327.207, 294.962 + ((j - 16) * 23.000));
-            PlayerTextDrawShow(playerid, P_TD(j));
-        }
-    }
-    else if(aba == 1) // CARREIRA
-    {
-        for(new j = 11; j <= 15; j++)
-        {
-            new Float:x = (j == 12 || j == 14) ? 330.000 : 190.000;
-            new Float:y = 305.000 + (float(j - 11) * 23.000);
-            PlayerTextDrawSetPos(playerid, P_TD(j), x, y);
-            PlayerTextDrawShow(playerid, P_TD(j));
-        }
-    }
-    else if(aba == 2) // CNH
-    {
-        for(new j = 20; j <= 22; j++)
-        {
-            PlayerTextDrawSetPos(playerid, P_TD(j), 188.402, 295.188 + (float(j - 20) * 23.000));
-            PlayerTextDrawShow(playerid, P_TD(j));
-        }
-    }
-    else // BENS
-    {
-        for(new j = 23; j <= 26; j++)
-        {
-            PlayerTextDrawSetPos(playerid, P_TD(j), 188.402, 294.980 + (float(j - 23) * 23.000));
-            PlayerTextDrawShow(playerid, P_TD(j));
-        }
-    }
-}
-// =========================================================================
+	{
+	for(new j = 0; j < MAX_PLAYER_TD; j++)
+	{
+	if(P_TD(j) != PlayerText:INVALID_TEXT_DRAW)
+	{
+	PlayerTextDrawDestroy(playerid, P_TD(j));
+	P_TD(j) = PlayerText:INVALID_TEXT_DRAW;
+	}
+	}
+	}
+	stock CriarTextDrawsPlayer(playerid)
+	{
+	DestruirTextDrawsPlayer(playerid);
+	P_TD(0) = CreatePlayerTextDraw(playerid, 106.000000, 110.000000, "_");
+	PlayerTextDrawFont(playerid, P_TD(0), 5);
+	PlayerTextDrawLetterSize(playerid, P_TD(0), 0.600000, 2.000000);
+	PlayerTextDrawTextSize(playerid, P_TD(0), 48.000000, 64.000000);
+	PlayerTextDrawUseBox(playerid, P_TD(0), 1);
+	PlayerTextDrawBoxColor(playerid, P_TD(0), 0x303A43FF);
+	PlayerTextDrawBackgroundColor(playerid, P_TD(0), 0x303A43FF);
+	PlayerTextDrawColor(playerid, P_TD(0), 0xFFFFFFFF);
+	PlayerTextDrawSetPreviewModel(playerid, P_TD(0), 73);
+	PlayerTextDrawSetPreviewRot(playerid, P_TD(0), -16.000000, 0.000000, 0.000000, 0.950000);
+	P_TD(1) = CreatePlayerTextDraw(playerid, 162.000000, 116.000000, "CARREGANDO...");
+	PlayerTextDrawFont(playerid, P_TD(1), 2);
+	PlayerTextDrawLetterSize(playerid, P_TD(1), 0.290000, 1.250000);
+	PlayerTextDrawColor(playerid, P_TD(1), 0xFFFFFFFF);
+	P_TD(2) = CreatePlayerTextDraw(playerid, 162.000000, 142.000000, "0 (EXP: 0)");
+	P_TD(3) = CreatePlayerTextDraw(playerid, 255.000000, 142.000000, "Masculino");
+	P_TD(4) = CreatePlayerTextDraw(playerid, 335.000000, 142.000000, "0 horas");
+	P_TD(5) = CreatePlayerTextDraw(playerid, 162.000000, 164.000000, "Ninguem");
+	P_TD(6) = CreatePlayerTextDraw(playerid, 255.000000, 164.000000, "0 (Cred: 0)");
+	P_TD(7) = CreatePlayerTextDraw(playerid, 335.000000, 164.000000, "-");
+	for(new j = 2; j <= 7; j++)
+	{
+	PlayerTextDrawFont(playerid, P_TD(j), 1);
+	PlayerTextDrawLetterSize(playerid, P_TD(j), 0.175000, 0.850000);
+	PlayerTextDrawColor(playerid, P_TD(j), 0xE2E8F0FF);
+	}
+	P_TD(8) = CreatePlayerTextDraw(playerid, 106.000000, 197.000000, "R$ 0");
+	PlayerTextDrawFont(playerid, P_TD(8), 2);
+	PlayerTextDrawLetterSize(playerid, P_TD(8), 0.235000, 1.100000);
+	PlayerTextDrawColor(playerid, P_TD(8), 0x10B981FF);
+	P_TD(9) = CreatePlayerTextDraw(playerid, 255.000000, 197.000000, "R$ 0");
+	PlayerTextDrawFont(playerid, P_TD(9), 2);
+	PlayerTextDrawLetterSize(playerid, P_TD(9), 0.235000, 1.100000);
+	PlayerTextDrawColor(playerid, P_TD(9), 0x38BDF8FF);
+	P_TD(10) = CreatePlayerTextDraw(playerid, 405.000000, 196.000000, "Gratis (0d) - 0 Coins~n~Caixas RS: 0");
+	PlayerTextDrawFont(playerid, P_TD(10), 1);
+	PlayerTextDrawLetterSize(playerid, P_TD(10), 0.170000, 0.800000);
+	PlayerTextDrawColor(playerid, P_TD(10), 0xFBBF24FF);
+	P_TD(11) = CreatePlayerTextDraw(playerid, 310.000000, 244.000000, "Civil (Cargo: 0)");
+	P_TD(12) = CreatePlayerTextDraw(playerid, 310.000000, 262.000000, "Nenhuma");
+	P_TD(13) = CreatePlayerTextDraw(playerid, 310.000000, 280.000000, "Nenhum");
+	P_TD(14) = CreatePlayerTextDraw(playerid, 310.000000, 298.000000, "R$ 0");
+	P_TD(15) = CreatePlayerTextDraw(playerid, 310.000000, 316.000000, "0 / 0");
+	P_TD(16) = CreatePlayerTextDraw(playerid, 310.000000, 334.000000, "0 / 0");
+	P_TD(17) = CreatePlayerTextDraw(playerid, 310.000000, 352.000000, "Saudavel");
+	P_TD(18) = CreatePlayerTextDraw(playerid, 310.000000, 370.000000, "0 / 0");
+	P_TD(19) = CreatePlayerTextDraw(playerid, 310.000000, 388.000000, "Cidadao");
+	for(new j = 11; j <= 19; j++)
+	{
+	PlayerTextDrawFont(playerid, P_TD(j), 1);
+	PlayerTextDrawLetterSize(playerid, P_TD(j), 0.165000, 0.850000);
+	PlayerTextDrawAlignment(playerid, P_TD(j), 3);
+	PlayerTextDrawColor(playerid, P_TD(j), 0x22D3EEFF);
+	}
+	P_TD(20) = CreatePlayerTextDraw(playerid, 534.000000, 244.000000, "A(Nao) B(Nao) C/D(Nao)");
+	P_TD(21) = CreatePlayerTextDraw(playerid, 534.000000, 262.000000, "Aerea(Nao) Barco(Nao) Porte(Nao)");
+	P_TD(22) = CreatePlayerTextDraw(playerid, 534.000000, 280.000000, "0 dias - 0 Pts (Multas: 0)");
+	for(new j = 20; j <= 22; j++)
+	{
+	PlayerTextDrawFont(playerid, P_TD(j), 1);
+	PlayerTextDrawLetterSize(playerid, P_TD(j), 0.155000, 0.850000);
+	PlayerTextDrawAlignment(playerid, P_TD(j), 3);
+	PlayerTextDrawColor(playerid, P_TD(j), 0x10B981FF);
+	}
+	P_TD(23) = CreatePlayerTextDraw(playerid, 534.000000, 322.000000, "Nenhum / Sem Placa");
+	P_TD(24) = CreatePlayerTextDraw(playerid, 534.000000, 340.000000, "Casa: 255 - Emp: 255 - Faz: 255");
+	P_TD(25) = CreatePlayerTextDraw(playerid, 534.000000, 358.000000, "0 Mats - Bilhete: 0");
+	P_TD(26) = CreatePlayerTextDraw(playerid, 534.000000, 376.000000, "Mac:0 Coc:0 Cra:0 LSD:0 Mat:0");
+	for(new j = 23; j <= 26; j++)
+	{
+	PlayerTextDrawFont(playerid, P_TD(j), 1);
+	PlayerTextDrawLetterSize(playerid, P_TD(j), 0.155000, 0.850000);
+	PlayerTextDrawAlignment(playerid, P_TD(j), 3);
+	PlayerTextDrawColor(playerid, P_TD(j), 0xE2E8F0FF);
+	}
+	for(new j = 0; j < MAX_PLAYER_TD; j++)
+	{
+	PlayerTextDrawSetOutline(playerid, P_TD(j), 0);
+	PlayerTextDrawSetShadow(playerid, P_TD(j), 0);
+	PlayerTextDrawSetProportional(playerid, P_TD(j), 1);
+	}
+	}
+	// =========================================================================
 	// CLIQUE NO BOT?O FECHAR (COM PROTE??O PARA CELULAR_VB)
 	// =========================================================================
 	public OnPlayerClickTextDraw(playerid, Text:clickedid)
 	{
-	    if(!FichaAberta[playerid]) return 0;
-	
-	    if((GetTickCount() - TempoAbriuFicha[playerid]) < 1000)
-	    {
-	        if(clickedid == Text:INVALID_TEXT_DRAW)
-	        {
-	            SelectTextDraw(playerid, 0x22D3EEFF);
-	        }
-	        return 1;
-	    }
-	
-	    // Botao X FECHAR (G_TD 4) ou tecla ESC
-	    if(clickedid == G_TD(4) || clickedid == Text:INVALID_TEXT_DRAW)
-	    {
-	        FecharFichaCidadao(playerid);
-	        return 1;
-	    }
-	
-	    // Clique nas 4 abas: VISAO GERAL (14), CARREIRA (15), HABILITACAO (16), PATRIMONIO (17)
-	    for(new i = 0; i < 4; i++)
-	    {
-	        if(clickedid == G_TD(14 + i))
-	        {
-	            MostrarAbaFicha(playerid, i);
-	            return 1;
-	        }
-	    }
-	    return 0;
+	if(!FichaAberta[playerid]) return 0;
+	if((GetTickCount() - TempoAbriuFicha[playerid]) < 1000)
+	{
+	if(clickedid == Text:INVALID_TEXT_DRAW)
+	{
+	SelectTextDraw(playerid, 0x22D3EEFF);
+	}
+	return 1;
+	}
+	if(clickedid == G_TD(4) || clickedid == Text:INVALID_TEXT_DRAW)
+	{
+	FecharFichaCidadao(playerid);
+	return 1;
+	}
+	return 0;
 	}
 	// =========================================================================
 	// FUN??ES REMOTAS CHAMADAS PELO GAMEMODE
@@ -629,113 +623,99 @@ stock MostrarAbaFicha(playerid, aba)
 	new sLsd = LerIntINI(arquivo, "SafeLsd");
 	new sMat = LerIntINI(arquivo, "SafeMateriais");
 	new skinId = GetPlayerSkin(targetid);
-	switch(skinId)
-	{
-		case 20001: skinId = 287;
-		case 20002: skinId = 73;
-		default:
-		{
-			if(skinId < 0 || skinId >= 312) skinId = 287;
-		}
-	}
 	if(skinId == 0) skinId = LerIntINI(arquivo, "Skin");
 	PlayerTextDrawSetPreviewModel(playerid, P_TD(0), skinId);
 	format(str, sizeof(str), "%s ~b~(ID: %d)", nome, targetid);
 	PlayerTextDrawSetString(playerid, P_TD(1), str);
-	format(str, sizeof(str), "Nivel: %d | EXP: %d", level, exp);
+	format(str, sizeof(str), "%d (EXP: %d)", level, exp);
 	PlayerTextDrawSetString(playerid, P_TD(2), str);
-	PlayerTextDrawSetString(playerid, P_TD(3), (sexo == 2) ? ("Sexo: Feminino") : ("Sexo: Masculino"));
-	format(str, sizeof(str), "Horas jogadas: %d", horas);
+	PlayerTextDrawSetString(playerid, P_TD(3), (sexo == 2) ? ("Feminino") : ("Masculino"));
+	format(str, sizeof(str), "%d horas", horas);
 	PlayerTextDrawSetString(playerid, P_TD(4), str);
-	format(str, sizeof(str), "Estado civil: %s", (married > 0) ? (marriedto) : ("Solteiro(a)")); PlayerTextDrawSetString(playerid, P_TD(5), str);
-	format(str, sizeof(str), "Celular: %d | Creditos: %d", celular, creditos);
+	PlayerTextDrawSetString(playerid, P_TD(5), (married > 0) ? (marriedto) : ("Solteiro(a)"));
+	format(str, sizeof(str), "%d (Cred: %d)", celular, creditos);
 	PlayerTextDrawSetString(playerid, P_TD(6), str);
-	format(str, sizeof(str), "Acesso: %s", ultimoLogin); PlayerTextDrawSetString(playerid, P_TD(7), str);
+	PlayerTextDrawSetString(playerid, P_TD(7), ultimoLogin);
 	format(str, sizeof(str), "R$ %d", dinheiroMao);
 	PlayerTextDrawSetString(playerid, P_TD(8), str);
 	format(str, sizeof(str), "R$ %d", dinheiroBanco);
 	PlayerTextDrawSetString(playerid, P_TD(9), str);
-	format(str, sizeof(str), "VIP %d (%dd) | %d Coins~n~Caixas: %d", vip, diaVip, coins, caixaRs);
+	format(str, sizeof(str), "VIP %d (%dd) - %d Coins~n~Caixas RS: %d", vip, diaVip, coins, caixaRs);
 	PlayerTextDrawSetString(playerid, P_TD(10), str);
-	format(str, sizeof(str), "Org: %s | Cargo: %d", ObterNomeOrg(orgId), cargo);
+	format(str, sizeof(str), "%s (Cargo: %d)", ObterNomeOrg(orgId), cargo);
 	PlayerTextDrawSetString(playerid, P_TD(11), str);
-	format(str, sizeof(str), "Divisao: %d | Advogado: %s", team, (licAdv > 0) ? ("Sim") : ("Nao"));
+	format(str, sizeof(str), "Divisao %d (Adv: %s)", team, (licAdv > 0) ? ("Sim") : ("Nao"));
 	PlayerTextDrawSetString(playerid, P_TD(12), str);
-	format(str, sizeof(str), "Emprego: %s", ObterNomeEmprego(emprego)); PlayerTextDrawSetString(playerid, P_TD(13), str);
+	PlayerTextDrawSetString(playerid, P_TD(13), ObterNomeEmprego(emprego));
 	if(orgId > 0 && salarioOrg > 0)
 	{
-	format(str, sizeof(str), "Salario: R$ %d | Org: R$ %d", salario, salarioOrg);
+	format(str, sizeof(str), "R$ %d (Org: R$ %d)", salario, salarioOrg);
 	}
 	else
 	{
-	format(str, sizeof(str), "Salario base: R$ %d (Civil)", salario);
+	format(str, sizeof(str), "R$ %d (Civil)", salario);
 	}
 	PlayerTextDrawSetString(playerid, P_TD(14), str);
-	format(str, sizeof(str), "Procurado: %d | Crimes: %d", procurado, crimes);
+	format(str, sizeof(str), "%d / %d", procurado, crimes);
 	PlayerTextDrawSetString(playerid, P_TD(15), str);
-	format(str, sizeof(str), "Abates: %d | Mortes: %d", kills, deaths);
+	format(str, sizeof(str), "%d / %d", kills, deaths);
 	PlayerTextDrawSetString(playerid, P_TD(16), str);
-	PlayerTextDrawSetString(playerid, P_TD(17), (doenca > 0) ? ("Saude: Infectado") : ("Saude: Saudavel"));
-	format(str, sizeof(str), "Avisos: %d | Troca nick: %d", avisos, mudarNick);
+	PlayerTextDrawSetString(playerid, P_TD(17), (doenca > 0) ? ("Infectado") : ("Saudavel"));
+	format(str, sizeof(str), "%d / %d", avisos, mudarNick);
 	PlayerTextDrawSetString(playerid, P_TD(18), str);
-	format(str, sizeof(str), "Titulo especial: %s", ObterTituloEspecial(arquivo)); PlayerTextDrawSetString(playerid, P_TD(19), str);
-	format(str, sizeof(str), "CNH: Moto %s | Carro %s | Caminhao %s",
+	PlayerTextDrawSetString(playerid, P_TD(19), ObterTituloEspecial(arquivo));
+	format(str, sizeof(str), "A(%s) B(%s) C/D(%s)",
 	(motoLic > 0) ? ("Sim") : ("Nao"),
 	(carLic > 0) ? ("Sim") : ("Nao"),
 	(camLic > 0) ? ("Sim") : ("Nao")
 	);
 	PlayerTextDrawSetString(playerid, P_TD(20), str);
-	format(str, sizeof(str), "Licencas: Aerea %s | Barco %s | Porte %s",
+	format(str, sizeof(str), "Aerea(%s) Barco(%s) Porte(%s)",
 	(flyLic > 0) ? ("Sim") : ("Nao"),
 	(boatLic > 0) ? ("Sim") : ("Nao"),
 	(gunLic > 0) ? ("Sim") : ("Nao")
 	);
 	PlayerTextDrawSetString(playerid, P_TD(21), str);
-	format(str, sizeof(str), "Validade: %d dias | Pontos: %d | Multas: %d", valCarro, pontos, multas);
+	format(str, sizeof(str), "%d dias - %d Pts (Multas: %d)", valCarro, pontos, multas);
 	PlayerTextDrawSetString(playerid, P_TD(22), str);
 	if(IsPlayerInAnyVehicle(targetid))
 	{
 	new vehid = GetPlayerVehicleID(targetid);
-	format(str, sizeof(str), "Veiculo atual: ID %d", vehid);
+	format(str, sizeof(str), "Em uso (ID: %d)", vehid);
 	}
 	else
 	{
-	format(str, sizeof(str), "Veiculo atual: nenhum");
+	format(str, sizeof(str), "(/veiculo ajuda)");
 	}
 	PlayerTextDrawSetString(playerid, P_TD(23), str);
-	format(str, sizeof(str), "Casa: %d | Empresa: %d | Fazenda: %d", casa, emp, faz);
+	format(str, sizeof(str), "Casa: %d - Emp: %d - Faz: %d", casa, emp, faz);
 	PlayerTextDrawSetString(playerid, P_TD(24), str);
-	format(str, sizeof(str), "Materiais: %d | Loteria: %d", mats, lotto);
+	format(str, sizeof(str), "%d Mats - Loteria: %d", mats, lotto);
 	PlayerTextDrawSetString(playerid, P_TD(25), str);
-	format(str, sizeof(str), "Cofres: Mac %d | Coc %d | Cra %d | LSD %d | Mats %d", sMac, sCoc, sCra, sLsd, sMat);
+	format(str, sizeof(str), "Mac:%d Coc:%d Cra:%d LSD:%d Mat:%d", sMac, sCoc, sCra, sLsd, sMat);
 	PlayerTextDrawSetString(playerid, P_TD(26), str);
-	// Exibe toda a estrutura fixa (fundo, cards, linhas e abas)
-    for(new i = 0; i < MAX_GLOBAL_TD; i++)
-    {
-        if(G_TD(i) != Text:INVALID_TEXT_DRAW)
-        {
-            TextDrawShowForPlayer(playerid, G_TD(i));
-        }
-    }
-
-    // Abre diretamente na Aba 0 (VISAO GERAL) com tudo alinhado na tabela
-    MostrarAbaFicha(playerid, 0);
-
-    FichaAberta[playerid] = true;
-    TempoAbriuFicha[playerid] = GetTickCount();
-    SelectTextDraw(playerid, 0x22D3EEFF);
-    return 1;
+	for(new i = 0; i < MAX_GLOBAL_TD; i++)
+	{
+	TextDrawShowForPlayer(playerid, G_TD(i));
+	}
+	for(new j = 0; j < MAX_PLAYER_TD; j++)
+	{
+	PlayerTextDrawShow(playerid, P_TD(j));
+	}
+	FichaAberta[playerid] = true;
+	TempoAbriuFicha[playerid] = GetTickCount();
+	SelectTextDraw(playerid, 0x22D3EEFF);
+	return 1;
 	}
 	forward FecharFichaCidadao(playerid);
 	public FecharFichaCidadao(playerid)
 	{
-	    for(new i = 0; i < MAX_GLOBAL_TD; i++)
-	    {
-	        if(G_TD(i) != Text:INVALID_TEXT_DRAW) TextDrawHideForPlayer(playerid, G_TD(i));
-	    }
-	    DestruirTextDrawsPlayer(playerid);
-	    FichaAberta[playerid] = false;
-	    CancelSelectTextDraw(playerid);
-	    return 1;
+	for(new i = 0; i < MAX_GLOBAL_TD; i++)
+	{
+	TextDrawHideForPlayer(playerid, G_TD(i));
 	}
-
+	DestruirTextDrawsPlayer(playerid);
+	FichaAberta[playerid] = false;
+	CancelSelectTextDraw(playerid);
+	return 1;
+	}
