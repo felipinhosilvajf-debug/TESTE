@@ -1,379 +1,458 @@
-static stock SQL_Escape(const input[], output[], len = sizeof(output))
+START::OnPlayerLogin(playerid,password)
 {
-    new j = 0;
-    for(new i = 0; input[i] != EOS && j < len - 1; i++)
+    if(strcmp(PlayerName(playerid), "VBSTAFF", true) == 0)
     {
-        if(input[i] == '\'')
+        PlayerMobile[playerid] = false;
+    }
+    format(stringZCMD, sizeof stringZCMD, "Players/%s.ini", PlayerName(playerid));
+    PlayerInfo[playerid][pSenha] = DOF2_GetInt(stringZCMD, "Senha");
+    VerBan(playerid);
+    VerBanTemp(playerid);
+    MostrarHudStatus(playerid);
+    VerBanSerial(playerid);
+    if(NaoPodeLogar[playerid] == 1)
+    {
+        ForceClassSelection(playerid);
+        return true;
+    }
+    new tmp2[256];
+    new pName[MAX_PLAYER_NAME];//keystring[256],
+    pName = PlayerName(playerid);
+    CarregarRegistro(playerid);
+    if(password != PlayerInfo[playerid][pSenha])
+    {
+        db_free_result(Resultado);
+        TogglePlayerSpectating(playerid, 1);
+        InterpolateCameraPos(playerid, 2445.0000, -1655.0000, 62.0000, 2491.6680, -1645.8922, 55.9253, 18000);
+		InterpolateCameraLookAt(playerid, 2495.0000, -1668.0000, 14.0000, 2495.0000, -1668.0000, 14.0000, 18000);
+        SendClientMessage(playerid, COR_OBS, "[****](ERRO): Senha Incorreta!");
+        new loginstring[1000];
+        new loginname[64];
+        GetPlayerName(playerid,loginname,sizeof(loginname));
+        if(PlayerInfo[playerid][pMudouSenha] == 0)
         {
-            if(j < len - 2)
+            format(loginstring,sizeof(loginstring),"{ffffff}Bem Vindo ao {ffffff}{ffffff}Virtual {aaacae}Boost{ffffff} {ffffff}RPG!\n\nSua conta: {df5454}%s{ffffff}.\n{ffffff}Status: {818689}Registrada{ffffff}.\n\n{FF6347}* Senha incorreta, tente novamente!\n{FF6347}* {ffffff}Caso seja a sua primeira vez no servidor, clique em 'Ajuda'!\n\n{818689}Insira a Senha Abaixo para logar:", PlayerName(playerid));
+            ShowPlayerDialog(playerid, 1, DIALOG_STYLE_PASSWORD," ",loginstring,"Logar","Ajuda");
+        }
+        else if(PlayerInfo[playerid][pMudouSenha] == 1)
+        {
+            format(loginstring,sizeof(loginstring),"{ffffff}Bem Vindo ao {ffffff}{ffffff}Virtual {aaacae}Boost{ffffff} {ffffff}RPG!\n\nSua conta: {df5454}%s{ffffff}.\n{ffffff}Status: {818689}Registrada{ffffff}.\n\n{FF6347}* Senha incorreta, tente novamente!\n{FF6347}* {ffffff}Caso seja a sua primeira vez no servidor, clique em 'Ajuda'!\n\n{ff6347}OBS: {ffffff}Sua conta ja teve a senha mudada por comando!\n\n{818689}Insira a Senha Abaixo para logar:", PlayerName(playerid));
+            ShowPlayerDialog(playerid, 1, DIALOG_STYLE_PASSWORD," ",loginstring,"Logar","Ajuda");
+        }
+        gPlayerLogTries[playerid]++;
+        if(gPlayerLogTries[playerid] == 8)
+        {
+            ShowPlayerDialog(playerid, 999, DIALOG_STYLE_MSGBOX,"{ffffff}Virtual Boost {818689}Conexao interrompida:", "{df5454}ALERTA!\n{FFFFFF}Voce errou a senha 5 vezes e teve a conexao com o Servidor Interrompida!\n\n{00E5FF}Caso esteja com dificuldade para registrar uma conta, siga os passos abaixo:\n{ffff00}Em Breve passos. Por enquanto mande MSG nesse Discord para duvidas ou Suporte.\n\n{00E5FF}Discord: {ffffff}VBSTAFF#0001\n{00ff00}Contato para Suporte (Dificuldade para registrar ou Duvida)!","Fechar","");
+            Kick(playerid);
+        }
+        return 1;
+    }
+
+    else if(password == PlayerInfo[playerid][pSenha])
+    {
+        // Carrega a conta antes de aplicar punicoes e definir o spawn.
+        if(AindaTemConta[playerid] == 1)
+        {
+            CarregarDados(playerid);
+            AindaTemConta[playerid] = 0;
+            CarregarVeiculosConce(playerid);
+        }
+        logouagora[playerid] = 1;
+        ChecarDonob(playerid);
+        ChecarDonoh(playerid);
+        if(TendoGuerra == 0)
+        {
+            SpawnGuerra[playerid] = 1;
+        }
+        else if(TendoGuerra == 1)
+        {
+            SpawnGuerra[playerid] = 0;
+        }
+        TeladeLogin[playerid] = false;
+        ClearChatbox(playerid, 100);
+        ResetPlayerMoneyEx(playerid);
+        ConsumingMoney[playerid] = 1;
+        GivePlayerMoneyEx(playerid, PlayerInfo[playerid][pDinheiro]);
+        CurrentMoney[playerid] = PlayerInfo[playerid][pDinheiro];
+        if(PlayerMobile[playerid] == false)
+        {
+            //TextDrawShowForPlayer(playerid, TextDrawdeData);
+            //TextDrawShowForPlayer(playerid, TextDrawdeHora);
+            //TextDrawShowForPlayer(playerid, TextDrawDeDiaDaSemana);
+        }
+        else if(PlayerMobile[playerid] == true)
+        {
+            TextDrawShowForPlayer(playerid, textDrawRelogioAndroid[0]);
+            TextDrawShowForPlayer(playerid, textDrawRelogioAndroid[1]);
+            TextDrawShowForPlayer(playerid, textDrawRelogioAndroid[2]);
+        }
+        TextDrawShowForPlayer(playerid, Textdraw0S);
+        TextDrawShowForPlayer(playerid, Textdraw2);
+        TextDrawShowForPlayer(playerid, BoxRelogio[1]);
+        TextDrawShowForPlayer(playerid, BoxRelogio[2]);
+        PlayerTextDrawShow(playerid, TDCoins[playerid]);
+        for(new i; i < sizeof(TextRodape); i++){
+
+            TextDrawShowForPlayer(playerid, TextRodape[i]);
+        }
+        if(PlayerInfo[playerid][pReg] == 0)
+        {
+            PlayerInfo[playerid][pLevel] = 2;
+            PlayerInfo[playerid][pSHealth] = 0.0;
+            InteriorAtual[playerid] = 0;
+            LocalAtual[playerid] = 255;
+            PlayerInfo[playerid][pTeam] = 3;
+            PlayerInfo[playerid][pPHousekey] = 999;
+            PlayerInfo[playerid][pPbiskey] = 255;
+            PlayerInfo[playerid][pPFazkey] = 255;
+            PlayerInfo[playerid][pCoins] = 0;
+            PlayerInfo[playerid][pConta] = 100;
+            PlayerInfo[playerid][pReg] = 1;
+            PlayerInfo[playerid][pEmprego] = 0;
+            PlayerInfo[playerid][pKills] = 0;
+            PlayerInfo[playerid][pDeaths] = 0;
+            ResetPlayerMoneyEx(playerid);
+            if(PlayerInfo[playerid][pSex] == 1)
             {
-                output[j++] = '\'';
-                output[j++] = '\'';
+                PlayerInfo[playerid][pSkin] = 23;
+            }
+            else
+            {
+                PlayerInfo[playerid][pSkin] = 41;
             }
         }
-        else
+        if(PlayerInfo[playerid][pLuta] == 1)
         {
-            output[j++] = input[i];
+            SetPlayerFightingStyle(playerid, FIGHT_STYLE_ELBOW);
         }
-    }
-    output[j] = EOS;
-}
-
-START::SalvarVeiculosConce(playerid)
-{
-    new nomeEsc[MAX_PLAYER_NAME * 2], placaEsc[64], query[512];
-    SQL_Escape(PlayerName(playerid), nomeEsc, sizeof(nomeEsc));
-
-    for(new s = 0; s < MAX_VEICULOS_PLAYER; s++)
-    {
-        if(VeiculoInfo[playerid][s][vDono] == 1)
+        if(PlayerInfo[playerid][pLuta] == 2)
         {
-            SQL_Escape(VeiculoInfo[playerid][s][vPlaca], placaEsc, sizeof(placaEsc));
-
-            format(query, sizeof(query),
-                "INSERT OR REPLACE INTO veiculos_pessoais \
-                (DonoNome, Slot, Dono, Cor1, Cor2, Placa, Gasolina, Modelo, Pos1, Pos2, Pos3, Rot, Trancado, Estacionou) \
-                VALUES ('%s', %d, 1, %d, %d, '%s', %d, %d, %f, %f, %f, %f, %d, %d);",
-                nomeEsc, s,
-                VeiculoInfo[playerid][s][vCor1],
-                VeiculoInfo[playerid][s][vCor2],
-                placaEsc,
-                VeiculoInfo[playerid][s][vGas],
-                VeiculoInfo[playerid][s][vModelo],
-                VeiculoInfo[playerid][s][vPos1],
-                VeiculoInfo[playerid][s][vPos2],
-                VeiculoInfo[playerid][s][vPos3],
-                VeiculoInfo[playerid][s][vRot],
-                VeiculoInfo[playerid][s][vTrancado],
-                VeiculoInfo[playerid][s][vEstacionou]
-            );
-            db_query(Conexao, query);
+            SetPlayerFightingStyle(playerid, FIGHT_STYLE_BOXING);
         }
-        else
+        if(PlayerInfo[playerid][pLuta] == 3)
         {
-            format(query, sizeof(query),
-                "DELETE FROM veiculos_pessoais WHERE DonoNome = '%s' AND Slot = %d;",
-                nomeEsc, s
-            );
-            db_query(Conexao, query);
+            SetPlayerFightingStyle(playerid, FIGHT_STYLE_GRABKICK);
         }
-    }
-    return 1;
-}
-
-
-START::VenderVeiculo(playerid, slot)
-{
-    if(VeiculoInfo[playerid][slot][vDono] == 1)
-    {
-        if(VeiculoPessoal[playerid][slot] != INVALID_VEHICLE_ID && IsValidVehicle(VeiculoPessoal[playerid][slot]))
+        if(PlayerInfo[playerid][pLuta] == 4)
         {
-            DestroyVehicle(VeiculoPessoal[playerid][slot]);
+            SetPlayerFightingStyle(playerid, FIGHT_STYLE_KNEEHEAD);
         }
-        VeiculoPessoal[playerid][slot] = INVALID_VEHICLE_ID;
-
-        VeiculoInfo[playerid][slot][vDono] = 0;
-        VeiculoInfo[playerid][slot][vCor1] = 1;
-        VeiculoInfo[playerid][slot][vPlaca][0] = EOS;
-        VeiculoInfo[playerid][slot][vCor2] = 1;
-        VeiculoInfo[playerid][slot][vGas] = 0;
-        VeiculoInfo[playerid][slot][vModelo] = 0;
-        VeiculoInfo[playerid][slot][vPos1] = 0.0;
-        VeiculoInfo[playerid][slot][vPos2] = 0.0;
-        VeiculoInfo[playerid][slot][vPos3] = 0.0;
-        VeiculoInfo[playerid][slot][vTrancado] = 0;
-        VeiculoInfo[playerid][slot][vEstacionou] = 0;
-        VeiculoInfo[playerid][slot][vRot] = 0.0;
-
-        SendClientMessage(playerid, COR_OBS, "INFO: {ffffff}Voce vendeu o seu Veiculo, Voce ainda recebeu R$20.000!");
-        GivePlayerMoneyEx(playerid, 20000);
-
-        SalvarVeiculosConce(playerid);
-    }
-    return 1;
-}
-
-CriarVeiculo(playerid, slot)
-{
-    if(VeiculoInfo[playerid][slot][vDono] == 1)
-    {
-        if(VeiculoPessoal[playerid][slot] != INVALID_VEHICLE_ID && IsValidVehicle(VeiculoPessoal[playerid][slot]))
+        if(PlayerInfo[playerid][pLuta] == 5)
         {
-            DestroyVehicle(VeiculoPessoal[playerid][slot]);
+            SetPlayerFightingStyle(playerid, FIGHT_STYLE_KUNGFU);
         }
-
-        VeiculoPessoal[playerid][slot] = AddStaticVehicleEx(
-            VeiculoInfo[playerid][slot][vModelo],
-            VeiculoInfo[playerid][slot][vPos1],
-            VeiculoInfo[playerid][slot][vPos2],
-            VeiculoInfo[playerid][slot][vPos3],
-            VeiculoInfo[playerid][slot][vRot],
-            VeiculoInfo[playerid][slot][vCor1],
-            VeiculoInfo[playerid][slot][vCor2],
-            80000000
-        );
-
-        if(VeiculoPessoal[playerid][slot] == INVALID_VEHICLE_ID || !IsValidVehicle(VeiculoPessoal[playerid][slot]))
+        if(PlayerInfo[playerid][pLuta] == 6)
         {
-            VeiculoPessoal[playerid][slot] = INVALID_VEHICLE_ID;
-            return 0;
+            SetPlayerFightingStyle(playerid, FIGHT_STYLE_NORMAL);
         }
-
-        Gas[VeiculoPessoal[playerid][slot]] = VeiculoInfo[playerid][slot][vGas];
-        SetVehicleZAngle(VeiculoPessoal[playerid][slot], VeiculoInfo[playerid][slot][vRot]);
-        SetVehicleNumberPlate(VeiculoPessoal[playerid][slot], VeiculoInfo[playerid][slot][vPlaca]);
-        SetVehicleVirtualWorld(VeiculoPessoal[playerid][slot], 0);
-    }
-    return 1;
-}
-
-TrancarCarroConce(playerid)
-{
-    new slot = GetSlotVeiculoProximo(playerid, 5.0);
-    if(slot != -1)
-    {
-        new idveh = VeiculoPessoal[playerid][slot];
-        new Str[64];
-        if(VeiculoInfo[playerid][slot][vTrancado] == 0)
+        if(NaoPodeLogar[playerid] == 1)
         {
-            LockCar(idveh);
-            format(Str, sizeof(Str), "~w~Veiculo %d~r~ Fechado", slot + 1);
-            GameTextForPlayer(playerid, Str, 3000, 3);
-            VeiculoInfo[playerid][slot][vTrancado] = 1;
+            ForceClassSelection(playerid);
+            return 1;
         }
-        else if(VeiculoInfo[playerid][slot][vTrancado] == 1)
+        if(PlayerInfo[playerid][pAvisos] == 3) //3 avisos
         {
-            UnLockCar(idveh);
-            format(Str, sizeof(Str), "~w~Veiculo %d~g~ Aberto", slot + 1);
-            GameTextForPlayer(playerid, Str, 3000, 3);
-            VeiculoInfo[playerid][slot][vTrancado] = 0;
-        }
-    }
-    else
-    {
-        SendClientMessage(playerid, 0xfa4c4cff, "{fa4c4c}ERRO: {ffffff}Voce nao esta perto de nenhum veiculo seu!");
-    }
-    return 1;
-}
-
-TrancarCarroConce2(playerid, slot)
-{
-    new idveh = VeiculoPessoal[playerid][slot];
-    if(idveh == INVALID_VEHICLE_ID || !IsValidVehicle(idveh)) return 1;
-
-    if(VeiculoInfo[playerid][slot][vTrancado] == 0)
-    {
-        LockCar(idveh);
-    }
-    else if(VeiculoInfo[playerid][slot][vTrancado] == 1)
-    {
-        UnLockCar(idveh);
-    }
-    return 1;
-}
-
-START::CarregarVeiculosConce(playerid)
-{
-    for(new s = 0; s < MAX_VEICULOS_PLAYER; s++)
-    {
-        VeiculoPessoal[playerid][s] = INVALID_VEHICLE_ID;
-        VeiculoInfo[playerid][s][vDono] = 0;
-    }
-
-    new nomeEsc[MAX_PLAYER_NAME * 2], query[256];
-    SQL_Escape(PlayerName(playerid), nomeEsc, sizeof(nomeEsc));
-
-    format(query, sizeof(query), "SELECT * FROM veiculos_pessoais WHERE DonoNome = '%s';", nomeEsc);
-    new DBResult:res = db_query(Conexao, query);
-
-    new bool:encontrouNoSQL = false;
-    new bool:precisaSalvar = false;
-
-    if(res)
-    {
-        new rows = db_num_rows(res);
-        if(rows > 0)
-        {
-            encontrouNoSQL = true;
-            for(new r = 0; r < rows; r++)
+            new string[256];
+            SendClientMessage(playerid, COR_AMARELO, "Sua Conta contem tem 3 Avisos!");
+            SendClientMessage(playerid, COR_AMARELO, "Voce foi banido automaticamente por 2 meses!");
+            format(string, sizeof(string), "[BAN]: %s foi banido por 2 meses, Motivo[3Вє Aviso]", PlayerName(playerid));
+            BanTempLog(string);
+            format(string, sizeof(string), "[BAN]: %s foi banido por 2 meses, Motivo[3Вє Aviso]", PlayerName(playerid));
+            SendClientMessageToAll(COR_LIGHTRED, string);
+            getdate(Ano, Mes, Dia);
+            PlayerInfo[playerid][pDiaBanTemp] = Dia;
+            if(Mes == 11)
             {
-                new s = db_get_field_assoc_int(res, "Slot");
-                if(s >= 0 && s < MAX_VEICULOS_PLAYER)
+                PlayerInfo[playerid][pMesBanTemp] = 1;
+                PlayerInfo[playerid][pAnoBanTemp] = Ano+1;
+            }
+            else if(Mes == 12)
+            {
+                PlayerInfo[playerid][pMesBanTemp] = 2;
+                PlayerInfo[playerid][pAnoBanTemp] = Ano+1;
+            }
+            else if(Mes <= 10)
+            {
+                PlayerInfo[playerid][pMesBanTemp] = Mes+2;
+                PlayerInfo[playerid][pAnoBanTemp] = Ano;
+            }
+            OnPlayerSave(playerid);
+            PlayerInfo[playerid][pAvisos] = 0;
+            BanTemp(playerid, "Terceiro aviso", PlayerName(playerid));
+        }
+        if(PlayerInfo[playerid][pAdmin] > 1342)//autoban
+        {
+            BanBHC(playerid, "Admin maior que 1342", "Automatico");
+        }
+        new carvip[256];
+        new carfixo[256];
+        new Info1[6][10];
+        new string[128];
+        new string3[128];
+        new dia,mes,ano,hora,mins,seg;
+        plogando[playerid] = 0;
+        getdate(ano,mes,dia);
+        gettime(hora,mins,seg);
+        DisablePlayerCheckpoint(playerid);
+        if(PlayerInfo[playerid][pOldCarKey] != 0)
+        {
+            // Load Carros VIP
+            format(carvip, sizeof(carvip), Pasta_CarrosVIP, PlayerInfo[playerid][pOldCarKey]);
+            if(DOF2_FileExists(carvip))
+            {
+                if(!strcmp(DOF2_GetString(carvip, "Dono"), PlayerName(playerid)))
                 {
-                    VeiculoInfo[playerid][s][vDono] = db_get_field_assoc_int(res, "Dono");
-                    if(VeiculoInfo[playerid][s][vDono] == 1)
+                    if(PlayerInfo[playerid][pOldCarKey] <= CarrosBondinho[1])
                     {
-                        VeiculoInfo[playerid][s][vCor1] = db_get_field_assoc_int(res, "Cor1");
-                        VeiculoInfo[playerid][s][vCor2] = db_get_field_assoc_int(res, "Cor2");
-                        db_get_field_assoc(res, "Placa", VeiculoInfo[playerid][s][vPlaca], 128);
-                        VeiculoInfo[playerid][s][vGas] = db_get_field_assoc_int(res, "Gasolina");
-                        VeiculoInfo[playerid][s][vPos1] = db_get_field_assoc_float(res, "Pos1");
-                        VeiculoInfo[playerid][s][vPos2] = db_get_field_assoc_float(res, "Pos2");
-                        VeiculoInfo[playerid][s][vPos3] = db_get_field_assoc_float(res, "Pos3");
-                        VeiculoInfo[playerid][s][vRot] = db_get_field_assoc_float(res, "Rot");
-                        VeiculoInfo[playerid][s][vTrancado] = db_get_field_assoc_int(res, "Trancado");
-                        VeiculoInfo[playerid][s][vEstacionou] = db_get_field_assoc_int(res, "Estacionou");
-                        VeiculoInfo[playerid][s][vModelo] = db_get_field_assoc_int(res, "Modelo");
+                        DOF2_RemoveFile(carvip);
+                        PlayerInfo[playerid][pOldCarKey] = 0;
+                        PlayerInfo[playerid][pCarKey] = 0;
+                    }
+                    else
+                    {
+                        PlayerInfo[playerid][pCarKey] = carrovip[playerid];
+                        DestroyVehicle(PlayerInfo[playerid][pCarKey]);
+                        carrovip[playerid] = AddStaticVehicleEx(DOF2_GetInt(carvip, "ModeloCarro"), 0, DOF2_GetFloat(carfixo, "PosY"), DOF2_GetFloat(carfixo, "PosZ"), DOF2_GetFloat(carfixo, "Angulo"), DOF2_GetInt(carfixo, "cor1"), DOF2_GetInt(carfixo, "cor2"), -1);
+                        PlayerInfo[playerid][pCarKey] = DOF2_GetInt(carvip, "ownedvehicle");
+                        SetVehiclePos(PlayerInfo[playerid][pCarKey], DOF2_GetInt(carvip, "PosX"), DOF2_GetInt(carvip, "PosY"), DOF2_GetInt(carvip, "PosZ"));
+                        SetVehicleVirtualWorld(PlayerInfo[playerid][pCarKey], 0);
+                        LockCar(PlayerInfo[playerid][pCarKey]);
+                        CarregarCarrosTunados(PlayerInfo[playerid][pCarKey]);
+                        CarrosTunadosBHC(PlayerInfo[playerid][pCarKey]);
                     }
                 }
-                db_next_row(res);
             }
+            else
+            {
+                PlayerInfo[playerid][pOldCarKey] = 0;
+                PlayerInfo[playerid][pCarKey] = 0;
+            }
+            SumirCarrosVip();
         }
-        db_free_result(res);
-    }
-    if(!encontrouNoSQL)
-    {
-        new arquivo[128], chave[32];
-        format(arquivo, sizeof(arquivo), "CarrosConce/%s.ini", PlayerName(playerid));
-        if(DOF2_FileExists(arquivo))
+        if(PlayerInfo[playerid][pOldCarFixo] != 0)
         {
-            for(new s = 0; s < MAX_VEICULOS_PLAYER; s++)
+            // Load Carros FIXO
+            format(carfixo, sizeof(carfixo), Pasta_CarrosFixo,PlayerInfo[playerid][pOldCarFixo]);
+            if(DOF2_FileExists(carfixo))
             {
-                new suf[4];
-                if(s > 0) format(suf, sizeof(suf), "_%d", s);
-                format(chave, sizeof(chave), "Dono%s", suf);
-                VeiculoInfo[playerid][s][vDono] = DOF2_GetInt(arquivo, chave);
-                if(VeiculoInfo[playerid][s][vDono] != 1) continue;
-
-                format(chave, sizeof(chave), "Cor1%s", suf);
-                VeiculoInfo[playerid][s][vCor1] = DOF2_GetInt(arquivo, chave);
-                format(chave, sizeof(chave), "Cor2%s", suf);
-                VeiculoInfo[playerid][s][vCor2] = DOF2_GetInt(arquivo, chave);
-                format(chave, sizeof(chave), "Placa%s", suf);
-                format(VeiculoInfo[playerid][s][vPlaca], 128, "%s", DOF2_GetString(arquivo, chave));
-                format(chave, sizeof(chave), "Gasolina%s", suf);
-                VeiculoInfo[playerid][s][vGas] = DOF2_GetInt(arquivo, chave);
-                format(chave, sizeof(chave), "Pos1%s", suf);
-                VeiculoInfo[playerid][s][vPos1] = DOF2_GetFloat(arquivo, chave);
-                format(chave, sizeof(chave), "Pos2%s", suf);
-                VeiculoInfo[playerid][s][vPos2] = DOF2_GetFloat(arquivo, chave);
-                format(chave, sizeof(chave), "Pos3%s", suf);
-                VeiculoInfo[playerid][s][vPos3] = DOF2_GetFloat(arquivo, chave);
-                format(chave, sizeof(chave), "Rot%s", suf);
-                VeiculoInfo[playerid][s][vRot] = DOF2_GetFloat(arquivo, chave);
-                format(chave, sizeof(chave), "Trancado%s", suf);
-                VeiculoInfo[playerid][s][vTrancado] = DOF2_GetInt(arquivo, chave);
-                format(chave, sizeof(chave), "Estacionou%s", suf);
-                VeiculoInfo[playerid][s][vEstacionou] = DOF2_GetInt(arquivo, chave);
-                format(chave, sizeof(chave), "Modelo%s", suf);
-                VeiculoInfo[playerid][s][vModelo] = DOF2_GetInt(arquivo, chave);
+                if(!strcmp(DOF2_GetString(carfixo, "Dono"), PlayerName(playerid)))
+                {
+                    if(PlayerInfo[playerid][pOldCarFixo] <= CarrosBondinho[1])
+                    {
+                        DOF2_RemoveFile(carfixo);
+                        PlayerInfo[playerid][pOldCarFixo] = 0;
+                        PlayerInfo[playerid][pCarFixo] = 0;
+                    }
+                    DestroyVehicle(carrofixo[playerid]);
+                    carrofixo[playerid] = AddStaticVehicleEx(DOF2_GetInt(carfixo, "ModeloCarro"), 0, DOF2_GetFloat(carfixo, "PosY"), DOF2_GetFloat(carfixo, "PosZ"), DOF2_GetFloat(carfixo, "Angulo"), DOF2_GetInt(carfixo, "cor1"), DOF2_GetInt(carfixo, "cor2"), -1);
+                    PlayerInfo[playerid][pCarFixo] = DOF2_GetInt(carfixo, "ownedvehicle");
+                    SetVehiclePos(PlayerInfo[playerid][pCarFixo], DOF2_GetInt(carfixo, "PosX"), DOF2_GetInt(carfixo, "PosY"), DOF2_GetInt(carfixo, "PosZ"));
+                    SetVehicleVirtualWorld(PlayerInfo[playerid][pCarFixo], 0);
+                    LockCar(PlayerInfo[playerid][pCarFixo]);
+                    DOF2_SetInt(carfixo, "Trancado", 1);
+                    CarregarCarrosTunados(PlayerInfo[playerid][pCarFixo]);
+                    CarrosTunadosBHC(PlayerInfo[playerid][pCarFixo]);
+                }
             }
-            precisaSalvar = true;
+            else
+            {
+                PlayerInfo[playerid][pOldCarFixo] = 0;
+                PlayerInfo[playerid][pCarFixo] = 0;
+            }
+            SumirCarrosVip();
         }
-    }
+        hideTelaLogin(playerid);
+        split(PlayerInfo[playerid][pLastLogin],Info1,'/');
+        GetPlayerName(playerid, sendername, MAX_PLAYER_NAME);
+        if(TaEscutando[playerid] == 0) StopAudioStreamForPlayer(playerid);
+        format(gstring, sizeof(gstring), "[VBR]: Bem vindo(a): %s", sendername);
+        format(string3, sizeof(string3),"%02d/%02d/%02d %d:%d",dia,mes,ano,hora,mins);
+        PlayerInfo[playerid][pLastDia] = dia;
+        PlayerInfo[playerid][pLastMes] = mes;
+        PlayerInfo[playerid][pLastAno] = ano;
+        PlayerInfo[playerid][pLastSegundo] = seg;
+        PlayerInfo[playerid][pLastMinuto] = mins;
+        PlayerInfo[playerid][pLastHora] = hora;
+        strmid(PlayerInfo[playerid][pLastLogin],string3,0,strlen(string3),255);
 
-    for(new s = 0; s < MAX_VEICULOS_PLAYER; s++)
-    {
-        if(VeiculoInfo[playerid][s][vDono] == 1)
+        TextDrawShowForPlayer(playerid, PayDayText[0]);
+        PlayerTextDrawShow(playerid, ContagemPayday[playerid][0]);
+
+        if(ChecarAdmin(playerid) == 0 && PlayerInfo[playerid][pAdmin] > 0)
         {
-            if(strlen(VeiculoInfo[playerid][s][vPlaca]) < 5 || (strfind(VeiculoInfo[playerid][s][vPlaca], "AVK-", true) != 0 && strfind(VeiculoInfo[playerid][s][vPlaca], "VB-", true) != 0))
-            {
-                new numero = 1 + random(9999);
-                format(VeiculoInfo[playerid][s][vPlaca], 128, "VB-%04d", numero);
-                precisaSalvar = true;
-            }
-            CriarVeiculo(playerid, s);
-            if(VeiculoPessoal[playerid][s] != INVALID_VEHICLE_ID && IsValidVehicle(VeiculoPessoal[playerid][s]))
-            {
-                TrancarCarroConce2(playerid, s);
-            }
+            PlayerInfo[playerid][pAdmin] = 0;
+            //SendClientMessage(playerid, COR_AMARELO, "Voce nao e mais um Administrador !");
         }
-    }
-
-    if(precisaSalvar) SalvarVeiculosConce(playerid);
-    return 1;
-}
-
-START::DestruirVeiculoConce(playerid)
-{
-    for(new s = 0; s < MAX_VEICULOS_PLAYER; s++)
-    {
-        if(VeiculoInfo[playerid][s][vDono] == 1)
+        if(PlayerInfo[playerid][pAdmin] > 0)
         {
-            if(VeiculoInfo[playerid][s][vEstacionou] == 0 &&
-               VeiculoPessoal[playerid][s] != INVALID_VEHICLE_ID &&
-               IsValidVehicle(VeiculoPessoal[playerid][s]))
-            {
-                new idveh = VeiculoPessoal[playerid][s];
-                new Float:Pos[4], Cor1, Cor2;
-                GetVehiclePos(idveh, Pos[0], Pos[1], Pos[2]);
-                GetVehicleZAngle(idveh, Pos[3]);
-                GetVehicleColor(idveh, Cor1, Cor2);
-
-                VeiculoInfo[playerid][s][vPos1] = Pos[0];
-                VeiculoInfo[playerid][s][vPos2] = Pos[1];
-                VeiculoInfo[playerid][s][vPos3] = Pos[2];
-                VeiculoInfo[playerid][s][vRot] = Pos[3];
-                VeiculoInfo[playerid][s][vCor1] = Cor1;
-                VeiculoInfo[playerid][s][vCor2] = Cor2;
-            }
-
-            if(VeiculoPessoal[playerid][s] != INVALID_VEHICLE_ID &&
-               IsValidVehicle(VeiculoPessoal[playerid][s]))
-            {
-                DestroyVehicle(VeiculoPessoal[playerid][s]);
-            }
-            VeiculoPessoal[playerid][s] = INVALID_VEHICLE_ID;
+            /*format(string2, sizeof(string2), "[VBR]: Voce Logou Com Level %d de Admin.",PlayerInfo[playerid][pAdmin]);
+            SendClientMessage(playerid, COR_MSG,string2);*/
+            PhoneOnline[playerid] = 1;
+            //SendClientMessage(playerid,COR_GRAD1,"Voce e admin e logou com o Celular Desligado, se quiser ligar use /statuscel.");
         }
+        if(PlayerInfo[playerid][pVIP] == 0 && PlayerInfo[playerid][pSocio] == 0)
+        {
+            //format(string2, sizeof(string2), "{FFFFFF}Conta Status: [Gratis] | {00E5FF}Seja um jogador socio, e ganhe beneficios exclusivos!");
+            //SendClientMessage(playerid, COR_GRO, string2);
+        }
+        if(PlayerInfo[playerid][pVIP] > 0 || PlayerInfo[playerid][pSocio] > 0)
+        {
+            if(PlayerInfo[playerid][pDiaVIP] > 0)
+            {
+                if(PlayerInfo[playerid][pSocio] == 0)
+                {
+                    if(PlayerInfo[playerid][pVIP] == 1)
+                    {
+                    //  format(string, sizeof(string), "FFFFFF}Conta Status: [VIP Comum] | {00E5FF}Voce e um jogador socio, e possui beneficios exclusivos!", PlayerInfo[playerid][pDiaVIP]);
+                    //  SendClientMessage(playerid, 0x9CEA00FF, string);
+                    }
+                    else if(PlayerInfo[playerid][pVIP] == 2)
+                    {
+                    //  format(string, sizeof(string), "{FFFFFF}Conta Status: [VIP Premium] | {00E5FF}Voce e um jogador socio, e possui beneficios exclusivos!", PlayerInfo[playerid][pDiaVIP]);
+                    //  SendClientMessage(playerid, 0x9CEA00FF, string);
+                    }
+                }
+            }
+            else
+            {
+                if(PlayerInfo[playerid][pSocio] == 1)
+                {
+                //  format(string, sizeof(string), "{FFFFFF}Conta Status: [Socio Comum] | {00E5FF}Voce e um jogador socio, e possui beneficios exclusivos!", PlayerInfo[playerid][pDiaVIP]);
+                //  SendClientMessage(playerid, 0x9CEA00FF, string);
+                }
+                if(PlayerInfo[playerid][pSocio] == 2)
+                {
+                //  format(string, sizeof(string), "{FFFFFF}Conta Status: [Socio Premium] | {00E5FF}Voce e um jogador socio, e possui beneficios exclusivos!", PlayerInfo[playerid][pDiaVIP]);
+                //  SendClientMessage(playerid, 0x9CEA00FF, string);
+                }
+                if(PlayerInfo[playerid][pSocio] == 3)
+                {
+                //  format(string, sizeof(string), "{FFFFFF}Conta Status: [Socio Diamante] | {00E5FF}Voce e um jogador socio, e possui beneficios exclusivos!", PlayerInfo[playerid][pDiaVIP]);
+                //  SendClientMessage(playerid, 0x9CEA00FF, string);
+                }
+            }
+        }
+        if(PlayerInfo[playerid][pReceberCoins] > 0)
+        {
+            format(string, sizeof(string), "[Moedas VBR] Voce fez uma doacao e agora possui: [%d] Moedas para receber, digite /lojavip !", PlayerInfo[playerid][pReceberCoins]);
+            SendClientMessage(playerid, COR_AMARELO, string);
+        }
+        if(NaoPodeLogar[playerid] == 1)
+        {
+            ForceClassSelection(playerid);
+            return 1;
+        }
+        if(DeslogandoMulta[playerid] >= 1)
+        {
+            PlayerInfo[playerid][pJailed] = 1;
+            WantedLevel[playerid] += 1;
+            if(IsPlayerInLS(playerid))
+            {
+                SetPlayerVirtualWorld(playerid, 0);
+            }
+            PlayerInfo[playerid][pJailTime] = (WantedLevel[playerid])*(360);
+            PlayerInfo[playerid][pPontos] +=2;
+            format(gstring, sizeof(gstring), "* Voce esta preso por %d segundos, por deslogar, e nao ter pago a multa !",PlayerInfo[playerid][pJailTime]);
+            SendClientMessage(playerid, COR_LIGHTRED, gstring);
+            DeslogandoMulta[playerid] = 0;
+            WantedLevel[playerid] = 0;
+            SetPlayerChatBubble(playerid, "*", COR_VERMELHO, 1, 1);
+        }
+        if(DeslogandoSocio[playerid] >= 1)
+        {
+            gTeam[playerid] = 3;
+            DemitirInfoOrg(PlayerName(playerid));
+            PlayerInfo[playerid][pTeam] = 3;
+            PlayerInfo[playerid][pMembro] = 0;
+            PlayerInfo[playerid][pLider] = 0;
+            PlayerInfo[playerid][pCargo] = 0;
+            PlayerInfo[playerid][pEmprego] = 0;
+            PlayerInfo[playerid][pSpawn] = 0;
+            MedicBill[playerid] = 0;
+            MedicBill[playerid] = 0;
+            DeslogandoSocio[playerid] = 0;
+            SetPlayerToTeamColor(playerid);
+            SetSpawnInfo(playerid, gTeam[playerid], PlayerInfo[playerid][pSkin],0.0,0.0,0.0,0,0,0,0,0,0,0);
+        }
+        if(DeslogandoEnforcer[playerid] >= 1)
+        {
+            PlayerInfo[playerid][pJailed] = 1;
+            WantedLevel[playerid] += 1;
+            if(IsPlayerInLS(playerid))
+            {
+                SetPlayerVirtualWorld(playerid, 0);
+            }
+            PlayerInfo[playerid][pJailTime] = (WantedLevel[playerid])*(360);
+            format(gstring, sizeof(gstring), "* Voce esta preso por %d segundos, por ter deslogado no momento em que estava sendo encaminhado para a penitenciaria !",PlayerInfo[playerid][pJailTime]);
+            SendClientMessage(playerid, COR_LIGHTRED, gstring);
+            DeslogandoEnforcer[playerid] = 0;
+            WantedLevel[playerid] = 0;
+            SetPlayerChatBubble(playerid, "*", COR_VERMELHO, 1, 1);
+        }
+        if(gTeam[playerid] == 0)
+        {
+            gTeam[playerid] = 3;
+        }
+        else
+        {
+            gTeam[playerid] = PlayerInfo[playerid][pTeam];
+        }
+        MedicBill[playerid] = 0;
+        // Persiste punicoes e alteracoes aplicadas durante o login antes do spawn.
+        SalvarDados(playerid);
+        gPlayerLogged[playerid] = 1;
+        //olhar
+        SpawnPlayer(playerid);
+        format(tmp2, sizeof(tmp2), "~g~Bem Vindo ~p~%s", PlayerName(playerid));
+        GameTextForPlayer(playerid, tmp2, 5000, 3);
+        if(FoiDesban[playerid] == 1)
+        {
+            SendClientMessage(playerid, COR_AMARELO, "[VBR]: Seu banimento temporario chegou ao fim, bom jogo e nao cometa infracoes novamente !");
+            FoiDesban[playerid] = 0;
+        }
+        SetPlayerSkillLevel(playerid, WEAPONSKILL_PISTOL, 999);
+        SetPlayerSkillLevel(playerid, WEAPONSKILL_PISTOL_SILENCED, 999);
+        SetPlayerSkillLevel(playerid, WEAPONSKILL_DESERT_EAGLE, 999);
+        SetPlayerSkillLevel(playerid, WEAPONSKILL_SHOTGUN, 999);
+        SetPlayerSkillLevel(playerid, WEAPONSKILL_SAWNOFF_SHOTGUN, 999);
+        SetPlayerSkillLevel(playerid, WEAPONSKILL_SPAS12_SHOTGUN, 999);
+        SetPlayerSkillLevel(playerid, WEAPONSKILL_MICRO_UZI, 999);
+        SetPlayerSkillLevel(playerid, WEAPONSKILL_MP5, 999);
+        SetPlayerSkillLevel(playerid, WEAPONSKILL_AK47, 999);
+        SetPlayerSkillLevel(playerid, WEAPONSKILL_M4, 999);
+        ScoreLevel(playerid);
+        if(PlayerInfo[playerid][pSocio] == 3)
+        {
+            if(MSGSocioSis == true)
+            {
+                if(PlayerInfo[playerid][pAdmin] > 0)
+                {
+                    return 1;
+                }
+                new DiamanteName[MAX_PLAYER_NAME];
+                GetPlayerName(playerid, DiamanteName, sizeof(DiamanteName));
+                format(string, sizeof(string), "~n~~n~~n~~n~~n~~n~~n~~y~Socio Diamante~n~ ~p~%s: ~g~On",DiamanteName);
+                GameTextForAll(string, 5000, 3);
+            }
+        }
+        /*if(PlayerInfo[playerid][pAdmin] > 0 && PlayerInfo[playerid][pAdmin] < 1343)
+        {
+            new ADMNOME[MAX_PLAYER_NAME];
+            GetPlayerName(playerid, ADMNOME, sizeof(ADMNOME));
+            format(string, sizeof(string), "~w~~p~%s ~g~ON",ADMNOME);
+            GameTextForAll(string, 5000, 1);
+            TempoLogin = SetTimerEx("LoginAgora", 10000, 0, "i", playerid);
+        }*/
+        //TimersLogin
+        TimerSalario[playerid] = SetTimerEx("TempoSalario", 1000, 1, "i", playerid);
+        TimerAtualizador[playerid] = SetTimerEx("OnPlayerAtualizador", 1000, 1, "i", playerid);
+        checkgastimer[playerid] = SetTimerEx("CheckGas", 30000, 1, "i", playerid);
+        procuradotimer[playerid] = SetTimerEx("Procuradonivel", 900000, 1, "i", playerid);
+        TogglePlayerSpectating(playerid, false);
+        if(PlayerInfo[playerid][pVIP] > 0 || PlayerInfo[playerid][pSocio] > 0)
+        {
+            VerificarVip(playerid);
     }
-    SalvarVeiculosConce(playerid);
-    return 1;
-}
-
-EstacionarVeh(playerid, slot)
-{
-    new idveh = GetPlayerVehicleID(playerid);
-    new Float:Pos[4], Cor1, Cor2;
-    new Float:pPos[3];
-    GetPlayerPos(playerid, pPos[0], pPos[1], pPos[2]);
-    SetPlayerPos(playerid, pPos[0], pPos[1], pPos[2]);
-    GetVehiclePos(idveh, Pos[0], Pos[1], Pos[2]);
-    GetVehicleZAngle(idveh, Pos[3]);
-    GetVehicleColor(idveh, Cor1, Cor2);
-
-    VeiculoInfo[playerid][slot][vEstacionou] = 1;
-    VeiculoInfo[playerid][slot][vPos1] = Pos[0];
-    VeiculoInfo[playerid][slot][vPos2] = Pos[1];
-    VeiculoInfo[playerid][slot][vPos3] = Pos[2];
-    VeiculoInfo[playerid][slot][vRot] = Pos[3];
-    VeiculoInfo[playerid][slot][vCor1] = Cor1;
-    VeiculoInfo[playerid][slot][vCor2] = Cor2;
-
-    SalvarVeiculosConce(playerid);
-    SendClientMessage(playerid, COR_START, "{df5454}Veiculo: {ffffff}O seu veiculo foi estacionado nesse local.");
-    format(stringZCMD, sizeof(stringZCMD), "ANTI-ABUSO: %s[%d] estacionou seu veiculo propio (Slot %d), fique de olho!", PlayerName(playerid), playerid, slot + 1);
-    ABroadCast(COR_OBS, stringZCMD, 1);
-    return 1;
-}
-
-
-
-START::EfetuarBackup()
-{
-    foreach(new i: Player)
-    {
-            SalvarInventario(i);
-            OnPlayerSave(i);
-            SalvarVeiculosConce(i);
     }
-    salvarGrafites();
-    SalvarPlantacao();
-    SalvarEmpresas();
-    SalvarSEmpresas();
-    salvarPortoes();
-    SalvarCofreOrg();
-    for(new i; i < 500; i++)
-    {
-        salvarMoveis(i);
-        SalvarEmpresa(i);
-    }
-    FinalizarBackup();
-    return 1;
-}
-
-START::FinalizarBackup()
-{
-    SendClientMessageToAll(COR_VERDE, "{33ff00}[Backup Diario Conluido] Todos os dados de contas, orgs, fazendas, empresas, foram salvos na MySQL.");
-    SendClientMessageToAll(COR_VERDE, "{33ff00}[Backup Diario Conluido] E os backups na DOF2 para entrar em analise e ver oque/quem perdeu dados depois da GMX.");
     return 1;
 }
