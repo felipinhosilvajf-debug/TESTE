@@ -206,6 +206,34 @@ body:after{z-index:1;opacity:.08}
  .preset,.tab,.benefit{transition:none!important}
 }
 
+
+/* Nova identidade visual: personagem, maletas interativas e mesa de negócios */
+.artwork-main{content:url('/site/artwork/loja-personagem.svg');width:67%;height:105%;right:-1%;bottom:-2%;object-fit:contain;filter:drop-shadow(0 12px 38px rgba(0,0,0,.62));}
+.case-options{position:absolute;z-index:14;right:-710px;top:285px;display:flex;gap:18px;align-items:flex-end}
+.case-choice{position:relative;display:flex;flex-direction:column;align-items:center;gap:7px;min-width:142px;padding:0;border:0;background:transparent;color:#eaffff;cursor:pointer;filter:drop-shadow(0 12px 18px rgba(0,0,0,.45));transition:transform .28s,filter .28s}
+.case-shell{position:relative;width:126px;height:83px;border:2px solid #5c8790;border-radius:11px 11px 7px 7px;background:linear-gradient(145deg,#263e45,#07151d 68%);box-shadow:inset 0 0 0 5px rgba(255,255,255,.035),inset 0 -13px 22px rgba(0,0,0,.5),0 8px 18px rgba(0,0,0,.4);transform:skewY(-5deg);transition:all .28s}
+.case-shell:before{content:"";position:absolute;left:31px;right:31px;top:-13px;height:14px;border:3px solid #91b6bd;border-bottom:0;border-radius:9px 9px 0 0}
+.case-shell:after{content:"";position:absolute;left:50%;top:0;bottom:0;width:3px;background:rgba(180,240,248,.22)}
+.case-choice strong{font:900 17px 'Barlow Condensed';letter-spacing:1.3px;text-shadow:0 2px 8px #000}
+.case-choice small{font-size:8px;font-weight:800;letter-spacing:1.5px;color:#a9cbd0}
+.case-choice[data-case="dinheiro"] .case-shell{border-color:#c5a45d;background:linear-gradient(145deg,#66512b,#17150e 70%);box-shadow:inset 0 0 0 5px rgba(255,255,255,.04),inset 0 -13px 22px rgba(0,0,0,.5),0 0 16px rgba(224,181,89,.12)}
+.case-choice[data-case="dinheiro"] .case-shell:before{border-color:#e1c47b}
+.case-choice:hover,.case-choice:focus-visible{transform:translateY(-12px) scale(1.06);filter:drop-shadow(0 0 19px rgba(34,211,238,.55))}
+.case-choice:hover .case-shell,.case-choice:focus-visible .case-shell{border-color:#8cf4ff;box-shadow:inset 0 0 0 5px rgba(255,255,255,.07),0 0 28px rgba(34,211,238,.48),0 0 55px rgba(34,211,238,.2)}
+.case-choice[data-case="dinheiro"]:hover .case-shell{border-color:#ffe09a;box-shadow:0 0 28px rgba(239,192,91,.55),0 0 55px rgba(239,192,91,.2)}
+.case-choice:focus-visible{outline:2px solid #a5f3fc;outline-offset:8px;border-radius:10px}
+.speech{cursor:pointer;transition:transform .25s,box-shadow .25s}
+.speech:hover,.speech:focus-visible{transform:translateY(-4px) scale(1.025);box-shadow:0 0 0 3px rgba(34,211,238,.22),0 14px 28px rgba(0,0,0,.35);outline:none}
+@media(max-width:900px){.case-options{right:-490px;top:300px;gap:10px}.case-choice{min-width:112px}.case-shell{width:100px;height:68px}}
+@media(max-width:600px){
+ .artwork-main{content:url('/site/artwork/loja-personagem.svg');top:150px;right:-9%;bottom:auto;width:95%;height:290px;opacity:.42;object-position:right top}
+ .case-options{position:relative;top:auto;right:auto;margin:15px 0 4px;justify-content:center;gap:12px}
+ .case-choice{min-width:0;width:46%;gap:5px}
+ .case-shell{width:min(126px,100%);height:67px}
+ .case-choice strong{font-size:15px}
+ .case-choice small{font-size:7px}
+}
+
 </style>
 </head>
 <body>
@@ -216,12 +244,20 @@ body:after{z-index:1;opacity:.08}
 <section class="stage" aria-label="Loja Virtual Boost">
 <header class="topbar"><a href="/site/dashboard.php" aria-label="Voltar ao painel"><img class="brand-logo" src="/site/artwork/logo.png" alt="Virtual Boost"></a><a class="back" href="/site/dashboard.php">← VOLTAR AO PAINEL</a></header>
 <img class="artwork-ghost" src="/site/artwork/loja2.png" alt="" aria-hidden="true" onerror="this.style.display='none'">
-<img class="artwork-main" src="/site/artwork/loja3.png" alt="Personagem da arte da loja Virtual Boost" fetchpriority="high">
-<div class="speech" aria-live="polite"><small>Mensagem do parceiro · Virtual Boost</small><strong id="speechLine">E aí, irmão? <em>Quanto vai querer?</em></strong></div>
+<img class="artwork-main" src="/site/artwork/loja-personagem.svg" alt="Personagem ilustrada da loja Virtual Boost" fetchpriority="high">
+<div class="speech" role="button" tabindex="0" aria-label="Clique para ouvir a mensagem da loja" aria-live="polite"><small>Mensagem do parceiro · Virtual Boost</small><strong id="speechLine">E aí, irmão? <em>Quanto vai querer?</em></strong></div>
 <div class="hero-copy">
 <div class="eyebrow">Sua cidade. Suas escolhas.</div>
 <h1 class="hero-title">FAÇA SEU <span>MOVIMENTO.</span></h1>
 <p class="hero-sub">Escolha suas Moedas ou coloque mais dinheiro no bolso do seu personagem. Você decide o tamanho do corre.</p>
+<div class="case-options" aria-label="Escolha uma maleta para abrir uma categoria da loja">
+ <button class="case-choice" type="button" data-case="dinheiro" aria-label="Escolher maleta Dinheiro">
+  <span class="case-shell" aria-hidden="true"></span><strong>DINHEIRO</strong><small>ABRIR MALETA</small>
+ </button>
+ <button class="case-choice" type="button" data-case="coins" aria-label="Escolher maleta Moeda VB">
+  <span class="case-shell" aria-hidden="true"></span><strong>MOEDA VB</strong><small>ABRIR MALETA</small>
+ </button>
+</div>
 <div class="shop-layout">
 <nav class="tabs" aria-label="Categorias da loja">
 <button class="tab active" type="button" data-category="coins" aria-selected="true">MOEDAS</button>
@@ -282,6 +318,18 @@ body:after{z-index:1;opacity:.08}
 (function(){
  const tabs=document.querySelectorAll('.tab'),panels=document.querySelectorAll('.panel');
  const speech=document.getElementById('speechLine');
+ document.querySelectorAll('.case-choice').forEach(choice=>choice.addEventListener('click',()=>{
+  const tab=document.querySelector('.tab[data-category="'+choice.dataset.case+'"]');
+  if(tab)tab.click();
+  choice.classList.add('opened');
+  window.setTimeout(()=>choice.classList.remove('opened'),650);
+ }));
+ const speechBubble=document.querySelector('.speech');
+ if(speechBubble){
+  const bubbleAction=()=>{if(speech)speech.innerHTML='Escolhe sua maleta! <em>Dinheiro ou Moeda VB?</em>';};
+  speechBubble.addEventListener('click',bubbleAction);
+  speechBubble.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();bubbleAction();}});
+ }
  tabs.forEach(tab=>tab.addEventListener('click',()=>{
   const selected=tab.dataset.category;
   tabs.forEach(item=>{const active=item===tab;item.classList.toggle('active',active);item.setAttribute('aria-selected',active?'true':'false')});
