@@ -274,6 +274,45 @@ table th{background:#eaf7fc;color:#24536e}table td{border-color:var(--line);colo
 .footer-note{color:#668397!important}
 @media(max-width:520px){.wallet-art{opacity:.12}.wallet-chip{font-size:8px}.wallet-number strong{font-size:20px}}
 
+
+/* VIRTUAL BOOST — contraste reforçado no dashboard */
+:root{--line:rgba(0,111,157,.30);--muted:#3f6177}
+body{color:#12364e}
+.topbar{border-bottom:2px solid #a8d8e6;box-shadow:0 6px 22px rgba(20,91,125,.12)}
+.topmeta,.pagehead p,.muted,.subtitle{color:#3e6278!important}
+.pagehead h1,.documents-head h2,.panel h2{color:#103b57!important}
+.eyebrow,.section-kicker,.panel-head span{color:#007f9e!important;font-weight:900}
+.card,.panel,.wallet-wrap,.document-card,.stat-card,.vehicle-card,.info-card,.stat{border:1.5px solid #a7d2e0!important;box-shadow:0 12px 30px rgba(20,91,125,.12)!important}
+.wallet-wrap{border:2px solid #79c8dc!important}
+.wallet-label,.wallet-brand small,.wallet-number small,.stat small,.doc-sub,.doc-code,.data-row .label{color:#3d6379!important}
+.wallet-name,.wallet-number strong,.stat strong,.data-row strong{color:#123f5b!important}
+.wallet-number.primary strong,.stat.bank strong{color:#007f9e!important}
+.wallet-chip{border:1.5px solid #00aeca!important}
+.wallet-footer{border-top:1.5px solid #a7d2e0!important;color:#3b6177!important}
+.document-card{border:1.5px solid #9ccbdc!important;background:linear-gradient(145deg,#fff,#edf9fd)!important}
+.document-card:hover,.document-card:focus-visible{border:2px solid #00aeca!important}
+.doc-icon{border:1.5px solid #79c8dc!important}
+.doc-title{color:#103b57!important}
+.doc-sub{color:#3b6076!important}
+.doc-open{color:#007f9e!important;font-weight:900}
+.stat{border:1.5px solid #a7d2e0!important}
+.panel{border:1.5px solid #a7d2e0!important}
+.data-row{border-bottom:1px solid #c2e0e9!important}
+table{border-collapse:separate;border-spacing:0}
+table th{background:#dff3fa!important;color:#164b67!important;border-bottom:2px solid #79bfd3!important}
+table td{color:#234e67!important;border-bottom:1px solid #c2dfe8!important}
+input,select,textarea{border:1.5px solid #9bcbdc!important;color:#123f58!important}
+input:focus,select:focus,textarea:focus{outline:2px solid rgba(0,174,202,.28);border-color:#00aeca!important}
+.logout{border:1.5px solid #8fc8d9!important;color:#14516e!important}
+.vb-support-btn{box-shadow:0 5px 15px rgba(0,142,170,.22)}
+.doc-modal{border:2px solid #79c8dc!important}
+.doc-line{border-bottom:1px solid #b9dce7!important}
+.doc-line span{color:#3e6378!important}
+.doc-line strong{color:#123f58!important}
+.footer-note{color:#3e6378!important;border-top:1px solid #b9dce7}
+.payment-notice{border:1.5px solid #56bda0!important}
+@media(max-width:700px){.topbar{border-bottom:2px solid #a8d8e6}.brand-logo{width:160px!important}}
+
 </style>
 <link rel="stylesheet" href="visual.css?v=1">
 </head>
