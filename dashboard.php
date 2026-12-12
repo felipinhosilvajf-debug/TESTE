@@ -218,6 +218,18 @@ main{padding:38px 0 70px}.eyebrow,.section-kicker{font-size:10px;font-weight:800
 @media(max-width:520px){.wallet-wrap{padding:20px}.wallet-art{width:80%;right:-35px;opacity:.16}.wallet-content{margin-top:24px}.wallet-numbers{gap:18px}.wallet-number strong{font-size:20px}.wallet-footer{font-size:7px}.documents-head{align-items:flex-start;flex-direction:column}.document-grid{gap:11px}.document-card{min-height:170px;padding:14px}.doc-title{font-size:19px;margin-top:17px}.doc-modal{padding:20px}.doc-line{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.document-card,.doc-overlay,.doc-modal{animation:none;transition:none}}
 
+
+/* VIRTUAL BOOST — painel claro */
+:root{--bg:#f2f9fd;--panel:#fff;--panel2:#edf8fc;--text:#15364d;--muted:#617e91;--cyan:#00aeca;--blue:#168bd0;--line:rgba(20,112,157,.16);--shadow:0 16px 42px rgba(20,91,125,.10)}
+body{background:#f2f9fd;color:#15364d}.topbar{background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);box-shadow:0 5px 22px rgba(20,91,125,.07)}.brand-logo{width:190px;max-height:76px}
+.topmeta{color:#58758a}.shell{color:#15364d}.pagehead p,.muted,.subtitle{color:#617e91}
+.card,.panel,.wallet-wrap,.document-card,.stat-card,.vehicle-card,.info-card{background:#fff!important;color:#15364d;border-color:var(--line)!important;box-shadow:0 12px 32px rgba(20,91,125,.08)}
+.wallet-wrap{background:linear-gradient(135deg,#fff,#e8f7fc)!important}.wallet-top,.wallet-brand{color:#15364d}.wallet-brand img{width:76px;height:auto;max-height:70px;object-fit:contain}.wallet-label,.wallet-number small,.doc-line span{color:#617e91}
+input,select,textarea{background:#f7fcff!important;color:#15364d!important;border-color:var(--line)!important}button,.vb-support-btn{background:linear-gradient(115deg,#168bd0,#00b9d3)!important;color:#fff!important}
+.logout{background:#f0f9fd;color:#176084;border:1px solid var(--line)}.eyebrow,.status.on{color:#008eaa}.status.off{color:#a65b5b}
+table th{background:#eaf7fc;color:#24536e}table td{border-color:var(--line);color:#31566d}
+@media(max-width:700px){.brand-logo{width:150px;max-height:64px}.topinner{background:#fff}}
+
 </style>
 <link rel="stylesheet" href="visual.css?v=1">
 </head>
