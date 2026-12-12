@@ -1,0 +1,214 @@
+CMD:batercartao(playerid, params[])
+    {
+        if(PlayerInfo[playerid][pJailed] != 0)
+        {
+            SendClientMessage(playerid,COR_AMARELO," Voce nao pode batercartao na cadeia!");
+            return 1;
+        }
+        if(IsPlayerConnected(playerid))
+        {
+            GetPlayerName(playerid, sendername, sizeof(sendername));
+            if(IsACop(playerid))
+            {
+                if(PlayerToPoint(2, playerid,252.5212,69.6307,1003.6406) || PlayerToPoint(2,playerid,255.0129,76.0857,1003.6406) || PlayerToPoint(2,playerid,240.6702,112.7933,1003.2188) || PlayerToPoint(2, playerid,302.6840,-1529.6685,24.9219) || PlayerToPoint(2, playerid,2688.4722,-2443.8438,13.4729) || PlayerToPoint(2, playerid,326.4964,306.9705,999.1484) || PlayerToPoint(1, playerid,914.5157,-1235.1240,17.2109) || PlayerToPoint(2, playerid, 2478.2737,-1528.6306,24.0741)
+                || PlayerToPoint(2, playerid,229.7716,165.0986,1003.0234) || PlayerToPoint(2, playerid,1709.7360,-1642.6481,20.2188) || PlayerToPoint(2, playerid,2497.8533,2389.3938,4.2109) || PlayerToPoint(2, playerid,2080.9387,-1376.1432,300.5588) || PlayerToPoint(2, playerid,2251.4067,2490.9138,10.9908) || EstaPertoArmariaOrg(playerid))
+                if(GetPlayerOrg(playerid) != 0)
+                {
+                    if(OnDuty[playerid]==0)
+                    {
+                        SetPlayerArmour(playerid, 100);
+                        SetPlayerHealth(playerid, 100);
+                        OnDuty[playerid] = 1;
+                        EmpregoDuty[playerid] = 2;
+                        Copsronda += 1;
+                        if (PlayerInfo[playerid][pMembro] == 1 || PlayerInfo[playerid][pLider] == 1)//Policia Militar
+                        {
+                            if(PlayerInfo[playerid][pCargo] == 1) { SetPlayerSkin(playerid, 281); PlayerInfo[playerid][pSkin] = 281; }
+                            if(PlayerInfo[playerid][pCargo] == 2) { SetPlayerSkin(playerid, 281); PlayerInfo[playerid][pSkin] = 281; }
+                            if(PlayerInfo[playerid][pCargo] == 3) { SetPlayerSkin(playerid, 280); PlayerInfo[playerid][pSkin] = 280; }
+                            if(PlayerInfo[playerid][pCargo] == 4) { SetPlayerSkin(playerid, 267); PlayerInfo[playerid][pSkin] = 267; }
+                            if(PlayerInfo[playerid][pCargo] == 5) { SetPlayerSkin(playerid, 266); PlayerInfo[playerid][pSkin] = 266; }
+                            if(PlayerInfo[playerid][pCargo] == 6) { SetPlayerSkin(playerid, 265); PlayerInfo[playerid][pSkin] = 265; }
+                            if(PlayerInfo[playerid][pSex] == 2) { SetPlayerSkin(playerid, 195); PlayerInfo[playerid][pSkin] = 195; }
+                            SetPlayerColor(playerid,COR_PM);
+                        }
+                        if (PlayerInfo[playerid][pMembro] == 14 || PlayerInfo[playerid][pLider] == 14)
+                        {
+                            if(PlayerInfo[playerid][pCargo] >= 2)
+                            {
+                                if(CartaoBatidoDetran[playerid] == false)
+                                {
+                                    SendClientMessage(playerid, COR_OBS, "[DETRAN]: {ffffff}Agora Voce esta com o cartao batido!");
+                                    SendClientMessage(playerid, COR_OBS, "[DETRAN]: {ffffff}Sgora Voce pode ir trabalhar reparando, blindando, abastecendo veiculos e etc...");
+                                    CartaoBatidoDetran[playerid] = true;
+                                    SetPlayerColor(playerid, COR_OBS);
+                                    ShowPlayerDialog(playerid, 12522, DIALOG_STYLE_LIST, "Modo de Trabalho", "Modo Rocam(Abordar e etc)\nModo Mecanico(Reparar, Blindar e etc)", "Selecionar", "");
+                                }
+                                else if(CartaoBatidoDetran[playerid] == true)
+                                {
+                                    SendClientMessage(playerid, COR_OBS, "[DETRAN]: {ffffff}Agora Voce nao esta mais com o cartao batido!");
+                                    CartaoBatidoDetran[playerid] = false;
+                                    ModoTrabalhoDetran[playerid] = 0;
+                                }
+                            }
+                        }
+                        if (PlayerInfo[playerid][pMembro] == 2 || PlayerInfo[playerid][pLider] == 2)//BOPE
+                        {
+                            if(PlayerInfo[playerid][pCargo] == 1) { SetPlayerSkin(playerid, 285); PlayerInfo[playerid][pSkin] = 285; }
+                            if(PlayerInfo[playerid][pCargo] == 2) { SetPlayerSkin(playerid, 285); PlayerInfo[playerid][pSkin] = 285; }
+                            if(PlayerInfo[playerid][pCargo] == 3) { SetPlayerSkin(playerid, 285); PlayerInfo[playerid][pSkin] = 285; }
+                            if(PlayerInfo[playerid][pCargo] == 4) { SetPlayerSkin(playerid, 285); PlayerInfo[playerid][pSkin] = 285; }
+                            if(PlayerInfo[playerid][pCargo] == 5) { SetPlayerSkin(playerid, 285); PlayerInfo[playerid][pSkin] = 285; }
+                            if(PlayerInfo[playerid][pCargo] == 6) { SetPlayerSkin(playerid, 171); PlayerInfo[playerid][pSkin] = 171; }
+                            if(PlayerInfo[playerid][pSex] == 2) { SetPlayerSkin(playerid, 298); PlayerInfo[playerid][pSkin] = 298; }
+                            SetPlayerColor(playerid,COR_BOPE);
+                        }
+                        if (PlayerInfo[playerid][pMembro] == 3 || PlayerInfo[playerid][pLider] == 3)//EXERCITO
+                        {
+                            if(PlayerInfo[playerid][pCargo] == 1) { SetPlayerSkin(playerid, 287); PlayerInfo[playerid][pSkin] = 287; }
+                            if(PlayerInfo[playerid][pCargo] == 2) { SetPlayerSkin(playerid, 287); PlayerInfo[playerid][pSkin] = 287; }
+                            if(PlayerInfo[playerid][pCargo] == 3) { SetPlayerSkin(playerid, 287); PlayerInfo[playerid][pSkin] = 287; }
+                            if(PlayerInfo[playerid][pCargo] == 4) { SetPlayerSkin(playerid, 287); PlayerInfo[playerid][pSkin] = 287; }
+                            if(PlayerInfo[playerid][pCargo] == 5) { SetPlayerSkin(playerid, 287); PlayerInfo[playerid][pSkin] = 287; }
+                            if(PlayerInfo[playerid][pCargo] == 6) { SetPlayerSkin(playerid, 73); PlayerInfo[playerid][pSkin] = 73; }
+                            if(PlayerInfo[playerid][pSex] == 2) { SetPlayerSkin(playerid, 191); PlayerInfo[playerid][pSkin] = 191; }
+                            SetPlayerColor(playerid,COR_EXE);
+                        }
+                        if (PlayerInfo[playerid][pMembro] == 12 || PlayerInfo[playerid][pLider] == 12)//Rota
+                        {
+                            if(PlayerInfo[playerid][pCargo] == 1) { SetPlayerSkin(playerid, 284); PlayerInfo[playerid][pSkin] = 284; }
+                            if(PlayerInfo[playerid][pCargo] == 2) { SetPlayerSkin(playerid, 284); PlayerInfo[playerid][pSkin] = 284; }
+                            if(PlayerInfo[playerid][pCargo] == 3) { SetPlayerSkin(playerid, 282); PlayerInfo[playerid][pSkin] = 282; }
+                            if(PlayerInfo[playerid][pCargo] == 4) { SetPlayerSkin(playerid, 284); PlayerInfo[playerid][pSkin] = 284; }
+                            if(PlayerInfo[playerid][pCargo] == 5) { SetPlayerSkin(playerid, 284); PlayerInfo[playerid][pSkin] = 284; }
+                            if(PlayerInfo[playerid][pCargo] == 6) { SetPlayerSkin(playerid, 166); PlayerInfo[playerid][pSkin] = 166; }
+                            if(PlayerInfo[playerid][pSex] == 2) { SetPlayerSkin(playerid, 141); PlayerInfo[playerid][pSkin] = 141; }
+                            SetPlayerColor(playerid,COR_ROTA);
+                        }
+                        if (PlayerInfo[playerid][pMembro] == 13 || PlayerInfo[playerid][pLider] == 13)//GATE
+                        {
+                            if(PlayerInfo[playerid][pCargo] == 1) { SetPlayerSkin(playerid, 285); PlayerInfo[playerid][pSkin] = 285; }
+                            if(PlayerInfo[playerid][pCargo] == 2) { SetPlayerSkin(playerid, 285); PlayerInfo[playerid][pSkin] = 285; }
+                            if(PlayerInfo[playerid][pCargo] == 3) { SetPlayerSkin(playerid, 285); PlayerInfo[playerid][pSkin] = 285; }
+                            if(PlayerInfo[playerid][pCargo] == 4) { SetPlayerSkin(playerid, 285); PlayerInfo[playerid][pSkin] = 285; }
+                            if(PlayerInfo[playerid][pCargo] == 5) { SetPlayerSkin(playerid, 285); PlayerInfo[playerid][pSkin] = 285; }
+                            if(PlayerInfo[playerid][pCargo] == 6) { SetPlayerSkin(playerid, 57); PlayerInfo[playerid][pSkin] = 57; }
+                            if(PlayerInfo[playerid][pSex] == 2) { SetPlayerSkin(playerid, 298); PlayerInfo[playerid][pSkin] = 298; }
+                            SetPlayerColor(playerid,COR_GATE);
+                        }
+                        if (PlayerInfo[playerid][pMembro] == 17 || PlayerInfo[playerid][pLider] == 17)//P.Civil
+                        {
+                            if(PlayerInfo[playerid][pCargo] == 1) { SetPlayerSkin(playerid, 59); PlayerInfo[playerid][pSkin] = 59; }
+                            if(PlayerInfo[playerid][pCargo] == 2) { SetPlayerSkin(playerid, 59); PlayerInfo[playerid][pSkin] = 59; }
+                            if(PlayerInfo[playerid][pCargo] == 3) { SetPlayerSkin(playerid, 124); PlayerInfo[playerid][pSkin] = 124; }
+                            if(PlayerInfo[playerid][pCargo] == 4) { SetPlayerSkin(playerid, 299); PlayerInfo[playerid][pSkin] = 299; }
+                            if(PlayerInfo[playerid][pCargo] == 5) { SetPlayerSkin(playerid, 240); PlayerInfo[playerid][pSkin] = 240; }
+                            if(PlayerInfo[playerid][pCargo] == 6) { SetPlayerSkin(playerid, 186); PlayerInfo[playerid][pSkin] = 186; }
+                            if(PlayerInfo[playerid][pSex] == 2) { SetPlayerSkin(playerid, 141); PlayerInfo[playerid][pSkin] = 141; }
+                            SetPlayerColor(playerid,COR_PC);
+                        }
+                        if (PlayerInfo[playerid][pMembro] == 25 || PlayerInfo[playerid][pLider] == 25)//P.Federal
+                        {
+                            if(PlayerInfo[playerid][pCargo] == 1) { SetPlayerSkin(playerid, 185); PlayerInfo[playerid][pSkin] = 185; }
+                            if(PlayerInfo[playerid][pCargo] == 2) { SetPlayerSkin(playerid, 185); PlayerInfo[playerid][pSkin] = 185; }
+                            if(PlayerInfo[playerid][pCargo] == 3) { SetPlayerSkin(playerid, 286); PlayerInfo[playerid][pSkin] = 286; }
+                            if(PlayerInfo[playerid][pCargo] == 4) { SetPlayerSkin(playerid, 286); PlayerInfo[playerid][pSkin] = 286; }
+                            if(PlayerInfo[playerid][pCargo] == 5) { SetPlayerSkin(playerid, 295); PlayerInfo[playerid][pSkin] = 295; }
+                            if(PlayerInfo[playerid][pCargo] == 6) { SetPlayerSkin(playerid, 295); PlayerInfo[playerid][pSkin] = 295; }
+                            if(PlayerInfo[playerid][pSex] == 2) { SetPlayerSkin(playerid, 224); PlayerInfo[playerid][pSkin] = 224; }
+                            SetPlayerColor(playerid,COR_PF);
+                        }
+                        SendClientMessage(playerid, COR_LIGHTRED, "Voce colocou a sua farda.");
+                    }
+                    else
+                    {
+                        OnDuty[playerid] = 0;
+                        EmpregoDuty[playerid] = 0;
+                        Copsronda -= 1;
+                        SetPlayerSkin(playerid, skincop[playerid]);
+                        PlayerInfo[playerid][pSkin] = skincop[playerid];
+                        SetPlayerColor(playerid,COR_BRANCO);
+                        if(PlayerInfo[playerid][pSex] ==1)
+                        {
+                            GetPlayerSkin(playerid);
+                        }
+                        if(PlayerInfo[playerid][pSex] == 2)
+                        {
+                            GetPlayerSkin(playerid);
+                        }
+                        SendClientMessage(playerid, COR_LIGHTRED, "Voce retirou a sua farda.");
+                    }
+                }
+                else
+                {
+                    SendClientMessage(playerid, COR_GRAD2, "Voce nao esta em um vestiario !");
+                    return 1;
+                }
+            }
+            else if(PlayerInfo[playerid][pMembro] == 4||PlayerInfo[playerid][pLider] == 4)
+            {
+                if(EmpregoDuty[playerid] == 1)
+                {
+                    SendClientMessage(playerid, COR_LIGHTBLUE, "* Agora Voce esta De Folga, e nao recebera chamados!");
+                    EmpregoDuty[playerid] = 0;
+                    Medics -= 1;
+                }
+                else
+                {
+                    EmpregoDuty[playerid] = 1;
+                    SendClientMessage(playerid, COR_LIGHTBLUE, "* Agora Voce esta de plantao com o seu trabalho e ira receber chamadas de pessoas que precisem.");
+                    format(stringZCMD, sizeof(stringZCMD), "[Medico Disponivel] {FFFFFF}%s esta em servico, /servico medico.", sendername, TransportValue[playerid]);
+                    SendClientMessageToAll(COR_SAMU,stringZCMD);
+                    Medics += 1;
+                }
+            }
+            /*else if(PlayerInfo[playerid][pMembro] == 14||PlayerInfo[playerid][pLider] == 14)
+            {
+                if(EmpregoDuty[playerid] == 1)
+                {
+                    SendClientMessage(playerid, COR_LIGHTBLUE, "* Agora Voce esta De Folga, e nao recebera chamados!");
+                    EmpregoDuty[playerid] = 0;
+                    Mechanics -= 1;
+                }
+                else
+                {
+                    EmpregoDuty[playerid] = 1;
+                    SendClientMessage(playerid, COR_LIGHTBLUE, "* Agora Voce esta de plantao com o seu trabalho e ira receber chamadas de pessoas que precisem.");
+                    format(stringZCMD, sizeof(stringZCMD), "[Mecanico Disponivel] {FFFFFF}%s esta em servico, /servico mecanico.", sendername, TransportValue[playerid]);
+                    SendClientMessageToAll(COR_MECANICO,stringZCMD);
+                    Mechanics += 1;
+                }
+            }*/
+            else if(PlayerInfo[playerid][pEmprego] == 15)
+            {
+                if(PlayerToPoint(2, playerid, 371.8445, -113.9015, 1001.4922) || PlayerToPoint(2, playerid, 382.5528, -59.7105, 1001.5078))
+                {
+                    if(EmpregoDuty[playerid] == 1)
+                    {
+                        SendClientMessage(playerid, COR_LIGHTBLUE, "* Agora Voce esta De Folga, e nao recebera chamados!");
+                        EmpregoDuty[playerid] = 0;
+                        Pizzaboys -= 1;
+                        KillTimer(TimerSalarioPizza[playerid]);
+                    }
+                    else
+                    {
+                        EmpregoDuty[playerid] = 1;
+                        SendClientMessage(playerid, COR_LIGHTBLUE, "* Agora Voce esta de plantao com o seu trabalho e ira receber chamadas de pessoas que precisem.");
+                        SendClientMessage(playerid, COR_LIGHTBLUE, "* Voce recebera R$ 400 a cada 10 minutos enquanto estiver ativo em servico.");
+                        GetPlayerName(playerid, sendername, sizeof(sendername));
+                        format(stringZCMD, sizeof(stringZCMD), "[Pizzaboy Disponivel] {FFFFFF}%s esta em servico, /servico pizza.", sendername);
+                        SendClientMessageToAll(COR_BRANCO, stringZCMD);
+                        Pizzaboys += 1;
+
+                        KillTimer(TimerSalarioPizza[playerid]);
+                        TimerSalarioPizza[playerid] = SetTimerEx("PagamentoTurnoPizza", 600000, true, "i", playerid);
+                    }
+                }
+            }
+            else
+            {
+
+            }
+        }
+        return 1;
+    }
