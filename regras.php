@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#081222">
+<meta name="theme-color" content="#f2f9fd">
 <meta name="description" content="Regras oficiais do Virtual Boost Roleplay. Conheça as diretrizes da comunidade e do servidor.">
 <title>Regras | Virtual Boost Roleplay</title>
 <link rel="icon" type="image/x-icon" href="/img/favicon.ico">
@@ -21,6 +21,38 @@ main{padding:75px 0 100px}.intro{max-width:720px;margin-bottom:32px}.intro h2{fo
 footer{padding:28px 0 24px;background:#050d19;border-top:1px solid var(--line)}.foot-top{display:flex;align-items:center;justify-content:space-between;gap:22px;padding-bottom:22px}.rating{display:flex;align-items:center;gap:12px;color:#b9c8da;font-size:9px;line-height:1.6;letter-spacing:.45px;text-transform:uppercase}.rating-mark{flex:none;width:43px;height:52px;display:grid;place-items:center;border:2px solid #dce6f4;border-radius:5px;color:white;font:900 22px "Barlow Condensed",sans-serif}.rating b{display:block;color:white;font-size:12px;letter-spacing:1px}.socials{display:flex;align-items:center;gap:10px}.socials a{width:39px;height:39px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;background:rgba(255,255,255,.04);color:#dce8f7;transition:.2s}.socials a:hover{border-color:var(--cyan);color:var(--cyan);transform:translateY(-3px);box-shadow:0 7px 20px rgba(56,215,245,.15)}.socials svg{width:17px;height:17px;fill:currentColor}.foot-bottom{display:flex;justify-content:space-between;gap:15px;padding-top:18px;border-top:1px solid var(--line);color:#8293aa;font-size:9px}.foot-bottom strong{color:#d7e3f3}
 @media(max-width:900px){.navlinks{gap:13px}.nav-actions .nav-shop{display:none}}
 @media(max-width:700px){.nav{height:68px}.menu-toggle{display:block}.navlinks{display:none;position:absolute;top:68px;left:4%;right:4%;padding:14px;border:1px solid var(--line);border-radius:10px;background:#0b1a2d;flex-direction:column;align-items:stretch;gap:0}.navlinks.open{display:flex}.navlinks a{padding:13px 8px;border-bottom:1px solid var(--line)}.navlinks a:last-child{border:0}.brand{font-size:25px}.nav-login{padding:10px}.hero{min-height:420px;padding:125px 0 45px}.hero p{font-size:12px}main{padding:55px 0 70px}.rule-cards{grid-template-columns:1fr;gap:15px}.rule-card{min-height:265px;padding:25px}.card-symbol{top:22px;left:24px}.reader{padding:20px 15px}.reader-head{display:block}.back-link{display:inline-flex;margin-top:15px}.tools{flex-direction:column}.foot-top{align-items:flex-start;flex-direction:column}.foot-bottom{flex-direction:column}.intro h2{font-size:38px}}
+
+/* VIRTUAL BOOST — identidade clara */
+:root{--bg:#f3faff;--bg2:#eaf6fc;--panel:#fff;--panel2:#f2faff;--text:#102b42;--muted:#58758a;--blue:#168bd0;--cyan:#00aeca;--violet:#36c6e4;--line:rgba(20,112,157,.16);--grad:linear-gradient(115deg,#168bd0,#00b9d3 72%,#54d8e8);--shadow:0 18px 48px rgba(20,91,125,.12)}
+body{background:#f4faff;color:#102b42}body:before{background:radial-gradient(ellipse at 8% 15%,rgba(0,174,202,.10),transparent 32%),radial-gradient(ellipse at 90% 60%,rgba(22,139,208,.08),transparent 30%)}
+header,header.scrolled{background:rgba(255,255,255,.94);border-color:var(--line);box-shadow:0 5px 22px rgba(18,91,124,.07)}
+.navlinks{color:#34566d}.nav-login{color:#14506f;background:#f4fbff;border-color:rgba(20,112,157,.2)}.nav-shop{color:#fff}
+.brand-logo{width:190px;max-height:76px}
+.hero{background:#eaf7fc}.hero:before{background:linear-gradient(90deg,rgba(238,249,255,.96) 0%,rgba(238,249,255,.84) 42%,rgba(238,249,255,.34) 100%),linear-gradient(0deg,#f4faff,transparent 30%)}
+.hero-copy,.hero-meta{color:#34566d}.ip-card{background:linear-gradient(115deg,rgba(255,255,255,.97),rgba(230,248,255,.96));border-color:rgba(0,174,202,.42);box-shadow:0 10px 28px rgba(20,91,125,.12)}.ip-label{color:#52748a}.ip{color:#078eae}.launcher-offer{background:#fff;color:#34566d;border-color:var(--line)}
+.platform-strip{background:linear-gradient(90deg,#e9f7fd,#dff4fb,#edf8ff);border-color:var(--line)}.platform-item{border-color:var(--line)}.platform-item b{color:#123b56}
+.orgs-section{background:linear-gradient(180deg,rgba(239,249,255,.94),rgba(228,245,252,.96)),url('/img/back.png') center/cover fixed;border-color:var(--line)}.orgs-section:before{background:radial-gradient(ellipse at 50% 55%,rgba(0,174,202,.12),transparent 55%)}
+.org-sticker{color:#123b56;border-color:rgba(20,112,157,.16);background:linear-gradient(160deg,rgba(255,255,255,.95),rgba(229,245,252,.98));box-shadow:0 12px 28px rgba(20,91,125,.10)}.org-sticker:before{opacity:.22;background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(238,249,255,.92) 100%),var(--org-image) center/cover no-repeat}.org-sticker.active{border-color:#00aeca;box-shadow:0 16px 35px rgba(20,91,125,.14)}
+.org-sticker-copy{color:#52748a}.org-sticker em{background:#dff7fc;color:#087e9c}.org-wheel-info{color:#34566d}
+.shot{background:#e5f4fa;border-color:var(--line)}.shot:after{background:linear-gradient(transparent,rgba(8,42,63,.72))}
+.video-main{border-color:var(--line);background:linear-gradient(120deg,rgba(225,245,252,.25),rgba(12,54,78,.58)),url('/img/back.png') center/cover}.video-side{background:linear-gradient(145deg,#fff,#eaf7fc);border-color:var(--line)}.video-side p{color:#58758a}
+.join{background:linear-gradient(110deg,#147dbb,#00a9c4 58%,#3b9ec3)}footer{background:#e8f5fb;border-color:var(--line)}.rating{color:#52748a}.rating-mark{border-color:#315a70;color:#17435e}.rating b{color:#17435e}.socials a{color:#315a70;border-color:var(--line);background:#fff}.foot-bottom{border-color:var(--line);color:#6b8799}.foot-bottom strong{color:#17435e}
+@media(max-width:760px){.brand-logo{width:154px;max-height:66px}.navlinks{background:#fff;color:#17435e;border:1px solid var(--line);box-shadow:0 14px 30px rgba(20,91,125,.12)}.hero:before{background:linear-gradient(90deg,rgba(238,249,255,.97),rgba(238,249,255,.78)),linear-gradient(0deg,#f4faff,transparent 30%)}}
+
+/* Regras: navegação compartilhada com a página inicial */
+.brand-logo{width:190px;max-height:76px}
+
+/* VIRTUAL BOOST — painel claro */
+:root{--bg:#f2f9fd;--panel:#fff;--panel2:#edf8fc;--text:#15364d;--muted:#617e91;--cyan:#00aeca;--blue:#168bd0;--line:rgba(20,112,157,.16);--shadow:0 16px 42px rgba(20,91,125,.10)}
+body{background:#f2f9fd;color:#15364d}.topbar{background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);box-shadow:0 5px 22px rgba(20,91,125,.07)}.brand-logo{width:190px;max-height:76px}
+.topmeta{color:#58758a}.shell{color:#15364d}.pagehead p,.muted,.subtitle{color:#617e91}
+.card,.panel,.wallet-wrap,.document-card,.stat-card,.vehicle-card,.info-card{background:#fff!important;color:#15364d;border-color:var(--line)!important;box-shadow:0 12px 32px rgba(20,91,125,.08)}
+.wallet-wrap{background:linear-gradient(135deg,#fff,#e8f7fc)!important}.wallet-top,.wallet-brand{color:#15364d}.wallet-brand img{width:76px;height:auto;max-height:70px;object-fit:contain}.wallet-label,.wallet-number small,.doc-line span{color:#617e91}
+input,select,textarea{background:#f7fcff!important;color:#15364d!important;border-color:var(--line)!important}button,.vb-support-btn{background:linear-gradient(115deg,#168bd0,#00b9d3)!important;color:#fff!important}
+.logout{background:#f0f9fd;color:#176084;border:1px solid var(--line)}.eyebrow,.status.on{color:#008eaa}.status.off{color:#a65b5b}
+table th{background:#eaf7fc;color:#24536e}table td{border-color:var(--line);color:#31566d}
+@media(max-width:700px){.brand-logo{width:150px;max-height:64px}.topinner{background:#fff}}
+
 </style>
 </head>
 <body>
