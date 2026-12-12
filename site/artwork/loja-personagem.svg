@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 900">
+<defs>
+ <linearGradient id="skin" x2="0.8" y2="1"><stop stop-color="#f6c5a5"/><stop offset=".55" stop-color="#d99678"/><stop offset="1" stop-color="#9f5d4e"/></linearGradient>
+ <linearGradient id="hair" x2="1" y2="1"><stop stop-color="#3a211c"/><stop offset=".48" stop-color="#100d0e"/><stop offset="1" stop-color="#6a3828"/></linearGradient>
+ <linearGradient id="top" x2="0" y2="1"><stop stop-color="#263c43"/><stop offset="1" stop-color="#09151b"/></linearGradient>
+ <linearGradient id="table" x2="0" y2="1"><stop stop-color="#46565a"/><stop offset="1" stop-color="#10191d"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="16"/></filter>
+</defs>
+<ellipse cx="680" cy="780" rx="350" ry="70" fill="#00c8e8" opacity=".16" filter="url(#glow)"/>
+<!-- hair silhouette -->
+<path d="M450 380Q380 190 500 90Q630 -10 770 100Q890 210 820 475L790 650 430 650Z" fill="url(#hair)"/>
+<path d="M465 270Q400 430 435 610L510 675 535 365Z" fill="#241412"/>
+<path d="M770 235Q870 370 840 600L790 674 745 365Z" fill="#180f0f"/>
+<!-- shoulders and torso -->
+<path d="M470 505Q390 540 330 635L280 820 850 820 800 630Q740 540 690 510Z" fill="url(#top)" stroke="#42616a" stroke-width="5"/>
+<path d="M480 520Q440 580 430 760M690 525Q730 620 735 760" fill="none" stroke="#6e8b8c" stroke-width="5" opacity=".35"/>
+<!-- neck -->
+<path d="M535 430L530 535Q590 585 665 530L635 430Z" fill="url(#skin)"/>
+<!-- face -->
+<path d="M475 205Q590 120 710 215L700 385Q680 480 590 500Q500 480 475 385Z" fill="url(#skin)"/>
+<path d="M470 290Q440 120 575 80Q735 55 770 230L720 195Q650 135 570 180Q520 220 470 290Z" fill="url(#hair)"/>
+<path d="M480 260Q430 355 470 470Q420 440 410 340Q410 210 500 140Z" fill="#241411"/>
+<path d="M715 180Q805 250 760 455Q745 485 720 495L735 300Z" fill="#170f0f"/>
+<!-- glasses perched on head -->
+<path d="M485 180Q530 145 570 175L575 205Q530 190 495 218Z M610 173Q665 145 712 180L700 215Q660 190 615 205Z" fill="#11191d" stroke="#9bd9e1" stroke-width="7"/>
+<path d="M575 188L610 186" stroke="#9bd9e1" stroke-width="8"/>
+<!-- brows and eyes -->
+<path d="M495 300Q535 275 570 298M620 298Q660 273 697 300" fill="none" stroke="#44241f" stroke-width="11" stroke-linecap="round"/>
+<path d="M500 326Q535 310 570 328M620 328Q655 310 690 326" fill="none" stroke="#fff0e6" stroke-width="12" stroke-linecap="round"/>
+<ellipse cx="540" cy="326" rx="9" ry="11" fill="#493329"/><ellipse cx="655" cy="326" rx="9" ry="11" fill="#493329"/>
+<circle cx="543" cy="323" r="3" fill="#fff"/><circle cx="658" cy="323" r="3" fill="#fff"/>
+<path d="M592 325L580 380Q592 393 610 381" fill="none" stroke="#a96658" stroke-width="7" stroke-linecap="round"/>
+<path d="M550 423Q595 448 640 420Q610 465 570 450Z" fill="#8f3d43"/>
+<path d="M557 424Q598 434 635 421" fill="none" stroke="#ffe0d2" stroke-width="6"/>
+<!-- earrings -->
+<circle cx="466" cy="390" r="13" fill="#d8b56d"/><circle cx="724" cy="390" r="13" fill="#d8b56d"/>
+<!-- tattooed arms -->
+<path d="M350 640Q300 660 280 740L255 850Q270 875 310 865L390 700Z" fill="url(#skin)"/>
+<path d="M790 630Q850 660 865 745L885 850Q865 875 830 860L760 700Z" fill="url(#skin)"/>
+<g fill="none" stroke="#25343a" stroke-width="7" opacity=".9">
+ <path d="M290 730l55 22-30 30 45 18M300 800q35-40 65-10M820 720l-45 24 30 30-42 22M810 810q-35-40-65-10"/>
+ <path d="M315 760l20-16 12 18-17 15zM800 770l-18-16-12 18 16 15z"/>
+</g>
+<!-- hands -->
+<path d="M255 840Q230 855 235 885Q260 910 315 882L340 850 310 830Z" fill="url(#skin)"/>
+<path d="M885 840Q910 855 905 885Q880 910 825 882L800 850 830 830Z" fill="url(#skin)"/>
+<!-- tabletop -->
+<path d="M110 760L980 690 1080 790 220 895Z" fill="url(#table)" stroke="#61777a" stroke-width="8"/>
+<path d="M110 760L980 690 1080 790 220 895Z" fill="none" stroke="#18c9e5" stroke-width="3" opacity=".55"/>
+<!-- props on table -->
+<g fill="#101719" stroke="#64777a" stroke-width="5">
+ <path d="M250 735l210-18 24 26-30 18-170 20-35-20z"/>
+ <path d="M300 712l35-12 20 30-35 12z"/>
+ <path d="M475 746l150-15 18 20-140 22z"/>
+</g>
+<g fill="#d4b66e"><rect x="650" y="752" width="14" height="40" rx="4" transform="rotate(-12 650 752)"/><rect x="675" y="746" width="14" height="40" rx="4" transform="rotate(-12 675 746)"/><rect x="700" y="740" width="14" height="40" rx="4" transform="rotate(-12 700 740)"/><rect x="725" y="734" width="14" height="40" rx="4" transform="rotate(-12 725 734)"/></g>
+<path d="M770 745l120-10 22 16-120 15z" fill="#172226" stroke="#8c9b98" stroke-width="4"/>
+<path d="M790 742l-12-35 12-4 18 36M850 738l-10-35 12-4 16 35" fill="none" stroke="#9da9a2" stroke-width="6"/>
+</svg>
