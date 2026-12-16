@@ -15,13 +15,6 @@
 #define INV_MIN_VALOR           1000     // Valor mínimo para investir
 #define INV_MAX_VALOR           50000000 // Valor máximo para investir
 
-// Localização do Personagem NuInvest
-#define INV_NPC_SKIN            23
-#define INV_NPC_X               1129.6678
-#define INV_NPC_Y               -1725.5992
-#define INV_NPC_Z               13.9233
-#define INV_NPC_ANG             178.6064
-
 // Dialog exclusivo
 #define DIALOG_INV_DEPOSITAR    8840
 
@@ -43,9 +36,6 @@ static Text:TD_Inv_Global[12];
 static PlayerText:PTD_Inv_Player[MAX_PLAYERS][5];
 static bool:InvMenuAberto[MAX_PLAYERS];
 static TimerInvGlobal = -1;
-
-static ActorNuInvest = INVALID_ACTOR_ID;
-static Text3D:LabelNuInvest = Text3D:INVALID_3DTEXT_ID;
 
 // =========================================================================
 // SALVAMENTO E CARREGAMENTO POR JOGADOR (Direto em scriptfiles/)
@@ -204,48 +194,8 @@ static stock AtualizarTextDrawInvestimentos(playerid) {
     }
 }
 
-// =========================================================================
-// NPC DECORATIVO N U I N V E S T - INDEPENDENTE DO MENU
-// =========================================================================
-
-static stock Inv_CriarNPC() {
-    ActorNuInvest = CreateActor(INV_NPC_SKIN, INV_NPC_X, INV_NPC_Y, INV_NPC_Z, INV_NPC_ANG);
-    if(ActorNuInvest == INVALID_ACTOR_ID) return 0;
-
-    SetActorVirtualWorld(ActorNuInvest, 0);
-    SetActorInvulnerable(ActorNuInvest, true);
-    ApplyActorAnimation(ActorNuInvest, "DEALER", "DEALER_IDLE", 4.1, true, false, false, false, 0);
-    return 1;
-}
-
-static stock Inv_GarantirNPC() {
-    // Se o ator foi removido, cria outro com as mesmas configuracoes.
-    if(ActorNuInvest == INVALID_ACTOR_ID || !IsValidActor(ActorNuInvest)) {
-        ActorNuInvest = INVALID_ACTOR_ID;
-        return Inv_CriarNPC();
-    }
-
-    // Reforca mundo virtual, invulnerabilidade e posicao.
-    SetActorVirtualWorld(ActorNuInvest, 0);
-    SetActorInvulnerable(ActorNuInvest, true);
-
-    new Float:ax, Float:ay, Float:az;
-    GetActorPos(ActorNuInvest, ax, ay, az);
-
-    if(floatabs(ax - INV_NPC_X) > 0.05 ||
-       floatabs(ay - INV_NPC_Y) > 0.05 ||
-       floatabs(az - INV_NPC_Z) > 0.05) {
-        SetActorPos(ActorNuInvest, INV_NPC_X, INV_NPC_Y, INV_NPC_Z);
-        SetActorFacingAngle(ActorNuInvest, INV_NPC_ANG);
-        ApplyActorAnimation(ActorNuInvest, "DEALER", "DEALER_IDLE", 4.1, true, false, false, false, 0);
-    }
-    return 1;
-}
-
 forward Inv_TimerRendimento();
 public Inv_TimerRendimento() {
-    // O NPC e mantido independentemente do menu e dos investimentos.
-    Inv_GarantirNPC();
 
     new str[144];
     for(new playerid = 0; playerid < MAX_PLAYERS; playerid++) {
@@ -695,8 +645,6 @@ forward Inv_OnPlayerDisconnect(playerid, reason);
 public OnGameModeInit() {
 Inv_CriarTextDrawsGlobais();
 TimerInvGlobal = SetTimer("Inv_TimerRendimento", 1000, true);
-Inv_CriarNPC();
-LabelNuInvest = Create3DTextLabel("{00E5FF}[ Nu Investe ]\n{FFFFFF}Pressione {FFFF00}F", 0xFFFFFFFF, INV_NPC_X, INV_NPC_Y, INV_NPC_Z + 1.1, 15.0, 0, true);
 #if defined Inv_OnGameModeInit
 return Inv_OnGameModeInit();
 #else
@@ -720,14 +668,6 @@ for(new playerid = 0; playerid < MAX_PLAYERS; playerid++) {
     }
 }
 if(TimerInvGlobal != -1) KillTimer(TimerInvGlobal);
-if(ActorNuInvest != INVALID_ACTOR_ID) {
-DestroyActor(ActorNuInvest);
-ActorNuInvest = INVALID_ACTOR_ID;
-}
-if(LabelNuInvest != Text3D:INVALID_3DTEXT_ID) {
-Delete3DTextLabel(LabelNuInvest);
-LabelNuInvest = Text3D:INVALID_3DTEXT_ID;
-}
 for(new i = 0; i < sizeof(TD_Inv_Global); i++) {
 TextDrawDestroy(TD_Inv_Global[i]);
 }
