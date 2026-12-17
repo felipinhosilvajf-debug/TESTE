@@ -95,6 +95,41 @@ try {
 } catch (Throwable $e) {
     error_log('[VirtualBoost Dashboard] ' . $e->getMessage());
 }
+// Coins concedidas pela administração através do /darmoedas.
+$coinsDarmoedas = 0;
+
+try {
+    $diretorioPlayers = dirname(__DIR__)
+        . DIRECTORY_SEPARATOR . 'scriptfiles'
+        . DIRECTORY_SEPARATOR . 'Players';
+
+    $nickArquivo = preg_replace('/[^a-zA-Z0-9_]/', '', $nick);
+
+    $arquivoPlayer = $diretorioPlayers
+        . DIRECTORY_SEPARATOR . $nickArquivo . '.ini';
+
+    if (is_file($arquivoPlayer) && is_readable($arquivoPlayer)) {
+        $linhasPlayer = file(
+            $arquivoPlayer,
+            FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES
+        ) ?: [];
+
+        foreach ($linhasPlayer as $linhaPlayer) {
+            if (strpos($linhaPlayer, '=') === false) {
+                continue;
+            }
+
+            [$chave, $valor] = explode('=', $linhaPlayer, 2);
+
+            if (trim($chave) === 'ReceberCoins') {
+                $coinsDarmoedas = max(0, (int)trim($valor));
+                break;
+            }
+        }
+    }
+} catch (Throwable $e) {
+    error_log('[VirtualBoost Dashboard/ReceberCoins] ' . $e->getMessage());
+}
 
 // Skin atual salva na conta (ID SA-MP).
 $skinId = isset($d['Skin']) ? (int)$d['Skin'] : (isset($d['pSkin']) ? (int)$d['pSkin'] : (isset($d['SkinID']) ? (int)$d['SkinID'] : null));
@@ -218,101 +253,6 @@ main{padding:38px 0 70px}.eyebrow,.section-kicker{font-size:10px;font-weight:800
 @media(max-width:520px){.wallet-wrap{padding:20px}.wallet-art{width:80%;right:-35px;opacity:.16}.wallet-content{margin-top:24px}.wallet-numbers{gap:18px}.wallet-number strong{font-size:20px}.wallet-footer{font-size:7px}.documents-head{align-items:flex-start;flex-direction:column}.document-grid{gap:11px}.document-card{min-height:170px;padding:14px}.doc-title{font-size:19px;margin-top:17px}.doc-modal{padding:20px}.doc-line{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.document-card,.doc-overlay,.doc-modal{animation:none;transition:none}}
 
-
-/* VIRTUAL BOOST — painel claro */
-:root{--bg:#f2f9fd;--panel:#fff;--panel2:#edf8fc;--text:#15364d;--muted:#617e91;--cyan:#00aeca;--blue:#168bd0;--line:rgba(20,112,157,.16);--shadow:0 16px 42px rgba(20,91,125,.10)}
-body{background:#f2f9fd;color:#15364d}.topbar{background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);box-shadow:0 5px 22px rgba(20,91,125,.07)}.brand-logo{width:190px;max-height:76px}
-.topmeta{color:#58758a}.shell{color:#15364d}.pagehead p,.muted,.subtitle{color:#617e91}
-.card,.panel,.wallet-wrap,.document-card,.stat-card,.vehicle-card,.info-card{background:#fff!important;color:#15364d;border-color:var(--line)!important;box-shadow:0 12px 32px rgba(20,91,125,.08)}
-.wallet-wrap{background:linear-gradient(135deg,#fff,#e8f7fc)!important}.wallet-top,.wallet-brand{color:#15364d}.wallet-brand img{width:76px;height:auto;max-height:70px;object-fit:contain}.wallet-label,.wallet-number small,.doc-line span{color:#617e91}
-input,select,textarea{background:#f7fcff!important;color:#15364d!important;border-color:var(--line)!important}button,.vb-support-btn{background:linear-gradient(115deg,#168bd0,#00b9d3)!important;color:#fff!important}
-.logout{background:#f0f9fd;color:#176084;border:1px solid var(--line)}.eyebrow,.status.on{color:#008eaa}.status.off{color:#a65b5b}
-table th{background:#eaf7fc;color:#24536e}table td{border-color:var(--line);color:#31566d}
-@media(max-width:700px){.brand-logo{width:150px;max-height:64px}.topinner{background:#fff}}
-
-
-/* VIRTUAL BOOST — ajuste de contraste e leitura do dashboard */
-.wallet-wrap{background:linear-gradient(125deg,#ffffff 0%,#f2fbff 58%,#e5f7fc 100%)!important;border-color:rgba(0,151,190,.28)!important;box-shadow:0 18px 48px rgba(20,91,125,.13)}
-.wallet-wrap:before{background:radial-gradient(circle at 82% 12%,rgba(0,174,202,.13),transparent 38%),linear-gradient(125deg,transparent 45%,rgba(0,174,202,.035))}
-.wallet-art{opacity:.20;filter:drop-shadow(0 0 22px rgba(0,151,190,.16))}
-.wallet-brand strong,.wallet-name{color:#123c55!important;text-shadow:none!important}
-.wallet-brand small,.wallet-label,.wallet-number small{color:#54758a!important}
-.wallet-number strong{color:#174b68!important;text-shadow:none}
-.wallet-number.primary strong{color:#008eaa!important}
-.wallet-chip{background:#e8faff!important;color:#007e9d!important;border-color:rgba(0,151,190,.35)!important}
-.wallet-footer{color:#55788c!important;border-color:rgba(20,112,157,.18)!important}
-.documents-head h2{color:#153d56}
-.document-card{background:linear-gradient(145deg,#ffffff,#f1faff)!important;color:#15364d!important;border-color:rgba(20,112,157,.22)!important;box-shadow:0 12px 28px rgba(20,91,125,.10)}
-.document-card:hover,.document-card:focus-visible{border-color:#00aeca!important;box-shadow:0 18px 36px rgba(0,142,170,.18)}
-.doc-icon{background:#e4f8fd!important;color:#008eaa!important;border-color:rgba(0,151,190,.32)!important}
-.doc-code{color:#54758a!important}
-.doc-title{color:#153d56!important}
-.doc-sub{color:#58778a!important}
-.doc-open{color:#008eaa!important}
-.doc-card-watermark{color:rgba(0,142,170,.08)!important}
-.stat{background:linear-gradient(145deg,#ffffff,#f5fbfe)!important;border-color:rgba(20,112,157,.18)!important;box-shadow:0 10px 25px rgba(20,91,125,.07)}
-.stat small{color:#58778a!important}
-.stat strong{color:#174b68}
-.stat.money strong{color:#12845e!important}.stat.bank strong{color:#008eaa!important}.stat.coins strong{color:#a87916!important}
-.panel{background:linear-gradient(145deg,#ffffff,#f8fcfe)!important;color:#15364d!important}
-.panel h2{color:#153d56!important}
-.panel-head span,.section-kicker,.eyebrow{color:#008eaa!important}
-.data-row .label{color:#58778a!important}
-.data-row strong{color:#173f57!important}
-.status.on{color:#087e58!important}.status.off{color:#ad4545!important}
-.doc-modal{background:linear-gradient(145deg,#ffffff,#f1faff)!important;color:#15364d!important;border-color:rgba(0,151,190,.35)!important}
-.doc-modal-head h2{color:#153d56!important}
-.doc-modal-head small{color:#008eaa!important}
-.doc-modal-head{border-color:rgba(20,112,157,.18)!important}
-.doc-modal:before{color:rgba(0,142,170,.07)!important}
-.doc-close{background:#e9f8fc!important;color:#007f9e!important;border-color:rgba(0,151,190,.3)!important}
-.doc-line{border-color:rgba(20,112,157,.14)!important}
-.doc-line span{color:#58778a!important}
-.doc-line strong{color:#173f57!important}
-.doc-empty{color:#58778a!important}
-.doc-pill{background:#e8faff!important;color:#007e9d!important;border-color:rgba(0,151,190,.3)!important}
-.footer-note{color:#668397!important}
-@media(max-width:520px){.wallet-art{opacity:.12}.wallet-chip{font-size:8px}.wallet-number strong{font-size:20px}}
-
-
-/* VIRTUAL BOOST — contraste reforçado no dashboard */
-:root{--line:rgba(0,111,157,.30);--muted:#3f6177}
-body{color:#12364e}
-.topbar{border-bottom:2px solid #a8d8e6;box-shadow:0 6px 22px rgba(20,91,125,.12)}
-.topmeta,.pagehead p,.muted,.subtitle{color:#3e6278!important}
-.pagehead h1,.documents-head h2,.panel h2{color:#103b57!important}
-.eyebrow,.section-kicker,.panel-head span{color:#007f9e!important;font-weight:900}
-.card,.panel,.wallet-wrap,.document-card,.stat-card,.vehicle-card,.info-card,.stat{border:1.5px solid #a7d2e0!important;box-shadow:0 12px 30px rgba(20,91,125,.12)!important}
-.wallet-wrap{border:2px solid #79c8dc!important}
-.wallet-label,.wallet-brand small,.wallet-number small,.stat small,.doc-sub,.doc-code,.data-row .label{color:#3d6379!important}
-.wallet-name,.wallet-number strong,.stat strong,.data-row strong{color:#123f5b!important}
-.wallet-number.primary strong,.stat.bank strong{color:#007f9e!important}
-.wallet-chip{border:1.5px solid #00aeca!important}
-.wallet-footer{border-top:1.5px solid #a7d2e0!important;color:#3b6177!important}
-.document-card{border:1.5px solid #9ccbdc!important;background:linear-gradient(145deg,#fff,#edf9fd)!important}
-.document-card:hover,.document-card:focus-visible{border:2px solid #00aeca!important}
-.doc-icon{border:1.5px solid #79c8dc!important}
-.doc-title{color:#103b57!important}
-.doc-sub{color:#3b6076!important}
-.doc-open{color:#007f9e!important;font-weight:900}
-.stat{border:1.5px solid #a7d2e0!important}
-.panel{border:1.5px solid #a7d2e0!important}
-.data-row{border-bottom:1px solid #c2e0e9!important}
-table{border-collapse:separate;border-spacing:0}
-table th{background:#dff3fa!important;color:#164b67!important;border-bottom:2px solid #79bfd3!important}
-table td{color:#234e67!important;border-bottom:1px solid #c2dfe8!important}
-input,select,textarea{border:1.5px solid #9bcbdc!important;color:#123f58!important}
-input:focus,select:focus,textarea:focus{outline:2px solid rgba(0,174,202,.28);border-color:#00aeca!important}
-.logout{border:1.5px solid #8fc8d9!important;color:#14516e!important}
-.vb-support-btn{box-shadow:0 5px 15px rgba(0,142,170,.22)}
-.doc-modal{border:2px solid #79c8dc!important}
-.doc-line{border-bottom:1px solid #b9dce7!important}
-.doc-line span{color:#3e6378!important}
-.doc-line strong{color:#123f58!important}
-.footer-note{color:#3e6378!important;border-top:1px solid #b9dce7}
-.payment-notice{border:1.5px solid #56bda0!important}
-@media(max-width:700px){.topbar{border-bottom:2px solid #a8d8e6}.brand-logo{width:160px!important}}
-
 </style>
 <link rel="stylesheet" href="visual.css?v=1">
 </head>
@@ -345,6 +285,20 @@ input:focus,select:focus,textarea:focus{outline:2px solid rgba(0,174,202,.28);bo
   <?php if ($moedasAguardando > 0): ?>
   <section class="payment-notice" role="status" aria-live="polite"><strong>✓ Pagamento confirmado!</strong><p>Suas <span class="pending-coins"><?= number_format($moedasAguardando, 0, ',', '.') ?> Coins</span> estão aguardando seu resgate. Entre no servidor e use <b>/menuvip</b> → <b>Receber Moedas</b>.</p></section>
   <?php endif; ?>
+	<?php if ($coinsDarmoedas > 0): ?>
+<section class="payment-notice" role="status" aria-live="polite">
+    <strong>🎁 Você tem Coins para resgatar!</strong>
+    <p>
+        A administração disponibilizou
+        <span class="pending-coins">
+            <?= number_format($coinsDarmoedas, 0, ',', '.') ?> Coins
+        </span>
+        para sua conta!
+
+        Entre no servidor e resgate suas moedas pelo sistema de recebimento.
+    </p>
+</section>
+<?php endif; ?>
 
   <div class="documents-head"><div><div class="section-kicker">ARQUIVO PESSOAL</div><h2>Seus documentos</h2></div><p>Passe o mouse para visualizar · Clique para abrir</p></div>
   <section class="document-grid" aria-label="Documentos do cidadão">
