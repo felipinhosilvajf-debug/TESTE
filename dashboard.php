@@ -307,51 +307,30 @@ body{background:#f5f7fa!important;color:#172033!important}
 </style>
 
 
-<style id="vb-white-theme">
-:root{--bg:#fff;--panel:#fff;--panel2:#fff;--cyan:#333;--cyan2:#222;--text:#202124;--muted:#6b7280;--line:#e5e7eb;--green:#16834a;--red:#c62828;--gold:#8a6d1d;color-scheme:light}
-html,body{background:#fff!important;color:#202124!important}
-body{background:#fff!important}
-.vb-background,#vbParticles{display:none!important}
-.topbar{background:#fff!important;border-bottom:1px solid #e5e7eb!important;backdrop-filter:none!important}
-.brand,.brand span,.topmeta,.eyebrow,.section-kicker,.pagehead h1,.pagehead p,
-.id-label,.id-name,.field small,.field strong,.stamp,.stamp small,
-.payment-notice strong,.payment-notice p,.payment-notice b,.payment-notice .pending-coins,
-.stat small,.stat strong,.panel h2,.panel-head span,.data-row,.data-row .label,.data-row strong,
-.status,.footer-note,.wallet-brand small,.wallet-brand strong,.wallet-chip,.wallet-label,
-.wallet-name,.wallet-number small,.wallet-number strong,.wallet-footer,.documents-head h2,
-.documents-head p,.doc-code,.doc-title,.doc-sub,.doc-open,.doc-modal-head small,
-.doc-modal-head h2,.doc-line,.doc-line span,.doc-line strong,.doc-empty,.doc-pill{color:#202124!important}
-.logout{color:#333!important;border-color:#d1d5db!important;background:#fff!important}
-.logout:hover{background:#f3f4f6!important}
-.vb-support-btn{background:#fff!important;color:#202124!important;border:1px solid #d1d5db!important;box-shadow:none!important;animation:none!important}
-.vb-support-btn:before{display:none!important}.vb-support-btn span{color:#555!important;text-shadow:none!important}
+<style id="vb-white-cards-only">
+/* Tema branco somente nos cards; fundo, vídeo e partículas permanecem originais. */
 .id-card,.wallet-wrap,.stat,.panel,.document-card,.doc-modal{
- background:#fff!important;background-image:none!important;color:#202124!important;
- border:1px solid #e5e7eb!important;box-shadow:0 4px 16px rgba(0,0,0,.05)!important
+  background:#fff!important;
+  background-image:none!important;
+  color:#202124!important;
+  border:1px solid #e5e7eb!important;
+  box-shadow:0 4px 16px rgba(0,0,0,.08)!important;
 }
-.id-card:after,.wallet-wrap:before,.doc-modal:before{color:rgba(0,0,0,.035)!important}
+.id-card *, .wallet-wrap *, .stat *, .panel *, .document-card *, .doc-modal *{
+  color:#202124;
+}
+.payment-notice{
+  background:#fff!important;
+  color:#202124!important;
+  border:1px solid #e5e7eb!important;
+}
+.payment-notice *{color:#202124!important}
 .portrait{background:#f8f9fa!important;border:1px solid #e5e7eb!important}
-.portrait .skin-missing{color:#6b7280!important}
-.id-stamp{border-color:#e5e7eb!important}
-.stamp{border-color:#d1d5db!important;color:#333!important}
-.payment-notice{background:#fff!important;border:1px solid #e5e7eb!important;box-shadow:0 4px 14px rgba(0,0,0,.04)!important}
-.payment-notice:after{color:rgba(0,0,0,.06)!important}
-.stats .stat.money strong,.stats .stat.bank strong,.stats .stat.coins strong{color:#202124!important}
-.panel-head,.data-row,.wallet-footer,.doc-modal-head,.doc-line{border-color:#e5e7eb!important}
-.wallet-art{opacity:.06!important;filter:none!important}
-.wallet-brand img{filter:none!important}
-.wallet-chip,.doc-icon,.doc-pill{background:#f8f9fa!important;border:1px solid #e5e7eb!important;color:#333!important}
-.document-card{color:#202124!important;transform:none!important}
-.document-card:hover,.document-card:focus-visible{transform:translateY(-4px)!important;border-color:#bfc5cc!important;box-shadow:0 8px 22px rgba(0,0,0,.08)!important}
-.document-card:before{display:none!important}
-.doc-card-watermark{color:rgba(0,0,0,.045)!important}
-.doc-overlay{background:rgba(255,255,255,.88)!important;backdrop-filter:blur(8px)!important}
-.doc-modal{background:#fff!important}
-.doc-close{background:#f8f9fa!important;border:1px solid #d1d5db!important;color:#333!important}
-.doc-pill{color:#333!important}
-.status.on{color:#16834a!important}.status.off{color:#c62828!important}
-a{color:inherit}
-@media(max-width:760px){.id-card,.wallet-wrap,.panel,.stat,.document-card,.doc-modal{box-shadow:0 3px 12px rgba(0,0,0,.04)!important}}
+.wallet-chip,.doc-icon,.doc-pill{
+  background:#f8f9fa!important;
+  border:1px solid #e5e7eb!important;
+}
+.doc-overlay{background:rgba(0,0,0,.55)!important}
 </style>
 
 </head>
