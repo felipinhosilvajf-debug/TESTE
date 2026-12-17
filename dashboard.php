@@ -256,57 +256,6 @@ main{padding:38px 0 70px}.eyebrow,.section-kicker{font-size:10px;font-weight:800
 </style>
 <link rel="stylesheet" href="visual.css?v=1">
 
-<style id="vb-white-template">
-/* Tema branco — somente apresentação visual */
-:root{color-scheme:light;--bg:#f5f7fa;--panel:#fff;--panel2:#fff;--cyan:#2563eb;--cyan2:#1d4ed8;--text:#172033;--muted:#64748b;--line:#e2e8f0;--green:#15803d;--red:#dc2626;--gold:#a16207}
-html,body{background:#f5f7fa!important;color:#172033!important}
-body{background:#f5f7fa!important;color:#172033!important}
-.vb-background,#vbParticles{display:none!important}
-.topbar{background:#fff!important;border-bottom:1px solid #e2e8f0!important;backdrop-filter:none!important}
-.brand,.brand span,.topmeta,.pagehead h1,.pagehead p,.id-label,.id-name,.field small,.field strong,.stamp,.stamp small,
-.section-kicker,.documents-head h2,.documents-head p,.panel h2,.panel-head span,.data-row,.data-row .label,.data-row strong,
-.wallet-label,.wallet-name,.wallet-brand small,.wallet-brand strong,.wallet-number small,.wallet-number strong,
-.wallet-footer,.doc-title,.doc-sub,.doc-code,.doc-open,.doc-line,.doc-line span,.doc-line strong,.doc-modal-head h2,
-.doc-modal-head small,.doc-empty,.footer-note{color:#172033!important}
-.topmeta,.pagehead p,.field small,.id-label,.stamp small,.documents-head p,.data-row .label,.wallet-label,
-.wallet-brand small,.wallet-number small,.wallet-footer,.doc-sub,.doc-code,.doc-line span,.doc-empty,.footer-note{color:#64748b!important}
-.logout{color:#b91c1c!important;border-color:#fecaca!important}
-.vb-support-btn{background:#fff!important;color:#1d4ed8!important;border:1px solid #bfdbfe!important;box-shadow:none!important;animation:none!important}
-.vb-support-btn:before{display:none!important}
-.vb-support-btn span{color:#1d4ed8!important;text-shadow:none!important}
-.id-card,.wallet-wrap,.panel,.stat,.document-card,.doc-modal,.payment-notice{
- background:#fff!important;background-image:none!important;color:#172033!important;
- border:1px solid #e2e8f0!important;box-shadow:0 4px 18px rgba(15,23,42,.06)!important
-}
-.id-card:after,.wallet-wrap:before,.doc-modal:before{display:none!important}
-.portrait{background:#f1f5f9!important;border-color:#cbd5e1!important}
-.portrait .skin-missing{color:#64748b!important}
-.id-stamp{border-color:#e2e8f0!important}
-.stamp{border-color:#bfdbfe!important;color:#1d4ed8!important}
-.payment-notice{background:#eff6ff!important;border-color:#bfdbfe!important}
-.payment-notice strong,.payment-notice p,.payment-notice b,.payment-notice .pending-coins{color:#1e40af!important}
-.payment-notice:after{color:rgba(37,99,235,.10)!important}
-.stat.money strong{color:#15803d!important}.stat.bank strong{color:#1d4ed8!important}.stat.coins strong{color:#a16207!important}
-.panel-head,.data-row,.wallet-footer,.doc-modal-head{border-color:#e2e8f0!important}
-.wallet-wrap{border-radius:12px!important}
-.wallet-art{opacity:.07!important;filter:none!important}
-.wallet-brand img{filter:none!important}
-.wallet-chip,.doc-icon,.doc-pill{background:#eff6ff!important;border-color:#bfdbfe!important;color:#1d4ed8!important}
-.document-card{color:#172033!important;transform:none!important}
-.document-card:nth-child(n){--tilt:0deg!important}
-.document-card:hover,.document-card:focus-visible{border-color:#93c5fd!important;box-shadow:0 8px 24px rgba(37,99,235,.10)!important}
-.document-card:before{display:none!important}
-.doc-card-watermark{color:rgba(37,99,235,.06)!important}
-.doc-open{color:#1d4ed8!important}
-.doc-overlay{background:rgba(15,23,42,.35)!important;backdrop-filter:blur(4px)!important}
-.doc-modal{background:#fff!important}
-.doc-modal-head small{color:#1d4ed8!important}
-.doc-close{background:#f8fafc!important;color:#334155!important;border-color:#cbd5e1!important}
-.status.on{color:#15803d!important}.status.off{color:#dc2626!important}
-@media(prefers-reduced-motion:reduce){.vb-support-btn{animation:none!important}}
-</style>
-
-
 <style id="vb-white-cards-only">
 /* Tema branco somente nos cards; fundo, vídeo e partículas permanecem originais. */
 .id-card,.wallet-wrap,.stat,.panel,.document-card,.doc-modal{
