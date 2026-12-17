@@ -313,6 +313,9 @@ main{padding:38px 0 70px}.eyebrow,.section-kicker{font-size:10px;font-weight:800
 .payment-notice .pending-coins{color:#172033!important}
 .doc-pill,.wallet-chip,.doc-icon{color:#075985!important;font-weight:800!important}
 
+/* Marcas grandes dos cards (BENS, RP, ID e CNH) quase imperceptíveis. */
+.document-card .doc-card-watermark{color:#111827!important;opacity:.055!important;text-shadow:none!important;}
+
 </style>
 
 </head>
