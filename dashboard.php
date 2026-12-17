@@ -280,6 +280,39 @@ main{padding:38px 0 70px}.eyebrow,.section-kicker{font-size:10px;font-weight:800
   border:1px solid #e5e7eb!important;
 }
 .doc-overlay{background:rgba(0,0,0,.55)!important}
+
+/* Reforço de contraste e legibilidade em todos os cards brancos. */
+.id-card,.wallet-wrap,.stat,.panel,.document-card,.doc-modal,.payment-notice{
+  color:#172033!important;
+}
+.wallet-label,.wallet-number small,.wallet-brand small,.wallet-footer,
+.id-label,.field small,.documents-head p,.doc-sub,.doc-code,
+.data-row .label,.stat small,.doc-line span,.doc-empty{
+  color:#475569!important;
+  font-weight:700!important;
+}
+.wallet-name,.wallet-number strong,.wallet-brand strong,
+.id-name,.field strong,.stat strong,.panel h2,
+.doc-title,.doc-modal-head h2,.doc-line strong,.data-row strong{
+  color:#111827!important;
+  font-weight:800!important;
+  text-shadow:none!important;
+}
+.wallet-number strong{font-size:clamp(22px,3vw,28px)!important;line-height:1.2}
+.wallet-number.primary strong{color:#075985!important}
+.wallet-number small{font-size:10px!important;letter-spacing:1px!important}
+.wallet-label,.id-label,.field small,.stat small{font-size:10px!important}
+.wallet-name{font-size:clamp(25px,4vw,34px)!important}
+.stat small{color:#475569!important;font-weight:800!important}
+.stat strong{font-size:clamp(27px,3vw,34px)!important;line-height:1.15}
+.data-row .label{color:#475569!important}
+.data-row strong{color:#111827!important}
+.panel-head span,.section-kicker,.eyebrow,.doc-open,
+.doc-modal-head small{color:#075985!important;font-weight:800!important}
+.payment-notice strong,.payment-notice p,.payment-notice b,
+.payment-notice .pending-coins{color:#172033!important}
+.doc-pill,.wallet-chip,.doc-icon{color:#075985!important;font-weight:800!important}
+
 </style>
 
 </head>
