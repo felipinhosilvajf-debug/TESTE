@@ -6,6 +6,7 @@
 new portaoeb1, portaoeb2;
 forward FecharPortaoeb(idportao);
 new portaopcc;
+new timerPortaoEB[2], timerPortaoPCC;
 
 stock mapas1()
 {
@@ -539,14 +540,16 @@ stock AbrirPortaoEB(playerid, bool:viaComando = true)
     if(IsPlayerInRangeOfPoint(playerid, 4.0, 1370.436035, -1881.071044, 14.274226))
     {
         MoveDynamicObject(portaoeb1, 1370.436035, -1881.071044, 7.274226, 3.0);
-        SetTimerEx("FecharPortaoeb", 5000, false, "i", 1);
+        if(timerPortaoEB[0]) KillTimer(timerPortaoEB[0]);
+        timerPortaoEB[0] = SetTimerEx("FecharPortaoeb", 8000, false, "i", 1);
         SendClientMessage(playerid, 0x00E676FF, "[EXERCITO] Portao 1 aberto! Fechara automaticamente em 5 segundos.");
         return 1;
     }
     else if(IsPlayerInRangeOfPoint(playerid, 4.0, 1376.799926, -1881.841064, 14.274226))
     {
         MoveDynamicObject(portaoeb2, 1376.799926, -1881.841064, 7.274226, 3.0);
-        SetTimerEx("FecharPortaoeb", 5000, false, "i", 2);
+        if(timerPortaoEB[1]) KillTimer(timerPortaoEB[1]);
+        timerPortaoEB[1] = SetTimerEx("FecharPortaoeb", 8000, false, "i", 2);
         SendClientMessage(playerid, 0x00E676FF, "[EXERCITO] Portao 2 aberto! Fechara automaticamente em 5 segundos.");
         return 1;
     }
@@ -565,6 +568,8 @@ CMD:portaoeb(playerid, params[])
 
 public FecharPortaoeb(idportao)
 {
+    if(idportao < 1 || idportao > 2) return 0;
+    timerPortaoEB[idportao - 1] = 0;
     switch(idportao)
     {
         case 1: MoveDynamicObject(portaoeb1, 1370.436035, -1881.071044, 14.274226, 3.0);
@@ -576,6 +581,7 @@ public FecharPortaoeb(idportao)
 forward pccfechar();
 public pccfechar()
 {
+    timerPortaoPCC = 0;
     MoveDynamicObject(portaopcc, 1337.953247, -917.192687, 39.949813, 2.0);
     return 1;
 }
@@ -591,7 +597,8 @@ stock AbrirPortaoPCC(playerid, bool:aviso = true)
     if(IsPlayerInRangeOfPoint(playerid, 15.0, 1337.953247, -917.192687, 39.949813))
     {
         MoveDynamicObject(portaopcc, 1337.953247, -917.192687, 29.949813, 3.0);
-        SetTimer("pccfechar", 5000, false);
+        if(timerPortaoPCC) KillTimer(timerPortaoPCC);
+        timerPortaoPCC = SetTimer("pccfechar", 9000, false);
         SendClientMessage(playerid, 0x00E676FF, "[P.C.C] Portao 1 aberto! Fechara automaticamente em 5 segundos.");
         return 1;
     }
