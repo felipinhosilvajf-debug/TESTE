@@ -4,6 +4,10 @@ new portaocv;
 new portaogroove1, portaogroove2, portaogroove3, portaogroove4;
 forward FecharPortaoGroove(idportao);
 
+new timerPortaoCV;
+new timerPortaoGroove[4];
+new timerPortaoBope[3];
+
 stock CarregarMP_bope()
 {
     new tmpobjid;
@@ -616,17 +620,28 @@ stock CarregarMP_bope()
 
 // DAQUI PARA BAIXO FICA TUDO FORA DA FUNÇÃO:
 
-CMD:portaocv(playerid, params[])
+stock AbrirPortaoCV(playerid, bool:aviso = true)
 {
     if(PlayerInfo[playerid][pMembro] != 23 && PlayerInfo[playerid][pLider] != 23)
-        return SendClientMessage(playerid, 0xFF5252FF, "[ERRO] Voce nao faz parte do Comando Vermelho!");
-
-    if(IsPlayerInRangeOfPoint(playerid, 15.0, 2183.733886, -1761.380371, 17.497705))
     {
-        MoveDynamicObject(portaocv, 2183.733886, -1761.380371, 4.497705, 3.0);
-        SetTimerEx("cvfechar", 5000, false, "i", 1);
-        SendClientMessage(playerid, 0x00E676FF, "[C.V] Portao 1 aberto! Fechara automaticamente em 5 segundos.");
+        if(aviso) SendClientMessage(playerid, 0xFF5252FF, "[ERRO] Voce nao faz parte do Comando Vermelho!");
+        return 0;
     }
+    if(!IsPlayerInRangeOfPoint(playerid, 15.0, 2183.733886, -1761.380371, 17.497705))
+    {
+        if(aviso) SendClientMessage(playerid, 0xFF5252FF, "[ERRO] Voce nao esta perto do portao do C.V!");
+        return 0;
+    }
+    MoveDynamicObject(portaocv, 2183.733886, -1761.380371, 4.497705, 3.0);
+    if(timerPortaoCV) KillTimer(timerPortaoCV);
+    timerPortaoCV = SetTimer("cvfechar", 10000, false);
+    if(aviso) SendClientMessage(playerid, 0x00E676FF, "[C.V] Portao aberto! Fechara automaticamente apos a passagem.");
+    return 1;
+}
+
+CMD:portaocv(playerid, params[])
+{
+    AbrirPortaoCV(playerid, true);
     return 1;
 }
 
@@ -638,19 +653,22 @@ CMD:pbope(playerid, params[])
     if(IsPlayerInRangeOfPoint(playerid, 15.0, 2515.910156, -1777.359863, 12.504528))
     {
         MoveDynamicObject(portabope1, 2515.910156, -1777.359863, 4.504528, 3.0);
-        SetTimer("bopefechar1", 5000, false);
+        if(timerPortaoBope[0]) KillTimer(timerPortaoBope[0]);
+        timerPortaoBope[0] = SetTimerEx("FecharPortaoBope", 8000, false, "i", 1);
         SendClientMessage(playerid, 0x00E676FF, "[BOPE] Portao 1 aberto! Fechara automaticamente em 5 segundos.");
     }
     else if(IsPlayerInRangeOfPoint(playerid, 15.0, 2465.724121, -1779.941650, 12.545381))
     {
         MoveDynamicObject(portabope2, 2465.724121, -1779.941650, 4.545381, 3.0);
-        SetTimer("bopefechar2", 5000, false);
+        if(timerPortaoBope[1]) KillTimer(timerPortaoBope[1]);
+        timerPortaoBope[1] = SetTimerEx("FecharPortaoBope", 8000, false, "i", 2);
         SendClientMessage(playerid, 0x00E676FF, "[BOPE] Portao 2 aberto! Fechara automaticamente em 5 segundos.");
     }
     else if(IsPlayerInRangeOfPoint(playerid, 15.0, 2481.947265, -1779.999145, 12.545381))
     {
         MoveDynamicObject(portabope3, 2481.947265, -1779.999145, 4.545381, 3.0);
-        SetTimer("bopefechar3", 5000, false);
+        if(timerPortaoBope[2]) KillTimer(timerPortaoBope[2]);
+        timerPortaoBope[2] = SetTimerEx("FecharPortaoBope", 8000, false, "i", 3);
         SendClientMessage(playerid, 0x00E676FF, "[BOPE] Portao 3 aberto! Fechara automaticamente em 5 segundos.");
     }
     else
@@ -660,45 +678,47 @@ CMD:pbope(playerid, params[])
     return 1;
 }
 
-CMD:pgroove(playerid, params[])
+stock AbrirPortaoGroove(playerid, bool:aviso = true)
 {
     if(PlayerInfo[playerid][pMembro] != 15 && PlayerInfo[playerid][pLider] != 15)
-        return SendClientMessage(playerid, 0xFF5252FF, "[ERRO] Voce nao faz parte da Groove Street!");
+    {
+        if(aviso) SendClientMessage(playerid, 0xFF5252FF, "[ERRO] Voce nao faz parte da Groove Street!");
+        return 0;
+    }
+    new idportao = 0;
+    if(IsPlayerInRangeOfPoint(playerid, 15.0, 2429.979003, -1657.383544, 13.737383)) idportao = 1;
+    else if(IsPlayerInRangeOfPoint(playerid, 15.0, 2434.754150, -1629.299560, 13.737383)) idportao = 2;
+    else if(IsPlayerInRangeOfPoint(playerid, 15.0, 2479.379638, -1723.529907, 13.737383)) idportao = 3;
+    else if(IsPlayerInRangeOfPoint(playerid, 15.0, 2539.560546, -1714.842651, 13.737383)) idportao = 4;
+    if(!idportao)
+    {
+        if(aviso) SendClientMessage(playerid, 0xFF5252FF, "[ERRO] Voce nao esta perto de nenhum portao da Groove!");
+        return 0;
+    }
+    switch(idportao)
+    {
+        case 1: MoveDynamicObject(portaogroove1, 2429.979003, -1657.383544, 6.737383, 3.0);
+        case 2: MoveDynamicObject(portaogroove2, 2434.754150, -1629.299560, 6.737383, 3.0);
+        case 3: MoveDynamicObject(portaogroove3, 2479.379638, -1723.529907, 6.737383, 3.0);
+        case 4: MoveDynamicObject(portaogroove4, 2539.560546, -1714.842651, 6.737383, 3.0);
+    }
+    if(timerPortaoGroove[idportao - 1]) KillTimer(timerPortaoGroove[idportao - 1]);
+    timerPortaoGroove[idportao - 1] = SetTimerEx("FecharPortaoGroove", 8000, false, "i", idportao);
+    if(aviso) SendClientMessage(playerid, 0x00E676FF, "[GROOVE] Portao aberto! Fechara automaticamente apos a passagem.");
+    return 1;
+}
 
-    if(IsPlayerInRangeOfPoint(playerid, 15.0, 2429.979003, -1657.383544, 13.737383))
-    {
-        MoveDynamicObject(portaogroove1, 2429.979003, -1657.383544, 6.737383, 3.0);
-        SetTimerEx("FecharPortaoGroove", 5000, false, "i", 1);
-        SendClientMessage(playerid, 0x00E676FF, "[GROOVE] Portao 1 aberto! Fechara automaticamente em 5 segundos.");
-    }
-    else if(IsPlayerInRangeOfPoint(playerid, 15.0, 2434.754150, -1629.299560, 13.737383))
-    {
-        MoveDynamicObject(portaogroove2, 2434.754150, -1629.299560, 6.737383, 3.0);
-        SetTimerEx("FecharPortaoGroove", 5000, false, "i", 2);
-        SendClientMessage(playerid, 0x00E676FF, "[GROOVE] Portao 2 aberto! Fechara automaticamente em 5 segundos.");
-    }
-    else if(IsPlayerInRangeOfPoint(playerid, 15.0, 2479.379638, -1723.529907, 13.737383))
-    {
-        MoveDynamicObject(portaogroove3, 2479.379638, -1723.529907, 6.737383, 3.0);
-        SetTimerEx("FecharPortaoGroove", 5000, false, "i", 3);
-        SendClientMessage(playerid, 0x00E676FF, "[GROOVE] Portao 3 aberto! Fechara automaticamente em 5 segundos.");
-    }
-    else if(IsPlayerInRangeOfPoint(playerid, 15.0, 2539.560546, -1714.842651, 13.737383))
-    {
-        MoveDynamicObject(portaogroove4, 2539.560546, -1714.842651, 6.737383, 3.0);
-        SetTimerEx("FecharPortaoGroove", 5000, false, "i", 4);
-        SendClientMessage(playerid, 0x00E676FF, "[GROOVE] Portao 4 aberto! Fechara automaticamente em 5 segundos.");
-    }
-    else
-    {
-        SendClientMessage(playerid, 0xFF5252FF, "[ERRO] Voce nao esta perto de nenhum portao da Groove!");
-    }
+CMD:pgroove(playerid, params[])
+{
+    AbrirPortaoGroove(playerid, true);
     return 1;
 }
 
 
 public FecharPortaoGroove(idportao)
 {
+    if(idportao < 1 || idportao > 4) return 0;
+    timerPortaoGroove[idportao - 1] = 0;
     switch(idportao)
     {
         case 1: MoveDynamicObject(portaogroove1, 2429.979003, -1657.383544, 13.737383, 3.0);
@@ -713,6 +733,8 @@ public FecharPortaoGroove(idportao)
 forward FecharPortaoBope(idportao);
 public FecharPortaoBope(idportao)
 {
+    if(idportao < 1 || idportao > 3) return 0;
+    timerPortaoBope[idportao - 1] = 0;
     switch(idportao)
     {
         case 1: MoveDynamicObject(portabope1, 2515.910156, -1777.359863, 12.504528, 2.0);
@@ -725,6 +747,7 @@ public FecharPortaoBope(idportao)
 forward cvfechar();
 public cvfechar()
 {
+    timerPortaoCV = 0;
     MoveDynamicObject(portaocv, 2183.733886, -1761.380371, 17.497705, 2.0);
     return 1;
 }
@@ -747,49 +770,9 @@ public OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
             }
         }
 
-        // Portao CV (Org 23)
-        if(PlayerInfo[playerid][pMembro] == 23 || PlayerInfo[playerid][pLider] == 23)
-        {
-            if(IsPlayerInRangeOfPoint(playerid, 15.0, 2183.733886, -1761.380371, 17.497705))
-            {
-                MoveDynamicObject(portaocv, 2183.733886, -1761.380371, 17.497705, 3.0);
-                SetTimer("cvfechar", 5000, false);
-                return 1;
-            }
-        }
-
-        // Portoes Groove (Org 15)
-        if(PlayerInfo[playerid][pMembro] == 15 || PlayerInfo[playerid][pLider] == 15)
-        {
-            if(IsPlayerInRangeOfPoint(playerid, 15.0, 2429.979003, -1657.383544, 13.737383))
-            {
-                MoveDynamicObject(portaogroove1, 2429.979003, -1657.383544, 6.737383, 3.0);
-                SetTimerEx("FecharPortaoGroove", 5000, false, "i", 1);
-                SendClientMessage(playerid, 0x00E676FF, "[GROOVE] Portao 1 aberto! Fechara automaticamente em 5 segundos.");
-                return 1;
-            }
-            else if(IsPlayerInRangeOfPoint(playerid, 15.0, 2434.754150, -1629.299560, 13.737383))
-            {
-                MoveDynamicObject(portaogroove2, 2434.754150, -1629.299560, 6.737383, 3.0);
-                SetTimerEx("FecharPortaoGroove", 5000, false, "i", 2);
-                SendClientMessage(playerid, 0x00E676FF, "[GROOVE] Portao 2 aberto! Fechara automaticamente em 5 segundos.");
-                return 1;
-            }
-            else if(IsPlayerInRangeOfPoint(playerid, 15.0, 2479.379638, -1723.529907, 13.737383))
-            {
-                MoveDynamicObject(portaogroove3, 2479.379638, -1723.529907, 6.737383, 3.0);
-                SetTimerEx("FecharPortaoGroove", 5000, false, "i", 3);
-                SendClientMessage(playerid, 0x00E676FF, "[GROOVE] Portao 3 aberto! Fechara automaticamente em 5 segundos.");
-                return 1;
-            }
-            else if(IsPlayerInRangeOfPoint(playerid, 15.0, 2539.560546, -1714.842651, 13.737383))
-            {
-                MoveDynamicObject(portaogroove4, 2539.560546, -1714.842651, 6.737383, 3.0);
-                SetTimerEx("FecharPortaoGroove", 5000, false, "i", 4);
-                SendClientMessage(playerid, 0x00E676FF, "[GROOVE] Portao 4 aberto! Fechara automaticamente em 5 segundos.");
-                return 1;
-            }
-        }
+        // Usa exatamente a mesma rotina para comando e buzina.
+        if(AbrirPortaoCV(playerid, false)) return 1;
+        if(AbrirPortaoGroove(playerid, false)) return 1;
     }
 
     #if defined MPBOPE_OnPlayerKeyStateChange
