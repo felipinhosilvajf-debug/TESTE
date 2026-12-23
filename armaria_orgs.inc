@@ -190,7 +190,7 @@ stock CriarTextDrawsGlobaisArmaria()
     // Fundo principal
     AG_TD(0) = TextDrawCreate(150.0, 110.0, "_");
     TextDrawFont(AG_TD(0), 1);
-    TextDrawLetterSize(AG_TD(0), 0.6, 30.0);
+    TextDrawLetterSize(AG_TD(0), 0.6, 41.5);
     TextDrawTextSize(AG_TD(0), 490.0, 0.0);
     TextDrawUseBox(AG_TD(0), 1);
     TextDrawBoxColor(AG_TD(0), 0x1E293BF5);
@@ -242,8 +242,30 @@ stock CriarTextDrawsGlobaisArmaria()
     TextDrawBoxColor(AG_TD(7), 0x0D9488FF);
     TextDrawSetSelectable(AG_TD(7), 1);
 
+    // Botao Arma de Shock (somente organizacoes policiais)
+    AG_TD(8) = TextDrawCreate(320.0, 357.0, "PEGAR ARMA DE SHOCK");
+    TextDrawFont(AG_TD(8), 2);
+    TextDrawLetterSize(AG_TD(8), 0.20, 1.05);
+    TextDrawTextSize(AG_TD(8), 18.0, 220.0);
+    TextDrawAlignment(AG_TD(8), 2);
+    TextDrawColor(AG_TD(8), 0xFFFFFFFF);
+    TextDrawUseBox(AG_TD(8), 1);
+    TextDrawBoxColor(AG_TD(8), 0x7C3AEDFF);
+    TextDrawSetSelectable(AG_TD(8), 1);
+
+    // Botao Escudo (somente organizacoes policiais)
+    AG_TD(9) = TextDrawCreate(320.0, 388.0, "EQUIPAR / RETIRAR ESCUDO");
+    TextDrawFont(AG_TD(9), 2);
+    TextDrawLetterSize(AG_TD(9), 0.20, 1.05);
+    TextDrawTextSize(AG_TD(9), 18.0, 220.0);
+    TextDrawAlignment(AG_TD(9), 2);
+    TextDrawColor(AG_TD(9), 0xFFFFFFFF);
+    TextDrawUseBox(AG_TD(9), 1);
+    TextDrawBoxColor(AG_TD(9), 0xB45309FF);
+    TextDrawSetSelectable(AG_TD(9), 1);
+
     // Aviso Anti-Abuso (Caixa vermelha/alerta)
-    AG_TD(5) = TextDrawCreate(320.0, 357.0, "~r~AVISO: ~w~Uso exclusivo em servico. Abuso de arsenal ou venda~n~de armas resulta em punicao administrativa.");
+    AG_TD(5) = TextDrawCreate(320.0, 421.0, "~r~AVISO: ~w~Uso exclusivo em servico. Abuso de arsenal ou venda~n~de armas resulta em punicao administrativa.");
     TextDrawFont(AG_TD(5), 1);
     TextDrawLetterSize(AG_TD(5), 0.155, 0.78);
     TextDrawAlignment(AG_TD(5), 2);
@@ -263,7 +285,7 @@ stock CriarTextDrawsGlobaisArmaria()
     TextDrawBoxColor(AG_TD(6), 0x0284C7FF); // Azul destaque
     TextDrawSetSelectable(AG_TD(6), 1);
 
-    for(new i = 0; i < 8; i++)
+    for(new i = 0; i < 10; i++)
     {
         TextDrawSetOutline(AG_TD(i), 0);
         TextDrawSetShadow(AG_TD(i), 0);
@@ -346,9 +368,14 @@ stock AbrirMenuArmaria(playerid, slot)
     CriarTextDrawsPlayerArmaria(playerid, orgid);
 
     for(new i = 0; i < 6; i++) TextDrawShowForPlayer(playerid, AG_TD(i));
-    if(IsOrgPolicialArmaria(orgid)) TextDrawShowForPlayer(playerid, AG_TD(6));
+    if(IsOrgPolicialArmaria(orgid))
+    {
+        TextDrawShowForPlayer(playerid, AG_TD(6));
+        TextDrawShowForPlayer(playerid, AG_TD(8));
+        TextDrawShowForPlayer(playerid, AG_TD(9));
+    }
     TextDrawShowForPlayer(playerid, AG_TD(7));
-    
+
     for(new i = 0; i < 9; i++) PlayerTextDrawShow(playerid, AP_TD(i));
 
     ArmariaAberta[playerid] = true;
@@ -370,7 +397,7 @@ stock FecharMenuArmaria(playerid)
         TimerDistanciaArmaria[playerid] = -1;
     }
 
-    for(new i = 0; i < 8; i++) TextDrawHideForPlayer(playerid, AG_TD(i));
+    for(new i = 0; i < 10; i++) TextDrawHideForPlayer(playerid, AG_TD(i));
     DestruirTextDrawsPlayerArmaria(playerid);
     ArmariaAberta[playerid] = false;
     ArmariaAtualPlayer[playerid] = -1;
@@ -407,12 +434,42 @@ stock EntregarEquipamentoOrg(playerid, slot, itemIndex = -1)
         return 1;
     }
 
+    // Shock e escudo sao exclusivos das organizacoes policiais.
+    if((itemIndex == -3 || itemIndex == -4) && !IsOrgPolicialArmaria(orgid))
+    {
+        SendClientMessage(playerid, 0xFF5252FF, "[ERRO] Este equipamento e exclusivo das organizacoes policiais!");
+        return 1;
+    }
+
     new armas[ARMAS_POR_KIT], municao[ARMAS_POR_KIT];
     ObterKitOrg(orgid, armas, municao);
 
     new bool:recebeuAlgo = false;
 
-    if(itemIndex == -2) // Botao: Pegar somente colete
+    if(itemIndex == -3) // Botao: Arma de shock
+    {
+        GivePlayerWeaponEx(playerid, 33, 10);
+        SendClientMessage(playerid, 0xFF5252FF, "Voce equipou sua arma de shock!");
+        SendClientMessage(playerid, 0xFF5252FF, "Obs: Use no procurado somente se ele tentar fugir. Uso indevido pode gerar punicao!");
+        TogglePlayerControllable(playerid, 1);
+    }
+    else if(itemIndex == -4) // Botao: Alternar escudo
+    {
+        if(escudocop[playerid] == 0)
+        {
+            SetPlayerAttachedObject(playerid, 9, 18637, 13, 0.35, 0.0, 0.0, 0.0, 0.0, 180.0);
+            TogglePlayerControllable(playerid, 1);
+            SendClientMessage(playerid, 0xFF5252FF, "Voce colocou o escudo de batalha!");
+            escudocop[playerid] = 1;
+        }
+        else
+        {
+            RemovePlayerAttachedObject(playerid, 9);
+            SendClientMessage(playerid, 0xFF5252FF, "Voce retirou seu escudo de batalha!");
+            escudocop[playerid] = 0;
+        }
+    }
+    else if(itemIndex == -2) // Botao: Pegar somente colete
     {
         new Float:coleteAtual;
         GetPlayerArmour(playerid, coleteAtual);
@@ -514,6 +571,16 @@ public OnPlayerClickTextDraw(playerid, Text:clickedid)
         if(clickedid == AG_TD(7))
         {
             EntregarEquipamentoOrg(playerid, ArmariaAtualPlayer[playerid], -2);
+            return 1;
+        }
+        if(clickedid == AG_TD(8))
+        {
+            EntregarEquipamentoOrg(playerid, ArmariaAtualPlayer[playerid], -3);
+            return 1;
+        }
+        if(clickedid == AG_TD(9))
+        {
+            EntregarEquipamentoOrg(playerid, ArmariaAtualPlayer[playerid], -4);
             return 1;
         }
     }
