@@ -231,8 +231,19 @@ stock CriarTextDrawsGlobaisArmaria()
     TextDrawBoxColor(AG_TD(4), 0x059669FF);
     TextDrawSetSelectable(AG_TD(4), 1);
 
+    // Botao Pegar Colete Individual
+    AG_TD(7) = TextDrawCreate(320.0, 326.0, "PEGAR COLETE INDIVIDUAL");
+    TextDrawFont(AG_TD(7), 2);
+    TextDrawLetterSize(AG_TD(7), 0.20, 1.05);
+    TextDrawTextSize(AG_TD(7), 18.0, 220.0);
+    TextDrawAlignment(AG_TD(7), 2);
+    TextDrawColor(AG_TD(7), 0xFFFFFFFF);
+    TextDrawUseBox(AG_TD(7), 1);
+    TextDrawBoxColor(AG_TD(7), 0x0D9488FF);
+    TextDrawSetSelectable(AG_TD(7), 1);
+
     // Aviso Anti-Abuso (Caixa vermelha/alerta)
-    AG_TD(5) = TextDrawCreate(320.0, 326.0, "~r~AVISO: ~w~Uso exclusivo em servico. Abuso de arsenal ou venda~n~de armas resulta em punicao administrativa.");
+    AG_TD(5) = TextDrawCreate(320.0, 357.0, "~r~AVISO: ~w~Uso exclusivo em servico. Abuso de arsenal ou venda~n~de armas resulta em punicao administrativa.");
     TextDrawFont(AG_TD(5), 1);
     TextDrawLetterSize(AG_TD(5), 0.155, 0.78);
     TextDrawAlignment(AG_TD(5), 2);
@@ -252,7 +263,7 @@ stock CriarTextDrawsGlobaisArmaria()
     TextDrawBoxColor(AG_TD(6), 0x0284C7FF); // Azul destaque
     TextDrawSetSelectable(AG_TD(6), 1);
 
-    for(new i = 0; i < 7; i++)
+    for(new i = 0; i < 8; i++)
     {
         TextDrawSetOutline(AG_TD(i), 0);
         TextDrawSetShadow(AG_TD(i), 0);
@@ -336,6 +347,7 @@ stock AbrirMenuArmaria(playerid, slot)
 
     for(new i = 0; i < 6; i++) TextDrawShowForPlayer(playerid, AG_TD(i));
     if(IsOrgPolicialArmaria(orgid)) TextDrawShowForPlayer(playerid, AG_TD(6));
+    TextDrawShowForPlayer(playerid, AG_TD(7));
     
     for(new i = 0; i < 9; i++) PlayerTextDrawShow(playerid, AP_TD(i));
 
@@ -358,7 +370,7 @@ stock FecharMenuArmaria(playerid)
         TimerDistanciaArmaria[playerid] = -1;
     }
 
-    for(new i = 0; i < 7; i++) TextDrawHideForPlayer(playerid, AG_TD(i));
+    for(new i = 0; i < 8; i++) TextDrawHideForPlayer(playerid, AG_TD(i));
     DestruirTextDrawsPlayerArmaria(playerid);
     ArmariaAberta[playerid] = false;
     ArmariaAtualPlayer[playerid] = -1;
@@ -400,7 +412,19 @@ stock EntregarEquipamentoOrg(playerid, slot, itemIndex = -1)
 
     new bool:recebeuAlgo = false;
 
-    if(itemIndex == -1) // Botao: Pegar Equipamento Completo
+    if(itemIndex == -2) // Botao: Pegar somente colete
+    {
+        new Float:coleteAtual;
+        GetPlayerArmour(playerid, coleteAtual);
+        if(coleteAtual >= 100.0)
+            SendClientMessage(playerid, 0xFF5252FF, "[AVISO] Voce ja esta com o colete no maximo!");
+        else
+        {
+            SetPlayerArmour(playerid, 100.0);
+            SendClientMessage(playerid, 0x00E676FF, "[ARMARIA] Colete individual equipado com sucesso!");
+        }
+    }
+    else if(itemIndex == -1) // Botao: Pegar Equipamento Completo
     {
         for(new s = 0; s < ARMAS_POR_KIT; s++)
         {
@@ -485,6 +509,11 @@ public OnPlayerClickTextDraw(playerid, Text:clickedid)
         {
             FecharMenuArmaria(playerid);
             ForT:batercartao(playerid, #);
+            return 1;
+        }
+        if(clickedid == AG_TD(7))
+        {
+            EntregarEquipamentoOrg(playerid, ArmariaAtualPlayer[playerid], -2);
             return 1;
         }
     }
