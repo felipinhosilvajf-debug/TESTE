@@ -188,7 +188,7 @@ stock ObterModeloArma(armaid)
 stock CriarTextDrawsGlobaisArmaria()
 {
     // Fundo principal
-    AG_TD(0) = TextDrawCreate(150.0, 110.0, "_");
+    AG_TD(0) = TextDrawCreate(150.0, 98.0, "_");
     TextDrawFont(AG_TD(0), 1);
     TextDrawLetterSize(AG_TD(0), 0.6, 41.5);
     TextDrawTextSize(AG_TD(0), 490.0, 0.0);
@@ -204,13 +204,13 @@ stock CriarTextDrawsGlobaisArmaria()
     TextDrawBoxColor(AG_TD(1), 0x0F172AFF);
 
     // Subtitulo
-    AG_TD(2) = TextDrawCreate(160.0, 114.0, "ARSENAL DA ORGANIZACAO");
+    AG_TD(2) = TextDrawCreate(160.0, 102.0, "ARSENAL DA ORGANIZACAO");
     TextDrawFont(AG_TD(2), 1);
     TextDrawLetterSize(AG_TD(2), 0.16, 0.75);
     TextDrawColor(AG_TD(2), 0x22D3EEFF);
 
     // Botao Fechar (X)
-    AG_TD(3) = TextDrawCreate(465.0, 117.0, "FECHAR");
+    AG_TD(3) = TextDrawCreate(465.0, 105.0, "FECHAR");
     TextDrawFont(AG_TD(3), 2);
     TextDrawLetterSize(AG_TD(3), 0.17, 0.9);
     TextDrawTextSize(AG_TD(3), 18.0, 42.0);
@@ -221,7 +221,7 @@ stock CriarTextDrawsGlobaisArmaria()
     TextDrawSetSelectable(AG_TD(3), 1);
 
     // Botao Pegar Tudo
-    AG_TD(4) = TextDrawCreate(320.0, 295.0, "PEGAR EQUIPAMENTO COMPLETO");
+    AG_TD(4) = TextDrawCreate(320.0, 283.0, "PEGAR EQUIPAMENTO COMPLETO");
     TextDrawFont(AG_TD(4), 2);
     TextDrawLetterSize(AG_TD(4), 0.22, 1.15);
     TextDrawTextSize(AG_TD(4), 20.0, 220.0);
@@ -232,7 +232,7 @@ stock CriarTextDrawsGlobaisArmaria()
     TextDrawSetSelectable(AG_TD(4), 1);
 
     // Botao Pegar Colete Individual
-    AG_TD(7) = TextDrawCreate(320.0, 326.0, "PEGAR COLETE INDIVIDUAL");
+    AG_TD(7) = TextDrawCreate(320.0, 314.0, "PEGAR COLETE INDIVIDUAL");
     TextDrawFont(AG_TD(7), 2);
     TextDrawLetterSize(AG_TD(7), 0.20, 1.05);
     TextDrawTextSize(AG_TD(7), 18.0, 220.0);
@@ -243,7 +243,7 @@ stock CriarTextDrawsGlobaisArmaria()
     TextDrawSetSelectable(AG_TD(7), 1);
 
     // Botao Arma de Shock (somente organizacoes policiais)
-    AG_TD(8) = TextDrawCreate(320.0, 357.0, "PEGAR ARMA DE SHOCK");
+    AG_TD(8) = TextDrawCreate(320.0, 345.0, "PEGAR ARMA DE SHOCK");
     TextDrawFont(AG_TD(8), 2);
     TextDrawLetterSize(AG_TD(8), 0.20, 1.05);
     TextDrawTextSize(AG_TD(8), 18.0, 220.0);
@@ -254,7 +254,7 @@ stock CriarTextDrawsGlobaisArmaria()
     TextDrawSetSelectable(AG_TD(8), 1);
 
     // Botao Escudo (somente organizacoes policiais)
-    AG_TD(9) = TextDrawCreate(320.0, 388.0, "EQUIPAR / RETIRAR ESCUDO");
+    AG_TD(9) = TextDrawCreate(320.0, 376.0, "EQUIPAR / RETIRAR ESCUDO");
     TextDrawFont(AG_TD(9), 2);
     TextDrawLetterSize(AG_TD(9), 0.20, 1.05);
     TextDrawTextSize(AG_TD(9), 18.0, 220.0);
@@ -265,7 +265,7 @@ stock CriarTextDrawsGlobaisArmaria()
     TextDrawSetSelectable(AG_TD(9), 1);
 
     // Aviso Anti-Abuso (Caixa vermelha/alerta)
-    AG_TD(5) = TextDrawCreate(320.0, 421.0, "~r~AVISO: ~w~Uso exclusivo em servico. Abuso de arsenal ou venda~n~de armas resulta em punicao administrativa.");
+    AG_TD(5) = TextDrawCreate(320.0, 409.0, "~r~AVISO: ~w~Uso exclusivo em servico. Abuso de arsenal ou venda~n~de armas resulta em punicao administrativa.");
     TextDrawFont(AG_TD(5), 1);
     TextDrawLetterSize(AG_TD(5), 0.155, 0.78);
     TextDrawAlignment(AG_TD(5), 2);
@@ -275,7 +275,7 @@ stock CriarTextDrawsGlobaisArmaria()
     TextDrawTextSize(AG_TD(5), 0.0, 320.0);
 	
 	// Botao Bater Cartao (Servico)
-    AG_TD(6) = TextDrawCreate(320.0, 270.0, "BATER CARTAO (SERVICO)");
+    AG_TD(6) = TextDrawCreate(320.0, 258.0, "BATER CARTAO (SERVICO)");
     TextDrawFont(AG_TD(6), 2);
     TextDrawLetterSize(AG_TD(6), 0.20, 1.05);
     TextDrawTextSize(AG_TD(6), 18.0, 220.0);
@@ -314,7 +314,7 @@ stock CriarTextDrawsPlayerArmaria(playerid, orgid)
     ObterNomeOrgArmaria(orgid, nomeOrg, sizeof(nomeOrg));
     ObterKitOrg(orgid, armas, municao);
 
-    AP_TD(0) = CreatePlayerTextDraw(playerid, 160.0, 123.0, nomeOrg);
+    AP_TD(0) = CreatePlayerTextDraw(playerid, 160.0, 111.0, nomeOrg);
     PlayerTextDrawFont(playerid, AP_TD(0), 2);
     PlayerTextDrawLetterSize(playerid, AP_TD(0), 0.30, 1.3);
     PlayerTextDrawColor(playerid, AP_TD(0), 0xFFFFFFFF);
@@ -324,7 +324,7 @@ stock CriarTextDrawsPlayerArmaria(playerid, orgid)
         ArmaEscolhidaKit[playerid][s] = armas[s];
         new Float:posX = 162.0 + (s * 80.0);
 
-        AP_TD(1 + s) = CreatePlayerTextDraw(playerid, posX, 160.0, "_");
+        AP_TD(1 + s) = CreatePlayerTextDraw(playerid, posX, 148.0, "_");
         PlayerTextDrawFont(playerid, AP_TD(1 + s), 5);
         PlayerTextDrawTextSize(playerid, AP_TD(1 + s), 72.0, 95.0);
         PlayerTextDrawUseBox(playerid, AP_TD(1 + s), 1);
@@ -339,7 +339,7 @@ stock CriarTextDrawsPlayerArmaria(playerid, orgid)
         if(armas[s] > 0) format(infoStr, sizeof(infoStr), "Municao: %d", municao[s]);
         else format(infoStr, sizeof(infoStr), "Vazio");
 
-        AP_TD(5 + s) = CreatePlayerTextDraw(playerid, posX + 36.0, 260.0, infoStr);
+        AP_TD(5 + s) = CreatePlayerTextDraw(playerid, posX + 36.0, 248.0, infoStr);
         PlayerTextDrawFont(playerid, AP_TD(5 + s), 1);
         PlayerTextDrawLetterSize(playerid, AP_TD(5 + s), 0.16, 0.8);
         PlayerTextDrawAlignment(playerid, AP_TD(5 + s), 2);
