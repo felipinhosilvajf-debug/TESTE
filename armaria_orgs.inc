@@ -190,7 +190,7 @@ stock CriarTextDrawsGlobaisArmaria()
     // Fundo principal
     AG_TD(0) = TextDrawCreate(150.0, 98.0, "_");
     TextDrawFont(AG_TD(0), 1);
-    TextDrawLetterSize(AG_TD(0), 0.6, 41.5);
+    TextDrawLetterSize(AG_TD(0), 0.6, 39.5);
     TextDrawTextSize(AG_TD(0), 490.0, 0.0);
     TextDrawUseBox(AG_TD(0), 1);
     TextDrawBoxColor(AG_TD(0), 0x1E293BF5);
