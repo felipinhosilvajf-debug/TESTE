@@ -1,1124 +1,885 @@
-==================================================================
-= Multi Theft Auto: San Andreas v1.6
-==================================================================
-= Server name      : Virtual Boost RolePlay
-= Server IP address: auto
-= Server port      : 22003
-= 
-= Log file         : ..idor/server/mods/deathmatch/logs/server.log
-= Maximum players  : 32
-= HTTP port        : 22005
-= Voice Chat       : Disabled
-= Bandwidth saving : Medium
-==================================================================
-[2026-12-26 13:45:34] Resource 'pAttach' requests some acl rights. Use the command 'aclrequest list pAttach'
-[2026-12-26 13:45:34] Resources: 255 loaded, 0 failed
-[2026-12-26 13:45:54] MODULE: Loaded "mtax" (1.00) by "MTAX:SA <git@mtaxsa>"
-[2026-12-26 13:45:54] Starting resources...
-[2026-12-26 13:45:54] Server minclientversion is now 1.6.0-9.24109.0
-[2026-12-26 13:45:54] ERROR: Couldn't find resource helpmanager. Check it exists.
-[2026-12-26 13:45:54] ERROR: Couldn't find resource voice. Check it exists.
-[2026-12-26 13:45:54] startResource: Resource 'AG_Acougueiro' started
-[2026-12-26 13:45:54] INFO: Iniciando recurso: AG_Acougueiro
-[2026-12-26 13:45:54] Querying MTA master server... success! (Auto detected IP:163.245.202.163)
-[2026-12-26 13:45:54] Authorized serial account protection is enabled for the ACL group(s): `Admin`  See http://multitheftauto.com/authserial
-[2026-12-26 13:45:54] WARNING: <owner_email_address> not set
-[2026-12-26 13:45:54] Server started and is ready to accept connections!
-[2026-12-26 13:45:54] To stop the server, type 'shutdown' or press Ctrl-C
-[2026-12-26 13:45:54] Type 'help' for a list of commands.
-[2026-12-26 13:45:54] Starting AG_Carregador
-[2026-12-26 13:45:54] startResource: Resource 'AG_Carregador' started
-[2026-12-26 13:45:54] INFO: Iniciando recurso: AG_Carregador
-[2026-12-26 13:45:54] Starting AG_Delivery
-[2026-12-26 13:45:54] startResource: Resource 'AG_Delivery' started
-[2026-12-26 13:45:54] INFO: Iniciando recurso: AG_Delivery
-[2026-12-26 13:45:54] Starting AG_Minerador
-[2026-12-26 13:45:54] startResource: Resource 'AG_Minerador' started
-[2026-12-26 13:45:54] INFO: Iniciando recurso: AG_Minerador
-[2026-12-26 13:45:55] Starting AG_Montadora
-[2026-12-26 13:45:55] startResource: Resource 'AG_Montadora' started
-[2026-12-26 13:45:55] INFO: Iniciando recurso: AG_Montadora
-[2026-12-26 13:45:55] Starting AG_Pescador
-[2026-12-26 13:45:55] startResource: Resource 'AG_Pescador' started
-[2026-12-26 13:45:55] INFO: Iniciando recurso: AG_Pescador
-[2026-12-26 13:45:55] Starting AG_Reciclagem
-[2026-12-26 13:45:55] startResource: Resource 'AG_Reciclagem' started
-[2026-12-26 13:45:55] INFO: Iniciando recurso: AG_Reciclagem
-[2026-12-26 13:45:55] Starting AntiDV
-[2026-12-26 13:45:55] startResource: Resource 'AntiDV' started
-[2026-12-26 13:45:55] INFO: Iniciando recurso: AntiDV
-[2026-12-26 13:45:55] Starting AntiDescarrilhamento
-[2026-12-26 13:45:55] startResource: Resource 'AntiDescarrilhamento' started
-[2026-12-26 13:45:55] INFO: Iniciando recurso: AntiDescarrilhamento
-[2026-12-26 13:45:56] Starting AntiHeliKill
-[2026-12-26 13:45:56] startResource: Resource 'AntiHeliKill' started
-[2026-12-26 13:45:56] INFO: Iniciando recurso: AntiHeliKill
-[2026-12-26 13:45:56] Starting AntiNoob
-[2026-12-26 13:45:56] startResource: Resource 'AntiNoob' started
-[2026-12-26 13:45:56] INFO: Iniciando recurso: AntiNoob
-[2026-12-26 13:45:56] Starting AntiNuvem
-[2026-12-26 13:45:56] startResource: Resource 'AntiNuvem' started
-[2026-12-26 13:45:56] INFO: Iniciando recurso: AntiNuvem
-[2026-12-26 13:45:56] Starting AntiPassaros
-[2026-12-26 13:45:56] startResource: Resource 'AntiPassaros' started
-[2026-12-26 13:45:56] INFO: Iniciando recurso: AntiPassaros
-[2026-12-26 13:45:56] Starting FR_DxMessages
-[2026-12-26 13:45:57] startResource: Resource 'FR_DxMessages' started
-[2026-12-26 13:45:57] INFO: Iniciando recurso: FR_DxMessages
-[2026-12-26 13:45:57] WARNING: PEGASUS_AC/sSchootz.lua(Line 348) [Server] getVehicleNameFromID is deprecated and may not work in future versions. Please replace with getVehicleNameFromModel.
-[2026-12-26 13:45:57] WARNING: PEGASUS_AC <min_mta_version> section in the meta.xml is incorrect or missing (expected at least client 1.5.6-9.18728 because of 'cSchootz.luac')
-[2026-12-26 13:45:57] Some files in 'PEGASUS_AC' use deprecated functions.
-[2026-12-26 13:45:57] Use the 'upgrade' command to perform a basic upgrade of resources.
-[2026-12-26 13:45:57] WARNING: PEGASUS_AC requires upgrade as <min_mta_version> section in the meta.xml is incorrect or missing (expected at least client 1.5.6-9.18728 because of 'cSchootz.luac')
-[2026-12-26 13:45:57] Use the 'upgrade' command to perform a basic upgrade of resources.
-[2026-12-26 13:45:57] Starting PEGASUS_AC
-[2026-12-26 13:45:57] startResource: Resource 'PEGASUS_AC' started
-[2026-12-26 13:45:57] INFO: Iniciando recurso: PEGASUS_AC
-[2026-12-26 13:45:57] Starting [BVR]Academia
-[2026-12-26 13:45:57] startResource: Resource '[BVR]Academia' started
-[2026-12-26 13:45:57] INFO: Iniciando recurso: [BVR]Academia
-[2026-12-26 13:45:57] Starting [BVR]Admin
-[2026-12-26 13:45:57] ERROR: [SCRIPTS]\[BVR]Admin\assets\main\server.lua:18: exports: Call to non-running server resource ([BVR]Punish) [string "?"]
-[2026-12-26 13:45:57] INFO: Admin System database connected
-[2026-12-26 13:45:57] WARNING: [SCRIPTS]\[BVR]Admin\assets\main\server.lua:32: Bad argument @ 'dbQuery' [Expected db-connection at argument 1, got nil]
-[2026-12-26 13:45:57] WARNING: [SCRIPTS]\[BVR]Admin\assets\main\server.lua:32: Bad argument @ 'dbPoll' [Expected db-query at argument 1, got boolean]
-[2026-12-26 13:45:57] WARNING: [SCRIPTS]\[BVR]Admin\assets\main\server.lua:40: Access denied @ 'getBans'
-[2026-12-26 13:45:57] ERROR: [SCRIPTS]\[BVR]Admin\assets\main\server.lua:41: bad argument #1 to 'ipairs' (table expected, got nil)
-[2026-12-26 13:45:57] startResource: Resource '[BVR]Admin' started
-[2026-12-26 13:45:57] INFO: Iniciando recurso: [BVR]Admin
-[2026-12-26 13:45:58] Starting [BVR]Agencia
-[2026-12-26 13:45:58] INFO: Database created!
-[2026-12-26 13:45:58] startResource: Resource '[BVR]Agencia' started
-[2026-12-26 13:45:58] INFO: Iniciando recurso: [BVR]Agencia
-[2026-12-26 13:45:58] Starting [BVR]AlugarBike
-[2026-12-26 13:45:58] startResource: Resource '[BVR]AlugarBike' started
-[2026-12-26 13:45:58] INFO: Iniciando recurso: [BVR]AlugarBike
-[2026-12-26 13:45:58] Starting [BVR]Ammunation
-[2026-12-26 13:45:58] [BVR]Ammunation: Started.
-[2026-12-26 13:45:58] startResource: Resource '[BVR]Ammunation' started
-[2026-12-26 13:45:58] INFO: Iniciando recurso: [BVR]Ammunation
-[2026-12-26 13:45:58] Starting [BVR]Animations
-[2026-12-26 13:45:58] [BVR]Animations: Connected.
-[2026-12-26 13:45:58] [BVR]Animations: Started.
-[2026-12-26 13:45:58] startResource: Resource '[BVR]Animations' started
-[2026-12-26 13:45:58] INFO: Iniciando recurso: [BVR]Animations
-[2026-12-26 13:45:59] Starting [BVR]Anti-lag
-[2026-12-26 13:45:59] [BVR]Anti-lag: Started.
-[2026-12-26 13:45:59] startResource: Resource '[BVR]Anti-lag' started
-[2026-12-26 13:45:59] INFO: Iniciando recurso: [BVR]Anti-lag
-[2026-12-26 13:45:59] Starting [BVR]Anunciar
-[2026-12-26 13:45:59] [BVR]Anunciar: Started.
-[2026-12-26 13:45:59] startResource: Resource '[BVR]Anunciar' started
-[2026-12-26 13:45:59] INFO: Iniciando recurso: [BVR]Anunciar
-[2026-12-26 13:45:59] Starting [BVR]AreaVerde
-[2026-12-26 13:45:59] INFO: [[BVR]AreaVerde] Startado com sucesso!
-[2026-12-26 13:45:59] startResource: Resource '[BVR]AreaVerde' started
-[2026-12-26 13:45:59] INFO: Iniciando recurso: [BVR]AreaVerde
-[2026-12-26 13:45:59] Starting [BVR]AssaltoBanco
-[2026-12-26 13:45:59] INFO: [BVR]AssaltoBanco Sistema iniciado
-[2026-12-26 13:45:59] startResource: Resource '[BVR]AssaltoBanco' started
-[2026-12-26 13:45:59] INFO: Iniciando recurso: [BVR]AssaltoBanco
-[2026-12-26 13:45:59] Starting [BVR]AssaltoLoja
-[2026-12-26 13:46:00] [BVR]AssaltoLoja: Started.
-[2026-12-26 13:46:00] startResource: Resource '[BVR]AssaltoLoja' started
-[2026-12-26 13:46:00] INFO: Iniciando recurso: [BVR]AssaltoLoja
-[2026-12-26 13:46:00] Starting [BVR]Assets
-[2026-12-26 13:46:00] startResource: Resource '[BVR]Assets' started
-[2026-12-26 13:46:00] INFO: Iniciando recurso: [BVR]Assets
-[2026-12-26 13:46:00] Starting [BVR]Attach
-[2026-12-26 13:46:00] [BVR]Attach: Connected.
-[2026-12-26 13:46:00] [BVR]Attach: Started.
-[2026-12-26 13:46:00] startResource: Resource '[BVR]Attach' started
-[2026-12-26 13:46:00] INFO: Iniciando recurso: [BVR]Attach
-[2026-12-26 13:46:00] Starting [BVR]AutoSchool
-[2026-12-26 13:46:00] [BVR]AutoSchool: Started.
-[2026-12-26 13:46:00] startResource: Resource '[BVR]AutoSchool' started
-[2026-12-26 13:46:00] INFO: Iniciando recurso: [BVR]AutoSchool
-[2026-12-26 13:46:00] Starting [BVR]Autobot
-[2026-12-26 13:46:00] startResource: Resource '[BVR]Autobot' started
-[2026-12-26 13:46:00] INFO: Iniciando recurso: [BVR]Autobot
-[2026-12-26 13:46:01] WARNING: [BVR]Bank/assets/utils/s-utils.lua(Line 25) [Server] getPlayerRotation is deprecated and may not work in future versions. Please replace with getPedRotation.
-[2026-12-26 13:46:01] Some files in '[BVR]Bank' use deprecated functions.
-[2026-12-26 13:46:01] Use the 'upgrade' command to perform a basic upgrade of resources.
-[2026-12-26 13:46:01] Starting [BVR]Bank
-[2026-12-26 13:46:01] INFO: [BVR]Bank database successfully connected!
-[2026-12-26 13:46:01] startResource: Resource '[BVR]Bank' started
-[2026-12-26 13:46:01] INFO: Iniciando recurso: [BVR]Bank
-[2026-12-26 13:46:01] Starting [BVR]Bau
-[2026-12-26 13:46:01] WARNING: [SCRIPTS]\[BVR]Bau\sSchootz.lua:2: Access denied @ 'dbConnect' [ModifyOtherObjects in ACL denied resource [BVR]Bau to access [BVR]Inventario]
-[2026-12-26 13:46:01] startResource: Resource '[BVR]Bau' started
-[2026-12-26 13:46:01] INFO: Iniciando recurso: [BVR]Bau
-[2026-12-26 13:46:01] Starting [BVR]BauPerdido
-[2026-12-26 13:46:01] INFO: [[BVR]BauPerdido] Startado com sucesso, qualquer bug contacte zJoaoFtw_#5562!
-[2026-12-26 13:46:01] startResource: Resource '[BVR]BauPerdido' started
-[2026-12-26 13:46:01] INFO: Iniciando recurso: [BVR]BauPerdido
-[2026-12-26 13:46:01] Starting [BVR]Blindagem
-[2026-12-26 13:46:01] INFO: [[BVR]BlindagemStartado com sucesso, qualquer bug contacte zJoaoFtw_#5562!
-[2026-12-26 13:46:01] startResource: Resource '[BVR]Blindagem' started
-[2026-12-26 13:46:01] INFO: Iniciando recurso: [BVR]Blindagem
-[2026-12-26 13:46:02] Starting [BVR]Blitz
-[2026-12-26 13:46:02] startResource: Resource '[BVR]Blitz' started
-[2026-12-26 13:46:02] INFO: Iniciando recurso: [BVR]Blitz
-[2026-12-26 13:46:02] Starting [BVR]BloquearEntrar
-[2026-12-26 13:46:02] startResource: Resource '[BVR]BloquearEntrar' started
-[2026-12-26 13:46:02] INFO: Iniciando recurso: [BVR]BloquearEntrar
-[2026-12-26 13:46:02] Starting [BVR]Boate
-[2026-12-26 13:46:02] [BVR]Boate: Connected.
-[2026-12-26 13:46:02] startResource: Resource '[BVR]Boate' started
-[2026-12-26 13:46:02] INFO: Iniciando recurso: [BVR]Boate
-[2026-12-26 13:46:02] Starting [BVR]Bus
-[2026-12-26 13:46:02] [[BVR]Bus]: Started.
-[2026-12-26 13:46:02] startResource: Resource '[BVR]Bus' started
-[2026-12-26 13:46:02] INFO: Iniciando recurso: [BVR]Bus
-[2026-12-26 13:46:02] Starting [BVR]Call
-[2026-12-26 13:46:02] INFO: Database carregado com sucesso!
-[2026-12-26 13:46:02] startResource: Resource '[BVR]Call' started
-[2026-12-26 13:46:02] INFO: Iniciando recurso: [BVR]Call
-[2026-12-26 13:46:03] Starting [BVR]CarroForte
-[2026-12-26 13:46:03] startResource: Resource '[BVR]CarroForte' started
-[2026-12-26 13:46:03] INFO: Iniciando recurso: [BVR]CarroForte
-[2026-12-26 13:46:03] WARNING: [BVR]Celular/GoiabaC.lua(Line 1632) [Client] getControlState is deprecated and may not work in future versions. Please replace with getPedControlState.
-[2026-12-26 13:46:03] Some files in '[BVR]Celular' use deprecated functions.
-[2026-12-26 13:46:03] Use the 'upgrade' command to perform a basic upgrade of resources.
-[2026-12-26 13:46:03] Starting [BVR]Celular
-[2026-12-26 13:46:03] startResource: Resource '[BVR]Celular' started
-[2026-12-26 13:46:03] INFO: Iniciando recurso: [BVR]Celular
-[2026-12-26 13:46:03] Starting [BVR]Characters
-[2026-12-26 13:46:03] WARNING: [SCRIPTS]\[BVR]Characters\src\s.main.lua:18: Access denied @ 'dbConnect' [ModifyOtherObjects in ACL denied resource [BVR]Characters to access [BVR]Loginn]
-[2026-12-26 13:46:03] [BVR]Characters: Connected.
-[2026-12-26 13:46:03] startResource: Resource '[BVR]Characters' started
-[2026-12-26 13:46:03] INFO: Iniciando recurso: [BVR]Characters
-[2026-12-26 13:46:03] Starting [BVR]Chat
-[2026-12-26 13:46:03] startResource: Resource '[BVR]Chat' started
-[2026-12-26 13:46:03] INFO: Iniciando recurso: [BVR]Chat
-[2026-12-26 13:46:04] Starting [BVR]Chatbubble
-[2026-12-26 13:46:04] startResource: Resource '[BVR]Chatbubble' started
-[2026-12-26 13:46:04] INFO: Iniciando recurso: [BVR]Chatbubble
-[2026-12-26 13:46:04] Starting [BVR]Contagem
-[2026-12-26 13:46:04] INFO: [[BVR]Contagem] Startado com sucesso, qualquer bug contacte zJoaoFtw_#5562!
-[2026-12-26 13:46:04] WARNING: [ATIVACAO]\[BVR]Contagem\sources\server\main.lua:116: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:04] startResource: Resource '[BVR]Contagem' started
-[2026-12-26 13:46:04] WARNING: [ATIVACAO]\[BVR]Contagem\sources\server\main.lua:116: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:04] INFO: Iniciando recurso: [BVR]Contagem
-[2026-12-26 13:46:04] Starting [BVR]CorridaIlegal
-[2026-12-26 13:46:04] startResource: Resource '[BVR]CorridaIlegal' started
-[2026-12-26 13:46:04] INFO: Iniciando recurso: [BVR]CorridaIlegal
-[2026-12-26 13:46:04] Starting [BVR]Crafting
-[2026-12-26 13:46:04] [BVR]Crafting: Started.
-[2026-12-26 13:46:04] startResource: Resource '[BVR]Crafting' started
-[2026-12-26 13:46:04] INFO: Iniciando recurso: [BVR]Crafting
-[2026-12-26 13:46:05] Starting [BVR]Custom
-[2026-12-26 13:46:05] INFO: [BVR]Custom Database Conectada!
-[2026-12-26 13:46:05] startResource: Resource '[BVR]Custom' started
-[2026-12-26 13:46:05] INFO: Iniciando recurso: [BVR]Custom
-[2026-12-26 13:46:05] Starting [BVR]DJ
-[2026-12-26 13:46:05] INFO: [[BVR]DJ] Startado com sucesso, qualquer bug contacte zJoaoFtw_#5562!
-[2026-12-26 13:46:05] startResource: Resource '[BVR]DJ' started
-[2026-12-26 13:46:05] INFO: Iniciando recurso: [BVR]DJ
-[2026-12-26 13:46:05] Starting [BVR]Dealership
-[2026-12-26 13:46:05] [BVR]Dealership: Connected.
-[2026-12-26 13:46:05] [BVR]Dealership: Started.
-[2026-12-26 13:46:05] startResource: Resource '[BVR]Dealership' started
-[2026-12-26 13:46:05] INFO: Iniciando recurso: [BVR]Dealership
-[2026-12-26 13:46:05] Starting [BVR]Desmanche
-[2026-12-26 13:46:05] startResource: Resource '[BVR]Desmanche' started
-[2026-12-26 13:46:05] INFO: Iniciando recurso: [BVR]Desmanche
-[2026-12-26 13:46:06] Starting [BVR]Detran
-[2026-12-26 13:46:06] startResource: Resource '[BVR]Detran' started
-[2026-12-26 13:46:06] INFO: Iniciando recurso: [BVR]Detran
-[2026-12-26 13:46:06] Starting [BVR]DxMoney
-[2026-12-26 13:46:06] startResource: Resource '[BVR]DxMoney' started
-[2026-12-26 13:46:06] INFO: Iniciando recurso: [BVR]DxMoney
-[2026-12-26 13:46:06] Starting [BVR]Esc
-[2026-12-26 13:46:06] [BVR]Esc: Started.
-[2026-12-26 13:46:06] startResource: Resource '[BVR]Esc' started
-[2026-12-26 13:46:06] INFO: Iniciando recurso: [BVR]Esc
-[2026-12-26 13:46:06] Starting [BVR]Eventos
-[2026-12-26 13:46:06] startResource: Resource '[BVR]Eventos' started
-[2026-12-26 13:46:06] INFO: Iniciando recurso: [BVR]Eventos
-[2026-12-26 13:46:06] Starting [BVR]Events
-[2026-12-26 13:46:06] [BVR]Events: Started.
-[2026-12-26 13:46:06] startResource: Resource '[BVR]Events' started
-[2026-12-26 13:46:06] INFO: Iniciando recurso: [BVR]Events
-[2026-12-26 13:46:07] WARNING: [BVR]FomeSede/_s.lua(Line 86) [Server] killPlayer is deprecated and may not work in future versions. Please replace with killPed.
-[2026-12-26 13:46:07] WARNING: [BVR]FomeSede/_s.lua(Line 110) [Server] killPlayer is deprecated and may not work in future versions. Please replace with killPed.
-[2026-12-26 13:46:07] Some files in '[BVR]FomeSede' use deprecated functions.
-[2026-12-26 13:46:07] Use the 'upgrade' command to perform a basic upgrade of resources.
-[2026-12-26 13:46:07] Starting [BVR]FomeSede
-[2026-12-26 13:46:07] startResource: Resource '[BVR]FomeSede' started
-[2026-12-26 13:46:07] INFO: Iniciando recurso: [BVR]FomeSede
-[2026-12-26 13:46:07] Starting [BVR]Gamemode
-[2026-12-26 13:46:07] startResource: Resource '[BVR]Gamemode' started
-[2026-12-26 13:46:07] INFO: Iniciando recurso: [BVR]Gamemode
-[2026-12-26 13:46:07] Starting [BVR]Gerenciador
-[2026-12-26 13:46:07] startResource: Resource '[BVR]Gerenciador' started
-[2026-12-26 13:46:07] INFO: Iniciando recurso: [BVR]Gerenciador
-[2026-12-26 13:46:07] Starting [BVR]GerenciadorVIP
-[2026-12-26 13:46:07] WARNING: [SCRIPTS]\[BVR]GerenciadorVIP\src\server.lua:460: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:07] [BVR]GerenciadorVIP: Connected.
-[2026-12-26 13:46:07] [BVR]GerenciadorVIP: Started.
-[2026-12-26 13:46:07] startResource: Resource '[BVR]GerenciadorVIP' started
-[2026-12-26 13:46:07] INFO: Iniciando recurso: [BVR]GerenciadorVIP
-[2026-12-26 13:46:08] Starting [BVR]GroupPanel
-[2026-12-26 13:46:08] INFO:  [BVR]GroupPanel Database conectada.
-[2026-12-26 13:46:08] INFO:  [BVR]GroupPanel Grupos carregados.
-[2026-12-26 13:46:08] startResource: Resource '[BVR]GroupPanel' started
-[2026-12-26 13:46:08] INFO: Iniciando recurso: [BVR]GroupPanel
-[2026-12-26 13:46:08] Starting [BVR]Grudar
-[2026-12-26 13:46:08] startResource: Resource '[BVR]Grudar' started
-[2026-12-26 13:46:08] INFO: Iniciando recurso: [BVR]Grudar
-[2026-12-26 13:46:08] Starting [BVR]Heli
-[2026-12-26 13:46:08] INFO: [[BVR]Heli] Startado com sucesso!
-[2026-12-26 13:46:08] startResource: Resource '[BVR]Heli' started
-[2026-12-26 13:46:08] INFO: Iniciando recurso: [BVR]Heli
-[2026-12-26 13:46:08] Starting [BVR]Help
-[2026-12-26 13:46:08] WARNING: [SCRIPTS]\[BVR]Help\assets\main\server.lua:26: Access denied @ 'dbConnect' [ModifyOtherObjects in ACL denied resource [BVR]Help to access [BVR]Dealership]
-[2026-12-26 13:46:08] [BVR]Help: Started.
-[2026-12-26 13:46:08] startResource: Resource '[BVR]Help' started
-[2026-12-26 13:46:08] INFO: Iniciando recurso: [BVR]Help
-[2026-12-26 13:46:08] Starting [BVR]Horareal
-[2026-12-26 13:46:08] startResource: Resource '[BVR]Horareal' started
-[2026-12-26 13:46:08] INFO: Iniciando recurso: [BVR]Horareal
-[2026-12-26 13:46:09] Starting [BVR]Horas
-[2026-12-26 13:46:09] INFO: [BVR]Horas database connected!
-[2026-12-26 13:46:09] startResource: Resource '[BVR]Horas' started
-[2026-12-26 13:46:09] INFO: Iniciando recurso: [BVR]Horas
-[2026-12-26 13:46:09] Starting [BVR]Houses
-[2026-12-26 13:46:09] startResource: Resource '[BVR]Houses' started
-[2026-12-26 13:46:09] INFO: Iniciando recurso: [BVR]Houses
-[2026-12-26 13:46:09] Starting [BVR]ID
-[2026-12-26 13:46:09] [PEDRO DEVELOPER] RESOURCE [BVR]ID ATIVADA COM SUCESSO
-[2026-12-26 13:46:09] startResource: Resource '[BVR]ID' started
-[2026-12-26 13:46:09] INFO: Iniciando recurso: [BVR]ID
-[2026-12-26 13:46:09] Starting [BVR]Inspect
-[2026-12-26 13:46:09] [BVR]Inspect: Started.
-[2026-12-26 13:46:09] startResource: Resource '[BVR]Inspect' started
-[2026-12-26 13:46:09] INFO: Iniciando recurso: [BVR]Inspect
-[2026-12-26 13:46:10] WARNING: [BVR]Interaction/assets/main/client.lua(Line 207) [Client] guiEditSetCaratIndex is deprecated and may not work in future versions. Please replace with guiEditSetCaretIndex.
-[2026-12-26 13:46:10] WARNING: [BVR]Interaction/assets/main/client.lua(Line 223) [Client] guiEditSetCaratIndex is deprecated and may not work in future versions. Please replace with guiEditSetCaretIndex.
-[2026-12-26 13:46:10] Some files in '[BVR]Interaction' use deprecated functions.
-[2026-12-26 13:46:10] Use the 'upgrade' command to perform a basic upgrade of resources.
-[2026-12-26 13:46:10] Starting [BVR]Interaction
-[2026-12-26 13:46:10] [BVR]Interaction: Started.
-[2026-12-26 13:46:10] startResource: Resource '[BVR]Interaction' started
-[2026-12-26 13:46:10] INFO: Iniciando recurso: [BVR]Interaction
-[2026-12-26 13:46:10] Starting [BVR]Interface
-[2026-12-26 13:46:10] startResource: Resource '[BVR]Interface' started
-[2026-12-26 13:46:10] INFO: Iniciando recurso: [BVR]Interface
-[2026-12-26 13:46:10] WARNING: [BVR]Inventario/cSchootz.lua(Line 714) [Client] setCameraShakeLevel is deprecated and may not work in future versions. Please replace with setCameraDrunkLevel.
-[2026-12-26 13:46:10] WARNING: [BVR]Inventario/cSchootz.lua(Line 728) [Client] setCameraShakeLevel is deprecated and may not work in future versions. Please replace with setCameraDrunkLevel.
-[2026-12-26 13:46:10] Some files in '[BVR]Inventario' use deprecated functions.
-[2026-12-26 13:46:10] Use the 'upgrade' command to perform a basic upgrade of resources.
-[2026-12-26 13:46:10] Starting [BVR]Inventario
-[2026-12-26 13:46:10] startResource: Resource '[BVR]Inventario' started
-[2026-12-26 13:46:10] INFO: Iniciando recurso: [BVR]Inventario
-[2026-12-26 13:46:11] Starting [BVR]JBL
-[2026-12-26 13:46:11] startResource: Resource '[BVR]JBL' started
-[2026-12-26 13:46:11] INFO: Iniciando recurso: [BVR]JBL
-[2026-12-26 13:46:11] Starting [BVR]Joalheria
-[2026-12-26 13:46:11] startResource: Resource '[BVR]Joalheria' started
-[2026-12-26 13:46:11] INFO: Iniciando recurso: [BVR]Joalheria
-[2026-12-26 13:46:11] Starting [BVR]Killmessages
-[2026-12-26 13:46:11] startResource: Resource '[BVR]Killmessages' started
-[2026-12-26 13:46:11] INFO: Iniciando recurso: [BVR]Killmessages
-[2026-12-26 13:46:11] Starting [BVR]Level
-[2026-12-26 13:46:11] startResource: Resource '[BVR]Level' started
-[2026-12-26 13:46:11] INFO: Iniciando recurso: [BVR]Level
-[2026-12-26 13:46:11] Starting [BVR]Loadscreen
-[2026-12-26 13:46:11] startResource: Resource '[BVR]Loadscreen' started
-[2026-12-26 13:46:11] INFO: Iniciando recurso: [BVR]Loadscreen
-[2026-12-26 13:46:12] Starting [BVR]Lockpick
-[2026-12-26 13:46:12] startResource: Resource '[BVR]Lockpick' started
-[2026-12-26 13:46:12] INFO: Iniciando recurso: [BVR]Lockpick
-[2026-12-26 13:46:12] WARNING: [BVR]Loginn/src/s.main.lua(Line 76) [Server] base64Decode no longer works. Please manually change this to decodeString (different syntax). Refer to the wiki for details
-[2026-12-26 13:46:12] WARNING: [BVR]Loginn/src/s.main.lua(Line 165) [Server] base64Decode no longer works. Please manually change this to decodeString (different syntax). Refer to the wiki for details
-[2026-12-26 13:46:12] WARNING: [BVR]Loginn/src/c.main.lua(Line 320) [Client] base64Encode no longer works. Please manually change this to encodeString (different syntax). Refer to the wiki for details
-[2026-12-26 13:46:12] WARNING: [BVR]Loginn/src/c.main.lua(Line 433) [Client] base64Encode no longer works. Please manually change this to encodeString (different syntax). Refer to the wiki for details
-[2026-12-26 13:46:12] Starting [BVR]Loginn
-[2026-12-26 13:46:12] [BVR]Loginn: Connected.
-[2026-12-26 13:46:12] startResource: Resource '[BVR]Loginn' started
-[2026-12-26 13:46:12] INFO: Iniciando recurso: [BVR]Loginn
-[2026-12-26 13:46:12] Starting [BVR]LogsDebug
-[2026-12-26 13:46:12] startResource: Resource '[BVR]LogsDebug' started
-[2026-12-26 13:46:12] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:12] INFO: Iniciando recurso: [BVR]LogsDebug
-[2026-12-26 13:46:12] Starting [BVR]LojaSkin
-[2026-12-26 13:46:12] startResource: Resource '[BVR]LojaSkin' started
-[2026-12-26 13:46:12] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:12] INFO: Iniciando recurso: [BVR]LojaSkin
-[2026-12-26 13:46:13] Starting [BVR]Marcador
-[2026-12-26 13:46:13] startResource: Resource '[BVR]Marcador' started
-[2026-12-26 13:46:13] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:13] INFO: Iniciando recurso: [BVR]Marcador
-[2026-12-26 13:46:13] Starting [BVR]Marker
-[2026-12-26 13:46:13] startResource: Resource '[BVR]Marker' started
-[2026-12-26 13:46:13] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:13] INFO: Iniciando recurso: [BVR]Marker
-[2026-12-26 13:46:13] Starting [BVR]Mira
-[2026-12-26 13:46:13] startResource: Resource '[BVR]Mira' started
-[2026-12-26 13:46:13] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:13] INFO: Iniciando recurso: [BVR]Mira
-[2026-12-26 13:46:17] WARNING: File 'assets/resources/Veiculos/462.dff' in resource '[BVR]Mods' contains errors.
-[2026-12-26 13:46:17] WARNING: File 'assets/resources/Veiculos/454.dff' in resource '[BVR]Mods' contains errors.
-[2026-12-26 13:46:17] WARNING: File 'assets/resources/Veiculos/581.dff' in resource '[BVR]Mods' contains errors.
-[2026-12-26 13:46:17] WARNING: File 'assets/resources/Veiculos/586.dff' in resource '[BVR]Mods' contains errors.
-[2026-12-26 13:46:17] WARNING: File 'assets/resources/Veiculos/522.dff' in resource '[BVR]Mods' contains errors.
-[2026-12-26 13:46:17] WARNING: File 'assets/resources/Veiculos/468.dff' in resource '[BVR]Mods' contains errors.
-[2026-12-26 13:46:17] WARNING: File 'assets/resources/Veiculos/461.dff' in resource '[BVR]Mods' contains errors.
-[2026-12-26 13:46:17] WARNING: File 'assets/resources/Veiculos/521.dff' in resource '[BVR]Mods' contains errors.
-[2026-12-26 13:46:17] WARNING: File 'assets/resources/Veiculos/527.dff' in resource '[BVR]Mods' contains errors.
-[2026-12-26 13:46:17] WARNING: File 'assets/resources/Veiculos/445.dff' in resource '[BVR]Mods' contains errors.
-[2026-12-26 13:46:17] WARNING: File 'assets/resources/Veiculos/507.dff' in resource '[BVR]Mods' contains errors.
-[2026-12-26 13:46:17] WARNING: File 'assets/resources/Veiculos/551.dff' in resource '[BVR]Mods' contains errors.
-[2026-12-26 13:46:17] WARNING: File 'assets/resources/Veiculos/546.dff' in resource '[BVR]Mods' contains errors.
-[2026-12-26 13:46:17] WARNING: File 'assets/resources/Veiculos/604.dff' in resource '[BVR]Mods' contains errors.
-[2026-12-26 13:46:17] WARNING: File 'assets/resources/Veiculos/426.dff' in resource '[BVR]Mods' contains errors.
-[2026-12-26 13:46:17] WARNING: File 'assets/resources/Veiculos/479.dff' in resource '[BVR]Mods' contains errors.
-[2026-12-26 13:46:17] WARNING: File 'assets/resources/Veiculos/451.dff' in resource '[BVR]Mods' contains errors.
-[2026-12-26 13:46:17] WARNING: File 'assets/resources/Veiculos/458.dff' in resource '[BVR]Mods' contains errors.
-[2026-12-26 13:46:17] WARNING: File 'assets/resources/Veiculos/540.dff' in resource '[BVR]Mods' contains errors.
-[2026-12-26 13:46:17] WARNING: File 'assets/resources/Veiculos/547.dff' in resource '[BVR]Mods' contains errors.
-[2026-12-26 13:46:17] WARNING: File 'assets/resources/Veiculos/405.dff' in resource '[BVR]Mods' contains errors.
-[2026-12-26 13:46:17] WARNING: File 'assets/resources/Veiculos/587.dff' in resource '[BVR]Mods' contains errors.
-[2026-12-26 13:46:17] WARNING: File 'assets/resources/Veiculos/529.dff' in resource '[BVR]Mods' contains errors.
-[2026-12-26 13:46:17] WARNING: File 'assets/resources/Veiculos/526.dff' in resource '[BVR]Mods' contains errors.
-[2026-12-26 13:46:17] WARNING: File 'assets/resources/Veiculos/517.dff' in resource '[BVR]Mods' contains errors.
-[2026-12-26 13:46:17] WARNING: File 'assets/resources/Veiculos/516.dff' in resource '[BVR]Mods' contains errors.
-[2026-12-26 13:46:17] WARNING: File 'assets/resources/Veiculos/558.dff' in resource '[BVR]Mods' contains errors.
-[2026-12-26 13:46:17] WARNING: File 'assets/resources/Veiculos/562.dff' in resource '[BVR]Mods' contains errors.
-[2026-12-26 13:46:17] WARNING: File 'assets/resources/Veiculos/411.dff' in resource '[BVR]Mods' contains errors.
-[2026-12-26 13:46:17] WARNING: File 'assets/resources/Veiculos/502.dff' in resource '[BVR]Mods' contains errors.
-[2026-12-26 13:46:17] WARNING: File 'assets/resources/Veiculos/560.dff' in resource '[BVR]Mods' contains errors.
-[2026-12-26 13:46:17] WARNING: File 'assets/resources/Veiculos/416.dff' in resource '[BVR]Mods' contains errors.
-[2026-12-26 13:46:17] WARNING: File 'assets/resources/Exclusivos/580.dff' in resource '[BVR]Mods' contains errors.
-[2026-12-26 13:46:17] WARNING: File 'assets/resources/Exclusivos/541.dff' in resource '[BVR]Mods' contains errors.
-[2026-12-26 13:46:17] WARNING: File 'assets/resources/Exclusivos/506.dff' in resource '[BVR]Mods' contains errors.
-[2026-12-26 13:46:17] WARNING: File 'assets/resources/Exclusivos/415.dff' in resource '[BVR]Mods' contains errors.
-[2026-12-26 13:46:17] WARNING: File 'assets/resources/Exclusivos/466.dff' in resource '[BVR]Mods' contains errors.
-[2026-12-26 13:46:17] WARNING: File 'assets/resources/Exclusivos/492.dff' in resource '[BVR]Mods' contains errors.
-[2026-12-26 13:46:17] WARNING: File 'assets/resources/Exclusivos/491.dff' in resource '[BVR]Mods' contains errors.
-[2026-12-26 13:46:17] WARNING: File 'assets/resources/Exclusivos/439.dff' in resource '[BVR]Mods' contains errors.
-[2026-12-26 13:46:17] WARNING: File 'assets/resources/Exclusivos/585.dff' in resource '[BVR]Mods' contains errors.
-[2026-12-26 13:46:17] WARNING: File 'assets/resources/Skins/42.txd' in resource '[BVR]Mods' contains errors.
-[2026-12-26 13:46:17] WARNING: File 'assets/resources/Skins/42.dff' in resource '[BVR]Mods' contains errors.
-[2026-12-26 13:46:17] WARNING: File 'assets/resources/Skins/12.dff' in resource '[BVR]Mods' contains errors.
-[2026-12-26 13:46:17] WARNING: File 'assets/resources/Corps/103.txd' in resource '[BVR]Mods' contains errors.
-[2026-12-26 13:46:17] WARNING: File 'assets/resources/Corps/83.dff' in resource '[BVR]Mods' contains errors.
-[2026-12-26 13:46:17] WARNING: File 'assets/resources/Corps/111.dff' in resource '[BVR]Mods' contains errors.
-[2026-12-26 13:46:17] WARNING: File 'assets/resources/Corps/12.dff' in resource '[BVR]Mods' contains errors.
-[2026-12-26 13:46:17] WARNING: File 'assets/resources/Corps/134.dff' in resource '[BVR]Mods' contains errors.
-[2026-12-26 13:46:17] WARNING: File 'assets/resources/Corps/136.dff' in resource '[BVR]Mods' contains errors.
-[2026-12-26 13:46:17] WARNING: File 'assets/resources/Corps/139.dff' in resource '[BVR]Mods' contains errors.
-[2026-12-26 13:46:17] WARNING: File 'assets/resources/Facs/123.dff' in resource '[BVR]Mods' contains errors.
-[2026-12-26 13:46:17] WARNING: File 'assets/resources/Facs/129.dff' in resource '[BVR]Mods' contains errors.
-[2026-12-26 13:46:17] WARNING: File 'assets/resources/Facs/51.txd' in resource '[BVR]Mods' contains errors.
-[2026-12-26 13:46:17] WARNING: File 'assets/resources/Facs/293.dff' in resource '[BVR]Mods' contains errors.
-[2026-12-26 13:46:17] WARNING: File 'assets/resources/Facs/14.dff' in resource '[BVR]Mods' contains errors.
-[2026-12-26 13:46:17] WARNING: File 'assets/resources/Facs/20.dff' in resource '[BVR]Mods' contains errors.
-[2026-12-26 13:46:17] WARNING: File 'assets/resources/Corps/169.dff' in resource '[BVR]Mods' contains errors.
-[2026-12-26 13:46:17] WARNING: File 'assets/resources/Corps/196.dff' in resource '[BVR]Mods' contains errors.
-[2026-12-26 13:46:17] WARNING: File 'assets/resources/Corps/197.dff' in resource '[BVR]Mods' contains errors.
-[2026-12-26 13:46:17] WARNING: File 'assets/resources/Corps/53.dff' in resource '[BVR]Mods' contains errors.
-[2026-12-26 13:46:17] WARNING: File 'assets/resources/Corps/173.dff' in resource '[BVR]Mods' contains errors.
-[2026-12-26 13:46:17] WARNING: File 'assets/resources/Corps/525.dff' in resource '[BVR]Mods' contains errors.
-[2026-12-26 13:46:17] WARNING: File 'assets/resources/Facs/55.dff' in resource '[BVR]Mods' contains errors.
-[2026-12-26 13:46:17] WARNING: File 'assets/resources/Facs/33.dff' in resource '[BVR]Mods' contains errors.
-[2026-12-26 13:46:17] WARNING: File 'assets/resources/Facs/94.txd' in resource '[BVR]Mods' contains errors.
-[2026-12-26 13:46:17] WARNING: File 'assets/resources/Facs/94.dff' in resource '[BVR]Mods' contains errors.
-[2026-12-26 13:46:17] WARNING: File 'assets/resources/Facs/113.dff' in resource '[BVR]Mods' contains errors.
-[2026-12-26 13:46:17] WARNING: File 'assets/resources/Facs/233.txd' in resource '[BVR]Mods' contains errors.
-[2026-12-26 13:46:17] WARNING: File 'assets/resources/Facs/233.dff' in resource '[BVR]Mods' contains errors.
-[2026-12-26 13:46:17] WARNING: File 'assets/resources/Facs/165.dff' in resource '[BVR]Mods' contains errors.
-[2026-12-26 13:46:17] WARNING: File 'assets/resources/Facs/166.dff' in resource '[BVR]Mods' contains errors.
-[2026-12-26 13:46:17] WARNING: File 'assets/resources/Facs/138.dff' in resource '[BVR]Mods' contains errors.
-[2026-12-26 13:46:17] WARNING: File 'assets/resources/Facs/43.dff' in resource '[BVR]Mods' contains errors.
-[2026-12-26 13:46:17] WARNING: File 'assets/resources/Facs/105.txd' in resource '[BVR]Mods' contains errors.
-[2026-12-26 13:46:17] WARNING: File 'assets/resources/Facs/105.dff' in resource '[BVR]Mods' contains errors.
-[2026-12-26 13:46:17] WARNING: File 'assets/resources/Facs/40.dff' in resource '[BVR]Mods' contains errors.
-[2026-12-26 13:46:17] Starting [BVR]Mods
-[2026-12-26 13:46:18] startResource: Resource '[BVR]Mods' started
-[2026-12-26 13:46:18] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:18] INFO: Iniciando recurso: [BVR]Mods
-[2026-12-26 13:46:18] Notice: There are now 26 database connections
-[2026-12-26 13:46:18] Starting [BVR]MudarAssento
-[2026-12-26 13:46:18] startResource: Resource '[BVR]MudarAssento' started
-[2026-12-26 13:46:18] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:18] INFO: Iniciando recurso: [BVR]MudarAssento
-[2026-12-26 13:46:18] Starting [BVR]MysteryBox
-[2026-12-26 13:46:18] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:18] [BVR]MysteryBox: Started.
-[2026-12-26 13:46:18] startResource: Resource '[BVR]MysteryBox' started
-[2026-12-26 13:46:18] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:18] INFO: Iniciando recurso: [BVR]MysteryBox
-[2026-12-26 13:46:19] Starting [BVR]Nao-Explodir
-[2026-12-26 13:46:19] startResource: Resource '[BVR]Nao-Explodir' started
-[2026-12-26 13:46:19] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:19] INFO: Iniciando recurso: [BVR]Nao-Explodir
-[2026-12-26 13:46:19] Starting [BVR]No-Recoil
-[2026-12-26 13:46:19] startResource: Resource '[BVR]No-Recoil' started
-[2026-12-26 13:46:19] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:19] INFO: Iniciando recurso: [BVR]No-Recoil
-[2026-12-26 13:46:19] Starting [BVR]Ocultar
-[2026-12-26 13:46:19] startResource: Resource '[BVR]Ocultar' started
-[2026-12-26 13:46:19] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:19] INFO: Iniciando recurso: [BVR]Ocultar
-[2026-12-26 13:46:19] Starting [BVR]PainelVIP
-[2026-12-26 13:46:19] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:19] [BVR]PainelVIP: Connected.
-[2026-12-26 13:46:19] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:19] [BVR]PainelVIP: Started.
-[2026-12-26 13:46:19] startResource: Resource '[BVR]PainelVIP' started
-[2026-12-26 13:46:19] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:19] INFO: Iniciando recurso: [BVR]PainelVIP
-[2026-12-26 13:46:19] Starting [BVR]PainelVeiculo
-[2026-12-26 13:46:19] startResource: Resource '[BVR]PainelVeiculo' started
-[2026-12-26 13:46:19] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:19] INFO: Iniciando recurso: [BVR]PainelVeiculo
-[2026-12-26 13:46:20] Starting [BVR]Paints
-[2026-12-26 13:46:20] startResource: Resource '[BVR]Paints' started
-[2026-12-26 13:46:20] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:20] INFO: Iniciando recurso: [BVR]Paints
-[2026-12-26 13:46:20] Starting [BVR]PanelPolice
-[2026-12-26 13:46:20] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:20] WARNING: [SCRIPTS]\[BVR]PanelPolice\assets\main\server.lua:58: Access denied @ 'dbConnect' [ModifyOtherObjects in ACL denied resource [BVR]PanelPolice to access [BVR]Dealership]
-[2026-12-26 13:46:20] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:20] WARNING: [SCRIPTS]\[BVR]PanelPolice\assets\main\server.lua:59: Access denied @ 'dbConnect' [ModifyOtherObjects in ACL denied resource [BVR]PanelPolice to access [BVR]Prisao]
-[2026-12-26 13:46:20] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:20] [BVR]PanelPolice: Started.
-[2026-12-26 13:46:20] startResource: Resource '[BVR]PanelPolice' started
-[2026-12-26 13:46:20] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:20] INFO: Iniciando recurso: [BVR]PanelPolice
-[2026-12-26 13:46:20] WARNING: [BVR]Patrocinador/assets/main/server.lua(Line 190) [Server] doesPedHaveJetPack is deprecated and may not work in future versions. Please replace with isPedWearingJetpack.
-[2026-12-26 13:46:20] WARNING: [BVR]Patrocinador/assets/main/server.lua(Line 190) [Server] givePedJetPack no longer works. Replaced with setPedWearingJetpack. Refer to the wiki for details
-[2026-12-26 13:46:20] WARNING: [BVR]Patrocinador/assets/main/server.lua(Line 194) [Server] removePedJetPack no longer works. Replaced with setPedWearingJetpack. Refer to the wiki for details
-[2026-12-26 13:46:20] Some files in '[BVR]Patrocinador' use deprecated functions.
-[2026-12-26 13:46:20] Use the 'upgrade' command to perform a basic upgrade of resources.
-[2026-12-26 13:46:20] Starting [BVR]Patrocinador
-[2026-12-26 13:46:20] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:20] INFO: SQUADY [SISTEMA DE PATROCINADOR] Banco de dados conectado e inicializado com sucesso.
-[2026-12-26 13:46:20] startResource: Resource '[BVR]Patrocinador' started
-[2026-12-26 13:46:20] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:20] INFO: Iniciando recurso: [BVR]Patrocinador
-[2026-12-26 13:46:20] Starting [BVR]Pedagio
-[2026-12-26 13:46:20] startResource: Resource '[BVR]Pedagio' started
-[2026-12-26 13:46:20] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:20] INFO: Iniciando recurso: [BVR]Pedagio
-[2026-12-26 13:46:21] Starting [BVR]Plant
-[2026-12-26 13:46:21] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:21] [BVR]Plant: Started.
-[2026-12-26 13:46:21] startResource: Resource '[BVR]Plant' started
-[2026-12-26 13:46:21] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:21] INFO: Iniciando recurso: [BVR]Plant
-[2026-12-26 13:46:22] WARNING: File 'resources/vehicles/566.dff' in resource '[BVR]Plotagem' contains errors.
-[2026-12-26 13:46:22] WARNING: File 'resources/vehicles/470.dff' in resource '[BVR]Plotagem' contains errors.
-[2026-12-26 13:46:22] WARNING: File 'resources/vehicles/421.dff' in resource '[BVR]Plotagem' contains errors.
-[2026-12-26 13:46:22] WARNING: File 'resources/vehicles/523.dff' in resource '[BVR]Plotagem' contains errors.
-[2026-12-26 13:46:22] WARNING: File 'resources/vehicles/497.dff' in resource '[BVR]Plotagem' contains errors.
-[2026-12-26 13:46:22] WARNING: File 'resources/vehicles/585.dff' in resource '[BVR]Plotagem' contains errors.
-[2026-12-26 13:46:22] WARNING: File 'resources/vehicles/427.dff' in resource '[BVR]Plotagem' contains errors.
-[2026-12-26 13:46:22] WARNING: File 'resources/vehicles/490.dff' in resource '[BVR]Plotagem' contains errors.
-[2026-12-26 13:46:22] WARNING: File 'resources/vehicles/596.dff' in resource '[BVR]Plotagem' contains errors.
-[2026-12-26 13:46:22] WARNING: File 'resources/vehicles/597.dff' in resource '[BVR]Plotagem' contains errors.
-[2026-12-26 13:46:22] WARNING: File 'resources/vehicles/598.dff' in resource '[BVR]Plotagem' contains errors.
-[2026-12-26 13:46:22] WARNING: [BVR]Plotagem/me/stringdev/vanishplotagem/utils/LoaderEncrypt.lua(Line 25) [Client] base64Decode no longer works. Please manually change this to decodeString (different syntax). Refer to the wiki for details
-[2026-12-26 13:46:22] Starting [BVR]Plotagem
-[2026-12-26 13:46:22] startResource: Resource '[BVR]Plotagem' started
-[2026-12-26 13:46:22] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:22] INFO: Iniciando recurso: [BVR]Plotagem
-[2026-12-26 13:46:22] Starting [BVR]Plunder
-[2026-12-26 13:46:22] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:22] [BVR]Plunder: Started.
-[2026-12-26 13:46:22] startResource: Resource '[BVR]Plunder' started
-[2026-12-26 13:46:22] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:22] INFO: Iniciando recurso: [BVR]Plunder
-[2026-12-26 13:46:22] Starting [BVR]PortaMalas
-[2026-12-26 13:46:22] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:22] WARNING: [SCRIPTS]\[BVR]PortaMalas\sSchootz.lua:2: Access denied @ 'dbConnect' [ModifyOtherObjects in ACL denied resource [BVR]PortaMalas to access [BVR]Inventario]
-[2026-12-26 13:46:22] startResource: Resource '[BVR]PortaMalas' started
-[2026-12-26 13:46:22] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:22] INFO: Iniciando recurso: [BVR]PortaMalas
-[2026-12-26 13:46:22] Starting [BVR]Porte
-[2026-12-26 13:46:22] startResource: Resource '[BVR]Porte' started
-[2026-12-26 13:46:22] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:22] INFO: Iniciando recurso: [BVR]Porte
-[2026-12-26 13:46:23] Starting [BVR]Posicao
-[2026-12-26 13:46:23] startResource: Resource '[BVR]Posicao' started
-[2026-12-26 13:46:23] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:23] INFO: Iniciando recurso: [BVR]Posicao
-[2026-12-26 13:46:23] Starting [BVR]Posto
-[2026-12-26 13:46:23] startResource: Resource '[BVR]Posto' started
-[2026-12-26 13:46:23] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:23] INFO: Iniciando recurso: [BVR]Posto
-[2026-12-26 13:46:23] Starting [BVR]Prefeitura
-[2026-12-26 13:46:23] startResource: Resource '[BVR]Prefeitura' started
-[2026-12-26 13:46:23] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:23] INFO: Iniciando recurso: [BVR]Prefeitura
-[2026-12-26 13:46:23] Starting [BVR]Presence
-[2026-12-26 13:46:23] startResource: Resource '[BVR]Presence' started
-[2026-12-26 13:46:23] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:23] INFO: Iniciando recurso: [BVR]Presence
-[2026-12-26 13:46:24] Starting [BVR]Prisao
-[2026-12-26 13:46:24] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:24] SQUADY [SISTEMA DE PRISÃO] BANCO DE DADOS CONECTADO COM SUCESSO.
-[2026-12-26 13:46:24] startResource: Resource '[BVR]Prisao' started
-[2026-12-26 13:46:24] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:24] INFO: Iniciando recurso: [BVR]Prisao
-[2026-12-26 13:46:24] Starting [BVR]Progressbar
-[2026-12-26 13:46:24] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:24] INFO: [[BVR]Progressbar] Startado com sucesso!
-[2026-12-26 13:46:24] startResource: Resource '[BVR]Progressbar' started
-[2026-12-26 13:46:24] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:24] INFO: Iniciando recurso: [BVR]Progressbar
-[2026-12-26 13:46:24] Starting [BVR]Punish
-[2026-12-26 13:46:24] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:24] [BVR]Punish: Connected.
-[2026-12-26 13:46:24] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:24] [BVR]Punish: Started.
-[2026-12-26 13:46:24] startResource: Resource '[BVR]Punish' started
-[2026-12-26 13:46:24] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:24] INFO: Iniciando recurso: [BVR]Punish
-[2026-12-26 13:46:24] Starting [BVR]Radar
-[2026-12-26 13:46:24] startResource: Resource '[BVR]Radar' started
-[2026-12-26 13:46:24] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:24] INFO: Iniciando recurso: [BVR]Radar
-[2026-12-26 13:46:25] Starting [BVR]Ranking
-[2026-12-26 13:46:25] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:25] [BVR]Ranking: Connected.
-[2026-12-26 13:46:25] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:25] [BVR]Ranking: Started.
-[2026-12-26 13:46:25] startResource: Resource '[BVR]Ranking' started
-[2026-12-26 13:46:25] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:25] INFO: Iniciando recurso: [BVR]Ranking
-[2026-12-26 13:46:25] Starting [BVR]Recompensas
-[2026-12-26 13:46:25] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:25] INFO: [BVR]Recompensas database connected!
-[2026-12-26 13:46:25] startResource: Resource '[BVR]Recompensas' started
-[2026-12-26 13:46:25] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:25] INFO: Iniciando recurso: [BVR]Recompensas
-[2026-12-26 13:46:25] Starting [BVR]Routes
-[2026-12-26 13:46:25] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:25] [BVR]Routes: Started.
-[2026-12-26 13:46:25] startResource: Resource '[BVR]Routes' started
-[2026-12-26 13:46:25] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:25] INFO: Iniciando recurso: [BVR]Routes
-[2026-12-26 13:46:25] Starting [BVR]Ruas
-[2026-12-26 13:46:25] startResource: Resource '[BVR]Ruas' started
-[2026-12-26 13:46:25] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:25] INFO: Iniciando recurso: [BVR]Ruas
-[2026-12-26 13:46:26] Starting [BVR]Samu
-[2026-12-26 13:46:26] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:26] [BVR]Samu: Started.
-[2026-12-26 13:46:26] startResource: Resource '[BVR]Samu' started
-[2026-12-26 13:46:26] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:26] INFO: Iniciando recurso: [BVR]Samu
-[2026-12-26 13:46:26] Starting [BVR]SaveSystem
-[2026-12-26 13:46:26] startResource: Resource '[BVR]SaveSystem' started
-[2026-12-26 13:46:26] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:26] INFO: Iniciando recurso: [BVR]SaveSystem
-[2026-12-26 13:46:26] Starting [BVR]Scoreboard
-[2026-12-26 13:46:26] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:26] [BVR]Scoreboard: Connected.
-[2026-12-26 13:46:26] startResource: Resource '[BVR]Scoreboard' started
-[2026-12-26 13:46:26] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:26] INFO: Iniciando recurso: [BVR]Scoreboard
-[2026-12-26 13:46:26] Starting [BVR]SellDrugs
-[2026-12-26 13:46:26] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:26] [BVR]SellDrugs: Started.
-[2026-12-26 13:46:26] startResource: Resource '[BVR]SellDrugs' started
-[2026-12-26 13:46:26] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:26] INFO: Iniciando recurso: [BVR]SellDrugs
-[2026-12-26 13:46:26] Starting [BVR]SemHud
-[2026-12-26 13:46:26] startResource: Resource '[BVR]SemHud' started
-[2026-12-26 13:46:26] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:26] INFO: Iniciando recurso: [BVR]SemHud
-[2026-12-26 13:46:27] Starting [BVR]Shop
-[2026-12-26 13:46:27] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:27] [BVR]Shop: Started.
-[2026-12-26 13:46:27] startResource: Resource '[BVR]Shop' started
-[2026-12-26 13:46:27] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:27] INFO: Iniciando recurso: [BVR]Shop
-[2026-12-26 13:46:27] Starting [BVR]SirenePM
-[2026-12-26 13:46:27] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:27] INFO: [[BVR]SirenePM] Startado com sucesso, qualquer bug contacte zJoaoFtw_#5562!
-[2026-12-26 13:46:27] startResource: Resource '[BVR]SirenePM' started
-[2026-12-26 13:46:27] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:27] INFO: Iniciando recurso: [BVR]SirenePM
-[2026-12-26 13:46:27] Starting [BVR]SomArmas
-[2026-12-26 13:46:27] startResource: Resource '[BVR]SomArmas' started
-[2026-12-26 13:46:27] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:27] INFO: Iniciando recurso: [BVR]SomArmas
-[2026-12-26 13:46:27] Starting [BVR]SpeedBlur
-[2026-12-26 13:46:27] startResource: Resource '[BVR]SpeedBlur' started
-[2026-12-26 13:46:27] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:27] INFO: Iniciando recurso: [BVR]SpeedBlur
-[2026-12-26 13:46:28] Starting [BVR]Spotify
-[2026-12-26 13:46:28] startResource: Resource '[BVR]Spotify' started
-[2026-12-26 13:46:28] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:28] INFO: Iniciando recurso: [BVR]Spotify
-[2026-12-26 13:46:28] Starting [BVR]Staff
-[2026-12-26 13:46:28] startResource: Resource '[BVR]Staff' started
-[2026-12-26 13:46:28] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:28] INFO: Iniciando recurso: [BVR]Staff
-[2026-12-26 13:46:28] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:28] INFO: Iniciando recurso: [BVR]Starter
-[2026-12-26 13:46:28] Starting [BVR]Tag_ID
-[2026-12-26 13:46:28] startResource: Resource '[BVR]Tag_ID' started
-[2026-12-26 13:46:28] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:28] INFO: Iniciando recurso: [BVR]Tag_ID
-[2026-12-26 13:46:28] Starting [BVR]Taser
-[2026-12-26 13:46:28] startResource: Resource '[BVR]Taser' started
-[2026-12-26 13:46:28] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:28] INFO: Iniciando recurso: [BVR]Taser
-[2026-12-26 13:46:29] Starting [BVR]Trancar
-[2026-12-26 13:46:29] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:29] [PEDRO DEVELOPER] RESOURCE [BVR]Trancar ATIVADA COM SUCESSO
-[2026-12-26 13:46:29] startResource: Resource '[BVR]Trancar' started
-[2026-12-26 13:46:29] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:29] INFO: Iniciando recurso: [BVR]Trancar
-[2026-12-26 13:46:29] Starting [BVR]Tuning
-[2026-12-26 13:46:29] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:29] INFO: backfire_settings.xml successfully open
-[2026-12-26 13:46:29] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:29] INFO: [[BVR]Tuning] Startado com sucesso, qualquer bug contacte zJoaoFtw_#5562!
-[2026-12-26 13:46:29] startResource: Resource '[BVR]Tuning' started
-[2026-12-26 13:46:29] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:29] INFO: Iniciando recurso: [BVR]Tuning
-[2026-12-26 13:46:29] Starting [BVR]Util
-[2026-12-26 13:46:29] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:29] WARNING: [UTIL]\[BVR]Util\sSchootz.lua:92: Access denied @ 'setServerConfigSetting'
-[2026-12-26 13:46:29] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:29] WARNING: [UTIL]\[BVR]Util\sSchootz.lua:93: Access denied @ 'setServerConfigSetting'
-[2026-12-26 13:46:29] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:29] WARNING: [UTIL]\[BVR]Util\sSchootz.lua:180: Access denied @ 'dbConnect' [ModifyOtherObjects in ACL denied resource [BVR]Util to access [BVR]Dealership]
-[2026-12-26 13:46:29] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:29] WARNING: [UTIL]\[BVR]Util\sSchootz.lua:181: Access denied @ 'dbConnect' [ModifyOtherObjects in ACL denied resource [BVR]Util to access [BVR]Loginn]
-[2026-12-26 13:46:29] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:29] WARNING: [UTIL]\[BVR]Util\sSchootz.lua:182: Access denied @ 'dbConnect' [ModifyOtherObjects in ACL denied resource [BVR]Util to access [BVR]SaveSystem]
-[2026-12-26 13:46:29] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:29] WARNING: [UTIL]\[BVR]Util\sSchootz.lua:183: Access denied @ 'dbConnect' [ModifyOtherObjects in ACL denied resource [BVR]Util to access [BVR]Bank]
-[2026-12-26 13:46:29] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:29] WARNING: [UTIL]\[BVR]Util\sSchootz.lua:184: Access denied @ 'dbConnect' [ModifyOtherObjects in ACL denied resource [BVR]Util to access [BVR]Inventario]
-[2026-12-26 13:46:29] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:29] WARNING: [UTIL]\[BVR]Util\sSchootz.lua:185: Access denied @ 'dbConnect' [ModifyOtherObjects in ACL denied resource [BVR]Util to access [BVR]GroupPanel]
-[2026-12-26 13:46:29] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:29] WARNING: [UTIL]\[BVR]Util\sSchootz.lua:186: Access denied @ 'dbConnect' [ModifyOtherObjects in ACL denied resource [BVR]Util to access [BVR]ID]
-[2026-12-26 13:46:29] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:29] WARNING: [UTIL]\[BVR]Util\sSchootz.lua:387: Access denied @ 'dbConnect' [ModifyOtherObjects in ACL denied resource [BVR]Util to access [BVR]Loginn]
-[2026-12-26 13:46:29] startResource: Resource '[BVR]Util' started
-[2026-12-26 13:46:29] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:29] INFO: Iniciando recurso: [BVR]Util
-[2026-12-26 13:46:29] Starting [BVR]Wall
-[2026-12-26 13:46:29] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:29] INFO: [[BVR]Wall] Startado com sucesso, qualquer bug contacte vape.#0001
-[2026-12-26 13:46:29] startResource: Resource '[BVR]Wall' started
-[2026-12-26 13:46:29] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:29] INFO: Iniciando recurso: [BVR]Wall
-[2026-12-26 13:46:30] Starting [BVR]Warps
-[2026-12-26 13:46:30] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:30] [BVR]Warps: Started.
-[2026-12-26 13:46:30] startResource: Resource '[BVR]Warps' started
-[2026-12-26 13:46:30] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:30] INFO: Iniciando recurso: [BVR]Warps
-[2026-12-26 13:46:30] Starting [BVR]Washing
-[2026-12-26 13:46:30] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:30] [BVR]Washing: Started.
-[2026-12-26 13:46:30] startResource: Resource '[BVR]Washing' started
-[2026-12-26 13:46:30] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:30] INFO: Iniciando recurso: [BVR]Washing
-[2026-12-26 13:46:30] Starting [BVR]cursor
-[2026-12-26 13:46:30] startResource: Resource '[BVR]cursor' started
-[2026-12-26 13:46:30] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:30] INFO: Iniciando recurso: [BVR]cursor
-[2026-12-26 13:46:30] Starting [BVR]setradio
-[2026-12-26 13:46:30] startResource: Resource '[BVR]setradio' started
-[2026-12-26 13:46:30] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:30] INFO: Iniciando recurso: [BVR]setradio
-[2026-12-26 13:46:30] Starting [CPX]Favela
-[2026-12-26 13:46:31] startResource: Resource '[CPX]Favela' started
-[2026-12-26 13:46:31] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:31] INFO: Iniciando recurso: [CPX]Favela
-[2026-12-26 13:46:31] Starting [GROTA]Favela
-[2026-12-26 13:46:31] startResource: Resource '[GROTA]Favela' started
-[2026-12-26 13:46:31] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:31] INFO: Iniciando recurso: [GROTA]Favela
-[2026-12-26 13:46:31] Starting [MAPA]BancoCentral
-[2026-12-26 13:46:31] startResource: Resource '[MAPA]BancoCentral' started
-[2026-12-26 13:46:31] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:31] INFO: Iniciando recurso: [MAPA]BancoCentral
-[2026-12-26 13:46:31] Starting [MAPA]Beach
-[2026-12-26 13:46:31] startResource: Resource '[MAPA]Beach' started
-[2026-12-26 13:46:31] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:31] INFO: Iniciando recurso: [MAPA]Beach
-[2026-12-26 13:46:32] Starting [MAPA]Boate
-[2026-12-26 13:46:32] startResource: Resource '[MAPA]Boate' started
-[2026-12-26 13:46:32] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:32] INFO: Iniciando recurso: [MAPA]Boate
-[2026-12-26 13:46:32] Starting [MAPA]Cassino
-[2026-12-26 13:46:32] startResource: Resource '[MAPA]Cassino' started
-[2026-12-26 13:46:32] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:32] INFO: Iniciando recurso: [MAPA]Cassino
-[2026-12-26 13:46:32] Starting [MAPA]Conce
-[2026-12-26 13:46:32] startResource: Resource '[MAPA]Conce' started
-[2026-12-26 13:46:32] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:32] INFO: Iniciando recurso: [MAPA]Conce
-[2026-12-26 13:46:32] Starting [MAPA]Correcoes
-[2026-12-26 13:46:32] startResource: Resource '[MAPA]Correcoes' started
-[2026-12-26 13:46:32] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:32] INFO: Iniciando recurso: [MAPA]Correcoes
-[2026-12-26 13:46:33] Starting [MAPA]DPLS-Vanish
-[2026-12-26 13:46:33] startResource: Resource '[MAPA]DPLS-Vanish' started
-[2026-12-26 13:46:33] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:33] INFO: Iniciando recurso: [MAPA]DPLS-Vanish
-[2026-12-26 13:46:33] Starting [MAPA]DecoPrincipal
-[2026-12-26 13:46:33] startResource: Resource '[MAPA]DecoPrincipal' started
-[2026-12-26 13:46:33] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:33] INFO: Iniciando recurso: [MAPA]DecoPrincipal
-[2026-12-26 13:46:33] Starting [MAPA]Detran
-[2026-12-26 13:46:33] startResource: Resource '[MAPA]Detran' started
-[2026-12-26 13:46:33] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:33] INFO: Iniciando recurso: [MAPA]Detran
-[2026-12-26 13:46:33] Starting [MAPA]Empilhador
-[2026-12-26 13:46:33] startResource: Resource '[MAPA]Empilhador' started
-[2026-12-26 13:46:33] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:33] INFO: Iniciando recurso: [MAPA]Empilhador
-[2026-12-26 13:46:33] Starting [MAPA]HPLS
-[2026-12-26 13:46:33] startResource: Resource '[MAPA]HPLS' started
-[2026-12-26 13:46:33] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:33] INFO: Iniciando recurso: [MAPA]HPLS
-[2026-12-26 13:46:34] Starting [MAPA]Igreja
-[2026-12-26 13:46:34] startResource: Resource '[MAPA]Igreja' started
-[2026-12-26 13:46:34] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:34] INFO: Iniciando recurso: [MAPA]Igreja
-[2026-12-26 13:46:34] Starting [MAPA]Joalheria
-[2026-12-26 13:46:34] startResource: Resource '[MAPA]Joalheria' started
-[2026-12-26 13:46:34] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:34] INFO: Iniciando recurso: [MAPA]Joalheria
-[2026-12-26 13:46:34] Starting [MAPA]LojasAssalto
-[2026-12-26 13:46:34] startResource: Resource '[MAPA]LojasAssalto' started
-[2026-12-26 13:46:34] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:34] INFO: Iniciando recurso: [MAPA]LojasAssalto
-[2026-12-26 13:46:34] Starting [MAPA]MecanicaLS
-[2026-12-26 13:46:34] startResource: Resource '[MAPA]MecanicaLS' started
-[2026-12-26 13:46:34] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:34] INFO: Iniciando recurso: [MAPA]MecanicaLS
-[2026-12-26 13:46:35] Starting [MAPA]Montadora
-[2026-12-26 13:46:35] startResource: Resource '[MAPA]Montadora' started
-[2026-12-26 13:46:35] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:35] INFO: Iniciando recurso: [MAPA]Montadora
-[2026-12-26 13:46:35] Starting [MAPA]Onibus
-[2026-12-26 13:46:35] startResource: Resource '[MAPA]Onibus' started
-[2026-12-26 13:46:35] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:35] INFO: Iniciando recurso: [MAPA]Onibus
-[2026-12-26 13:46:35] Starting [MAPA]PistaSkate
-[2026-12-26 13:46:35] startResource: Resource '[MAPA]PistaSkate' started
-[2026-12-26 13:46:35] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:35] INFO: Iniciando recurso: [MAPA]PistaSkate
-[2026-12-26 13:46:35] Starting [MAPA]Pizzaria
-[2026-12-26 13:46:35] startResource: Resource '[MAPA]Pizzaria' started
-[2026-12-26 13:46:35] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:35] INFO: Iniciando recurso: [MAPA]Pizzaria
-[2026-12-26 13:46:36] Starting [MAPA]PlacaVinewood
-[2026-12-26 13:46:36] startResource: Resource '[MAPA]PlacaVinewood' started
-[2026-12-26 13:46:36] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:36] INFO: Iniciando recurso: [MAPA]PlacaVinewood
-[2026-12-26 13:46:36] Starting [MAPA]PlantacaoDroga
-[2026-12-26 13:46:36] startResource: Resource '[MAPA]PlantacaoDroga' started
-[2026-12-26 13:46:36] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:36] INFO: Iniciando recurso: [MAPA]PlantacaoDroga
-[2026-12-26 13:46:36] Starting [MAPA]PracaPrincipal
-[2026-12-26 13:46:36] startResource: Resource '[MAPA]PracaPrincipal' started
-[2026-12-26 13:46:36] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:36] INFO: Iniciando recurso: [MAPA]PracaPrincipal
-[2026-12-26 13:46:36] Starting [MAPA]PrefeituraMap
-[2026-12-26 13:46:36] startResource: Resource '[MAPA]PrefeituraMap' started
-[2026-12-26 13:46:36] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:36] INFO: Iniciando recurso: [MAPA]PrefeituraMap
-[2026-12-26 13:46:36] Starting [MAPA]Prisao
-[2026-12-26 13:46:36] startResource: Resource '[MAPA]Prisao' started
-[2026-12-26 13:46:36] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:36] INFO: Iniciando recurso: [MAPA]Prisao
-[2026-12-26 13:46:37] Starting [MODEL]Bags
-[2026-12-26 13:46:37] startResource: Resource '[MODEL]Bags' started
-[2026-12-26 13:46:37] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:37] INFO: Iniciando recurso: [MODEL]Bags
-[2026-12-26 13:46:37] Starting [MODEL]BancoCentral
-[2026-12-26 13:46:37] startResource: Resource '[MODEL]BancoCentral' started
-[2026-12-26 13:46:37] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:37] INFO: Iniciando recurso: [MODEL]BancoCentral
-[2026-12-26 13:46:37] Starting [MODEL]Caixinha
-[2026-12-26 13:46:37] startResource: Resource '[MODEL]Caixinha' started
-[2026-12-26 13:46:37] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:37] INFO: Iniciando recurso: [MODEL]Caixinha
-[2026-12-26 13:46:37] Starting [MODEL]Conce
-[2026-12-26 13:46:37] startResource: Resource '[MODEL]Conce' started
-[2026-12-26 13:46:37] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:37] INFO: Iniciando recurso: [MODEL]Conce
-[2026-12-26 13:46:38] Starting [MODEL]Cristo
-[2026-12-26 13:46:38] startResource: Resource '[MODEL]Cristo' started
-[2026-12-26 13:46:38] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:38] INFO: Iniciando recurso: [MODEL]Cristo
-[2026-12-26 13:46:38] Starting [MODEL]DPLS-Vanish
-[2026-12-26 13:46:38] startResource: Resource '[MODEL]DPLS-Vanish' started
-[2026-12-26 13:46:38] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:38] INFO: Iniciando recurso: [MODEL]DPLS-Vanish
-[2026-12-26 13:46:38] Starting [MODEL]EventSystem
-[2026-12-26 13:46:38] startResource: Resource '[MODEL]EventSystem' started
-[2026-12-26 13:46:38] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:38] INFO: Iniciando recurso: [MODEL]EventSystem
-[2026-12-26 13:46:38] Starting [MODEL]HPLS
-[2026-12-26 13:46:38] startResource: Resource '[MODEL]HPLS' started
-[2026-12-26 13:46:38] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:38] INFO: Iniciando recurso: [MODEL]HPLS
-[2026-12-26 13:46:39] Starting [MODEL]Igreja
-[2026-12-26 13:46:39] startResource: Resource '[MODEL]Igreja' started
-[2026-12-26 13:46:39] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:39] INFO: Iniciando recurso: [MODEL]Igreja
-[2026-12-26 13:46:39] WARNING: [MODEL]JBL <min_mta_version> section in the meta.xml is incorrect or missing (expected at least client 1.5.6-9.18728 because of 'client.mst')
-[2026-12-26 13:46:39] WARNING: [MODEL]JBL requires upgrade as <min_mta_version> section in the meta.xml is incorrect or missing (expected at least client 1.5.6-9.18728 because of 'client.mst')
-[2026-12-26 13:46:39] Use the 'upgrade' command to perform a basic upgrade of resources.
-[2026-12-26 13:46:39] Starting [MODEL]JBL
-[2026-12-26 13:46:39] startResource: Resource '[MODEL]JBL' started
-[2026-12-26 13:46:39] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:39] INFO: Iniciando recurso: [MODEL]JBL
-[2026-12-26 13:46:39] Starting [MODEL]Joalheria
-[2026-12-26 13:46:39] startResource: Resource '[MODEL]Joalheria' started
-[2026-12-26 13:46:39] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:39] INFO: Iniciando recurso: [MODEL]Joalheria
-[2026-12-26 13:46:39] Starting [MODEL]MecanicaLS
-[2026-12-26 13:46:39] startResource: Resource '[MODEL]MecanicaLS' started
-[2026-12-26 13:46:39] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:39] INFO: Iniciando recurso: [MODEL]MecanicaLS
-[2026-12-26 13:46:39] Starting [MODEL]Pizzaria
-[2026-12-26 13:46:39] startResource: Resource '[MODEL]Pizzaria' started
-[2026-12-26 13:46:39] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:39] INFO: Iniciando recurso: [MODEL]Pizzaria
-[2026-12-26 13:46:40] Starting [MODEL]PlacaVinewood
-[2026-12-26 13:46:40] startResource: Resource '[MODEL]PlacaVinewood' started
-[2026-12-26 13:46:40] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:40] INFO: Iniciando recurso: [MODEL]PlacaVinewood
-[2026-12-26 13:46:40] Starting [MODEL]PontoDeOnibus
-[2026-12-26 13:46:40] startResource: Resource '[MODEL]PontoDeOnibus' started
-[2026-12-26 13:46:40] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:40] INFO: Iniciando recurso: [MODEL]PontoDeOnibus
-[2026-12-26 13:46:40] Starting [MODEL]PracaPrincipal
-[2026-12-26 13:46:40] startResource: Resource '[MODEL]PracaPrincipal' started
-[2026-12-26 13:46:40] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:40] INFO: Iniciando recurso: [MODEL]PracaPrincipal
-[2026-12-26 13:46:40] Starting [MODEL]Prefeitura
-[2026-12-26 13:46:40] startResource: Resource '[MODEL]Prefeitura' started
-[2026-12-26 13:46:40] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:40] INFO: Iniciando recurso: [MODEL]Prefeitura
-[2026-12-26 13:46:41] Starting [MODEL]TXD-Jetdoor
-[2026-12-26 13:46:41] startResource: Resource '[MODEL]TXD-Jetdoor' started
-[2026-12-26 13:46:41] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:41] INFO: Iniciando recurso: [MODEL]TXD-Jetdoor
-[2026-12-26 13:46:41] Starting [PCC]Favela
-[2026-12-26 13:46:41] startResource: Resource '[PCC]Favela' started
-[2026-12-26 13:46:41] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:41] INFO: Iniciando recurso: [PCC]Favela
-[2026-12-26 13:46:41] Starting [PJL]Favela
-[2026-12-26 13:46:41] startResource: Resource '[PJL]Favela' started
-[2026-12-26 13:46:41] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:41] INFO: Iniciando recurso: [PJL]Favela
-[2026-12-26 13:46:42] Starting [TCP]Favela
-[2026-12-26 13:46:42] startResource: Resource '[TCP]Favela' started
-[2026-12-26 13:46:42] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:42] INFO: Iniciando recurso: [TCP]Favela
-[2026-12-26 13:46:42] Starting [TDF]Favela
-[2026-12-26 13:46:42] startResource: Resource '[TDF]Favela' started
-[2026-12-26 13:46:42] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:42] INFO: Iniciando recurso: [TDF]Favela
-[2026-12-26 13:46:42] Starting [TDT]Favela
-[2026-12-26 13:46:42] startResource: Resource '[TDT]Favela' started
-[2026-12-26 13:46:42] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:42] INFO: Iniciando recurso: [TDT]Favela
-[2026-12-26 13:46:42] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:42] INFO: Iniciando recurso: ajax
-[2026-12-26 13:46:43] Starting bone_attach
-[2026-12-26 13:46:43] startResource: Resource 'bone_attach' started
-[2026-12-26 13:46:43] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:43] INFO: Iniciando recurso: bone_attach
-[2026-12-26 13:46:43] Starting defaultstats
-[2026-12-26 13:46:43] startResource: Resource 'defaultstats' started
-[2026-12-26 13:46:43] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:43] INFO: Iniciando recurso: defaultstats
-[2026-12-26 13:46:43] Starting guincho_detran
-[2026-12-26 13:46:43] startResource: Resource 'guincho_detran' started
-[2026-12-26 13:46:43] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:43] INFO: Iniciando recurso: guincho_detran
-[2026-12-26 13:46:43] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:43] INFO: Iniciando recurso: ipb
-[2026-12-26 13:46:44] Starting mapmanager
-[2026-12-26 13:46:44] mapmanager: Running gamemode "[BVR]Gamemode" found
-[2026-12-26 13:46:44] mapmanager: Stopping running map "[CPX]Favela"
-[2026-12-26 13:46:44] mapmanager: Stopping running map "[GROTA]Favela"
-[2026-12-26 13:46:44] mapmanager: Stopping running map "[MAPA]BancoCentral"
-[2026-12-26 13:46:44] mapmanager: Stopping running map "[MAPA]Boate"
-[2026-12-26 13:46:44] mapmanager: Stopping running map "[MAPA]Cassino"
-[2026-12-26 13:46:44] mapmanager: Stopping running map "[MAPA]Conce"
-[2026-12-26 13:46:44] mapmanager: Stopping running map "[MAPA]Correcoes"
-[2026-12-26 13:46:44] mapmanager: Stopping running map "[MAPA]DPLS-Vanish"
-[2026-12-26 13:46:44] mapmanager: Stopping running map "[MAPA]DecoPrincipal"
-[2026-12-26 13:46:44] mapmanager: Stopping running map "[MAPA]Detran"
-[2026-12-26 13:46:44] mapmanager: Stopping running map "[MAPA]Empilhador"
-[2026-12-26 13:46:44] mapmanager: Stopping running map "[MAPA]HPLS"
-[2026-12-26 13:46:44] mapmanager: Stopping running map "[MAPA]Igreja"
-[2026-12-26 13:46:44] mapmanager: Stopping running map "[MAPA]Joalheria"
-[2026-12-26 13:46:44] mapmanager: Stopping running map "[MAPA]LojasAssalto"
-[2026-12-26 13:46:44] mapmanager: Stopping running map "[MAPA]MecanicaLS"
-[2026-12-26 13:46:44] mapmanager: Stopping running map "[MAPA]Montadora"
-[2026-12-26 13:46:44] mapmanager: Stopping running map "[MAPA]PistaSkate"
-[2026-12-26 13:46:44] mapmanager: Stopping running map "[MAPA]Pizzaria"
-[2026-12-26 13:46:44] mapmanager: Stopping running map "[MAPA]PlacaVinewood"
-[2026-12-26 13:46:44] mapmanager: Stopping running map "[MAPA]PlantacaoDroga"
-[2026-12-26 13:46:44] mapmanager: Stopping running map "[MAPA]PracaPrincipal"
-[2026-12-26 13:46:44] mapmanager: Stopping running map "[MAPA]PrefeituraMap"
-[2026-12-26 13:46:44] mapmanager: Stopping running map "[MAPA]Prisao"
-[2026-12-26 13:46:44] mapmanager: Stopping running map "[PCC]Favela"
-[2026-12-26 13:46:44] mapmanager: Stopping running map "[PJL]Favela"
-[2026-12-26 13:46:44] mapmanager: Stopping running map "[TCP]Favela"
-[2026-12-26 13:46:44] mapmanager: Stopping running map "[TDF]Favela"
-[2026-12-26 13:46:44] mapmanager: Stopping running map "[TDT]Favela"
-[2026-12-26 13:46:44] mapmanager: Running gamemode has no compatible maps
-[2026-12-26 13:46:44] startResource: Resource 'mapmanager' started
-[2026-12-26 13:46:44] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:44] INFO: Iniciando recurso: mapmanager
-[2026-12-26 13:46:44] Stopping [CPX]Favela
-[2026-12-26 13:46:44] Stopping [GROTA]Favela
-[2026-12-26 13:46:44] Stopping [MAPA]BancoCentral
-[2026-12-26 13:46:44] Stopping [MAPA]Boate
-[2026-12-26 13:46:44] Stopping [MAPA]Cassino
-[2026-12-26 13:46:44] Stopping [MAPA]Conce
-[2026-12-26 13:46:44] Stopping [MAPA]Correcoes
-[2026-12-26 13:46:44] Stopping [MAPA]DPLS-Vanish
-[2026-12-26 13:46:44] Stopping [MAPA]DecoPrincipal
-[2026-12-26 13:46:44] Stopping [MAPA]Detran
-[2026-12-26 13:46:45] Stopping [MAPA]Empilhador
-[2026-12-26 13:46:45] Stopping [MAPA]HPLS
-[2026-12-26 13:46:45] Stopping [MAPA]Igreja
-[2026-12-26 13:46:45] Stopping [MAPA]Joalheria
-[2026-12-26 13:46:45] Stopping [MAPA]LojasAssalto
-[2026-12-26 13:46:45] Stopping [MAPA]MecanicaLS
-[2026-12-26 13:46:45] Stopping [MAPA]Montadora
-[2026-12-26 13:46:45] Stopping [MAPA]PistaSkate
-[2026-12-26 13:46:45] Stopping [MAPA]Pizzaria
-[2026-12-26 13:46:46] Stopping [MAPA]PlacaVinewood
-[2026-12-26 13:46:46] Stopping [MAPA]PlantacaoDroga
-[2026-12-26 13:46:46] Stopping [MAPA]PracaPrincipal
-[2026-12-26 13:46:46] Stopping [MAPA]PrefeituraMap
-[2026-12-26 13:46:46] Stopping [MAPA]Prisao
-[2026-12-26 13:46:46] Stopping [PCC]Favela
-[2026-12-26 13:46:46] Stopping [PJL]Favela
-[2026-12-26 13:46:46] Stopping [TCP]Favela
-[2026-12-26 13:46:47] Stopping [TDF]Favela
-[2026-12-26 13:46:47] Stopping [TDT]Favela
-[2026-12-26 13:46:48] Starting objectpreview
-[2026-12-26 13:46:48] startResource: Resource 'objectpreview' started
-[2026-12-26 13:46:48] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:48] INFO: Iniciando recurso: objectpreview
-[2026-12-26 13:46:48] Starting pAttach
-[2026-12-26 13:46:48] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:48] WARNING: [UTIL]\pAttach\updatecheck.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:48] startResource: Resource 'pAttach' started
-[2026-12-26 13:46:48] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:48] INFO: Iniciando recurso: pAttach
-[2026-12-26 13:46:48] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:48] INFO: Iniciando recurso: parachute
-[2026-12-26 13:46:48] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:48] INFO: Iniciando recurso: performancebrowser
-[2026-12-26 13:46:48] Starting print
-[2026-12-26 13:46:48] startResource: Resource 'print' started
-[2026-12-26 13:46:48] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:48] INFO: Iniciando recurso: print
-[2026-12-26 13:46:49] Starting r3d_map-craco1
-[2026-12-26 13:46:49] startResource: Resource 'r3d_map-craco1' started
-[2026-12-26 13:46:49] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:49] INFO: Iniciando recurso: r3d_map-craco1
-[2026-12-26 13:46:49] Starting r3d_map-craco2
-[2026-12-26 13:46:49] startResource: Resource 'r3d_map-craco2' started
-[2026-12-26 13:46:49] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:49] INFO: Iniciando recurso: r3d_map-craco2
-[2026-12-26 13:46:49] Starting r3d_map-craco3
-[2026-12-26 13:46:49] startResource: Resource 'r3d_map-craco3' started
-[2026-12-26 13:46:49] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:49] INFO: Iniciando recurso: r3d_map-craco3
-[2026-12-26 13:46:49] Starting r3d_map-craco4
-[2026-12-26 13:46:49] startResource: Resource 'r3d_map-craco4' started
-[2026-12-26 13:46:49] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:49] INFO: Iniciando recurso: r3d_map-craco4
-[2026-12-26 13:46:50] Starting realdriveby
-[2026-12-26 13:46:50] startResource: Resource 'realdriveby' started
-[2026-12-26 13:46:50] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:50] INFO: Iniciando recurso: realdriveby
-[2026-12-26 13:46:50] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:50] INFO: Iniciando recurso: reload
-[2026-12-26 13:46:50] Starting removerjanelas
-[2026-12-26 13:46:50] startResource: Resource 'removerjanelas' started
-[2026-12-26 13:46:50] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:50] INFO: Iniciando recurso: removerjanelas
-[2026-12-26 13:46:50] Starting removerobjetos
-[2026-12-26 13:46:50] startResource: Resource 'removerobjetos' started
-[2026-12-26 13:46:50] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:50] INFO: Iniciando recurso: removerobjetos
-[2026-12-26 13:46:50] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:50] INFO: Iniciando recurso: resourcebrowser
-[2026-12-26 13:46:51] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:51] INFO: Iniciando recurso: resourcemanager
-[2026-12-26 13:46:51] Starting shader_fxaa
-[2026-12-26 13:46:51] startResource: Resource 'shader_fxaa' started
-[2026-12-26 13:46:51] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:51] INFO: Iniciando recurso: shader_fxaa
-[2026-12-26 13:46:51] Starting shader_skybox
-[2026-12-26 13:46:51] startResource: Resource 'shader_skybox' started
-[2026-12-26 13:46:51] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:51] INFO: Iniciando recurso: shader_skybox
-[2026-12-26 13:46:51] Starting shader_water
-[2026-12-26 13:46:51] startResource: Resource 'shader_water' started
-[2026-12-26 13:46:51] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:51] INFO: Iniciando recurso: shader_water
-[2026-12-26 13:46:51] WARNING: vanish_cassino/me/tr4jado/protection/shared.lua(Line 11) [Server] base64Encode no longer works. Please manually change this to encodeString (different syntax). Refer to the wiki for details
-[2026-12-26 13:46:51] WARNING: vanish_cassino/me/tr4jado/protection/shared.lua(Line 21) [Server] base64Decode no longer works. Please manually change this to decodeString (different syntax). Refer to the wiki for details
-[2026-12-26 13:46:51] WARNING: vanish_cassino/me/tr4jado/protection/shared.lua(Line 11) [Client] base64Encode no longer works. Please manually change this to encodeString (different syntax). Refer to the wiki for details
-[2026-12-26 13:46:51] WARNING: vanish_cassino/me/tr4jado/protection/shared.lua(Line 21) [Client] base64Decode no longer works. Please manually change this to decodeString (different syntax). Refer to the wiki for details
-[2026-12-26 13:46:51] Starting vanish_cassino
-[2026-12-26 13:46:51] startResource: Resource 'vanish_cassino' started
-[2026-12-26 13:46:51] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:51] INFO: Iniciando recurso: vanish_cassino
-[2026-12-26 13:46:52] Starting vanish_email
-[2026-12-26 13:46:52] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:52] WARNING: [SCRIPTS]\vanish_email\src\s.main.lua:16: Access denied @ 'dbConnect' [ModifyOtherObjects in ACL denied resource vanish_email to access [BVR]Loginn]
-[2026-12-26 13:46:52] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:52] vanish_email: Failed connection.
-[2026-12-26 13:46:52] Start up of resource vanish_email cancelled by script
-[2026-12-26 13:46:52] Stopping vanish_email
-[2026-12-26 13:46:52] startResource: Failed to start resource 'vanish_email'
-[2026-12-26 13:46:52] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:52] INFO: Iniciando recurso: vanish_email
-[2026-12-26 13:46:52] Starting vanish_embed
-[2026-12-26 13:46:52] startResource: Resource 'vanish_embed' started
-[2026-12-26 13:46:52] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:52] INFO: Iniciando recurso: vanish_embed
-[2026-12-26 13:46:52] WARNING: vanish_mechanic/config.lua(Line 71) [Server] base64Encode no longer works. Please manually change this to encodeString (different syntax). Refer to the wiki for details
-[2026-12-26 13:46:52] WARNING: vanish_mechanic/config.lua(Line 81) [Server] base64Decode no longer works. Please manually change this to decodeString (different syntax). Refer to the wiki for details
-[2026-12-26 13:46:52] WARNING: vanish_mechanic/config.lua(Line 71) [Client] base64Encode no longer works. Please manually change this to encodeString (different syntax). Refer to the wiki for details
-[2026-12-26 13:46:52] WARNING: vanish_mechanic/config.lua(Line 81) [Client] base64Decode no longer works. Please manually change this to decodeString (different syntax). Refer to the wiki for details
-[2026-12-26 13:46:52] Starting vanish_mechanic
-[2026-12-26 13:46:52] startResource: Resource 'vanish_mechanic' started
-[2026-12-26 13:46:52] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:52] INFO: Iniciando recurso: vanish_mechanic
-[2026-12-26 13:46:52] Starting vanish_radinho
-[2026-12-26 13:46:52] startResource: Resource 'vanish_radinho' started
-[2026-12-26 13:46:52] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:52] INFO: Iniciando recurso: vanish_radinho
-[2026-12-26 13:46:53] Starting vanish_see-services
-[2026-12-26 13:46:53] startResource: Resource 'vanish_see-services' started
-[2026-12-26 13:46:53] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:53] INFO: Iniciando recurso: vanish_see-services
-[2026-12-26 13:46:53] Starting vanish_voice
-[2026-12-26 13:46:53] startResource: Resource 'vanish_voice' started
-[2026-12-26 13:46:53] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:53] INFO: Iniciando recurso: vanish_voice
-[2026-12-26 13:46:53] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:46:53] INFO: Iniciando recurso: webadmin
-[2026-12-26 13:47:07] WARNING: [UTIL]\[BVR]LogsDebug\sMeloSCR.lua:12: Access denied @ 'fetchRemote'
-[2026-12-26 13:47:07] WARNING: [SCRIPTS]\[BVR]GerenciadorVIP\src\server.lua:460: Access denied @ 'fetchRemote'
+[2026-12-26 13:51:39] Starting AG_Delivery
+[2026-12-26 13:51:39] startResource: Resource 'AG_Delivery' started
+[2026-12-26 13:51:39] INFO: Iniciando recurso: AG_Delivery
+[2026-12-26 13:51:39] Starting AG_Minerador
+[2026-12-26 13:51:39] startResource: Resource 'AG_Minerador' started
+[2026-12-26 13:51:39] INFO: Iniciando recurso: AG_Minerador
+[2026-12-26 13:51:39] Starting AG_Montadora
+[2026-12-26 13:51:39] startResource: Resource 'AG_Montadora' started
+[2026-12-26 13:51:39] INFO: Iniciando recurso: AG_Montadora
+[2026-12-26 13:51:40] Starting AG_Pescador
+[2026-12-26 13:51:40] startResource: Resource 'AG_Pescador' started
+[2026-12-26 13:51:40] INFO: Iniciando recurso: AG_Pescador
+[2026-12-26 13:51:40] Starting AG_Reciclagem
+[2026-12-26 13:51:40] startResource: Resource 'AG_Reciclagem' started
+[2026-12-26 13:51:40] INFO: Iniciando recurso: AG_Reciclagem
+[2026-12-26 13:51:40] Starting AntiDV
+[2026-12-26 13:51:40] startResource: Resource 'AntiDV' started
+[2026-12-26 13:51:40] INFO: Iniciando recurso: AntiDV
+[2026-12-26 13:51:40] Starting AntiDescarrilhamento
+[2026-12-26 13:51:40] startResource: Resource 'AntiDescarrilhamento' started
+[2026-12-26 13:51:40] INFO: Iniciando recurso: AntiDescarrilhamento
+[2026-12-26 13:51:40] Starting AntiHeliKill
+[2026-12-26 13:51:40] startResource: Resource 'AntiHeliKill' started
+[2026-12-26 13:51:40] INFO: Iniciando recurso: AntiHeliKill
+[2026-12-26 13:51:41] Starting AntiNoob
+[2026-12-26 13:51:41] startResource: Resource 'AntiNoob' started
+[2026-12-26 13:51:41] INFO: Iniciando recurso: AntiNoob
+[2026-12-26 13:51:41] Starting AntiNuvem
+[2026-12-26 13:51:41] startResource: Resource 'AntiNuvem' started
+[2026-12-26 13:51:41] INFO: Iniciando recurso: AntiNuvem
+[2026-12-26 13:51:41] Starting AntiPassaros
+[2026-12-26 13:51:41] startResource: Resource 'AntiPassaros' started
+[2026-12-26 13:51:41] INFO: Iniciando recurso: AntiPassaros
+[2026-12-26 13:51:41] Starting FR_DxMessages
+[2026-12-26 13:51:41] startResource: Resource 'FR_DxMessages' started
+[2026-12-26 13:51:41] INFO: Iniciando recurso: FR_DxMessages
+[2026-12-26 13:51:42] WARNING: PEGASUS_AC/sSchootz.lua(Line 348) [Server] getVehicleNameFromID is deprecated and may not work in future versions. Please replace with getVehicleNameFromModel.
+[2026-12-26 13:51:42] WARNING: PEGASUS_AC <min_mta_version> section in the meta.xml is incorrect or missing (expected at least client 1.5.6-9.18728 because of 'cSchootz.luac')
+[2026-12-26 13:51:42] Some files in 'PEGASUS_AC' use deprecated functions.
+[2026-12-26 13:51:42] Use the 'upgrade' command to perform a basic upgrade of resources.
+[2026-12-26 13:51:42] WARNING: PEGASUS_AC requires upgrade as <min_mta_version> section in the meta.xml is incorrect or missing (expected at least client 1.5.6-9.18728 because of 'cSchootz.luac')
+[2026-12-26 13:51:42] Use the 'upgrade' command to perform a basic upgrade of resources.
+[2026-12-26 13:51:42] Starting PEGASUS_AC
+[2026-12-26 13:51:42] startResource: Resource 'PEGASUS_AC' started
+[2026-12-26 13:51:42] INFO: Iniciando recurso: PEGASUS_AC
+[2026-12-26 13:51:42] Starting [BVR]Academia
+[2026-12-26 13:51:42] startResource: Resource '[BVR]Academia' started
+[2026-12-26 13:51:42] INFO: Iniciando recurso: [BVR]Academia
+[2026-12-26 13:51:42] Starting [BVR]Admin
+[2026-12-26 13:51:42] INFO: Admin System database connected
+[2026-12-26 13:51:42] startResource: Resource '[BVR]Admin' started
+[2026-12-26 13:51:42] INFO: Iniciando recurso: [BVR]Admin
+[2026-12-26 13:51:42] Starting [BVR]Agencia
+[2026-12-26 13:51:42] INFO: Database created!
+[2026-12-26 13:51:42] startResource: Resource '[BVR]Agencia' started
+[2026-12-26 13:51:42] INFO: Iniciando recurso: [BVR]Agencia
+[2026-12-26 13:51:43] Starting [BVR]AlugarBike
+[2026-12-26 13:51:43] startResource: Resource '[BVR]AlugarBike' started
+[2026-12-26 13:51:43] INFO: Iniciando recurso: [BVR]AlugarBike
+[2026-12-26 13:51:43] Starting [BVR]Ammunation
+[2026-12-26 13:51:43] [BVR]Ammunation: Started.
+[2026-12-26 13:51:43] startResource: Resource '[BVR]Ammunation' started
+[2026-12-26 13:51:43] INFO: Iniciando recurso: [BVR]Ammunation
+[2026-12-26 13:51:43] Starting [BVR]Animations
+[2026-12-26 13:51:43] [BVR]Animations: Connected.
+[2026-12-26 13:51:43] [BVR]Animations: Started.
+[2026-12-26 13:51:43] startResource: Resource '[BVR]Animations' started
+[2026-12-26 13:51:43] INFO: Iniciando recurso: [BVR]Animations
+[2026-12-26 13:51:43] Starting [BVR]Anti-lag
+[2026-12-26 13:51:43] [BVR]Anti-lag: Started.
+[2026-12-26 13:51:43] startResource: Resource '[BVR]Anti-lag' started
+[2026-12-26 13:51:43] INFO: Iniciando recurso: [BVR]Anti-lag
+[2026-12-26 13:51:44] Starting [BVR]Anunciar
+[2026-12-26 13:51:44] [BVR]Anunciar: Started.
+[2026-12-26 13:51:44] startResource: Resource '[BVR]Anunciar' started
+[2026-12-26 13:51:44] INFO: Iniciando recurso: [BVR]Anunciar
+[2026-12-26 13:51:44] Starting [BVR]AreaVerde
+[2026-12-26 13:51:44] INFO: [[BVR]AreaVerde] Startado com sucesso!
+[2026-12-26 13:51:44] startResource: Resource '[BVR]AreaVerde' started
+[2026-12-26 13:51:44] INFO: Iniciando recurso: [BVR]AreaVerde
+[2026-12-26 13:51:44] Starting [BVR]AssaltoBanco
+[2026-12-26 13:51:44] INFO: [BVR]AssaltoBanco Sistema iniciado
+[2026-12-26 13:51:44] startResource: Resource '[BVR]AssaltoBanco' started
+[2026-12-26 13:51:44] INFO: Iniciando recurso: [BVR]AssaltoBanco
+[2026-12-26 13:51:44] Starting [BVR]AssaltoLoja
+[2026-12-26 13:51:44] [BVR]AssaltoLoja: Started.
+[2026-12-26 13:51:44] startResource: Resource '[BVR]AssaltoLoja' started
+[2026-12-26 13:51:44] INFO: Iniciando recurso: [BVR]AssaltoLoja
+[2026-12-26 13:51:45] Starting [BVR]Assets
+[2026-12-26 13:51:45] startResource: Resource '[BVR]Assets' started
+[2026-12-26 13:51:45] INFO: Iniciando recurso: [BVR]Assets
+[2026-12-26 13:51:45] Starting [BVR]Attach
+[2026-12-26 13:51:45] [BVR]Attach: Connected.
+[2026-12-26 13:51:45] [BVR]Attach: Started.
+[2026-12-26 13:51:45] startResource: Resource '[BVR]Attach' started
+[2026-12-26 13:51:45] INFO: Iniciando recurso: [BVR]Attach
+[2026-12-26 13:51:45] Starting [BVR]AutoSchool
+[2026-12-26 13:51:45] [BVR]AutoSchool: Started.
+[2026-12-26 13:51:45] startResource: Resource '[BVR]AutoSchool' started
+[2026-12-26 13:51:45] INFO: Iniciando recurso: [BVR]AutoSchool
+[2026-12-26 13:51:45] Starting [BVR]Autobot
+[2026-12-26 13:51:45] startResource: Resource '[BVR]Autobot' started
+[2026-12-26 13:51:45] INFO: Iniciando recurso: [BVR]Autobot
+[2026-12-26 13:51:45] WARNING: [BVR]Bank/assets/utils/s-utils.lua(Line 25) [Server] getPlayerRotation is deprecated and may not work in future versions. Please replace with getPedRotation.
+[2026-12-26 13:51:45] Some files in '[BVR]Bank' use deprecated functions.
+[2026-12-26 13:51:45] Use the 'upgrade' command to perform a basic upgrade of resources.
+[2026-12-26 13:51:45] Starting [BVR]Bank
+[2026-12-26 13:51:45] INFO: [BVR]Bank database successfully connected!
+[2026-12-26 13:51:45] startResource: Resource '[BVR]Bank' started
+[2026-12-26 13:51:45] INFO: Iniciando recurso: [BVR]Bank
+[2026-12-26 13:51:46] Starting [BVR]Bau
+[2026-12-26 13:51:46] startResource: Resource '[BVR]Bau' started
+[2026-12-26 13:51:46] INFO: Iniciando recurso: [BVR]Bau
+[2026-12-26 13:51:46] Starting [BVR]BauPerdido
+[2026-12-26 13:51:46] INFO: [[BVR]BauPerdido] Startado com sucesso, qualquer bug contacte zJoaoFtw_#5562!
+[2026-12-26 13:51:46] startResource: Resource '[BVR]BauPerdido' started
+[2026-12-26 13:51:46] INFO: Iniciando recurso: [BVR]BauPerdido
+[2026-12-26 13:51:46] Starting [BVR]Blindagem
+[2026-12-26 13:51:46] INFO: [[BVR]BlindagemStartado com sucesso, qualquer bug contacte zJoaoFtw_#5562!
+[2026-12-26 13:51:46] startResource: Resource '[BVR]Blindagem' started
+[2026-12-26 13:51:46] INFO: Iniciando recurso: [BVR]Blindagem
+[2026-12-26 13:51:46] Starting [BVR]Blitz
+[2026-12-26 13:51:46] startResource: Resource '[BVR]Blitz' started
+[2026-12-26 13:51:46] INFO: Iniciando recurso: [BVR]Blitz
+[2026-12-26 13:51:47] Starting [BVR]BloquearEntrar
+[2026-12-26 13:51:47] startResource: Resource '[BVR]BloquearEntrar' started
+[2026-12-26 13:51:47] INFO: Iniciando recurso: [BVR]BloquearEntrar
+[2026-12-26 13:51:47] Starting [BVR]Boate
+[2026-12-26 13:51:47] [BVR]Boate: Connected.
+[2026-12-26 13:51:47] startResource: Resource '[BVR]Boate' started
+[2026-12-26 13:51:47] INFO: Iniciando recurso: [BVR]Boate
+[2026-12-26 13:51:47] Starting [BVR]Bus
+[2026-12-26 13:51:47] [[BVR]Bus]: Started.
+[2026-12-26 13:51:47] startResource: Resource '[BVR]Bus' started
+[2026-12-26 13:51:47] INFO: Iniciando recurso: [BVR]Bus
+[2026-12-26 13:51:47] Starting [BVR]Call
+[2026-12-26 13:51:47] INFO: Database carregado com sucesso!
+[2026-12-26 13:51:47] startResource: Resource '[BVR]Call' started
+[2026-12-26 13:51:47] INFO: Iniciando recurso: [BVR]Call
+[2026-12-26 13:51:47] Starting [BVR]CarroForte
+[2026-12-26 13:51:47] startResource: Resource '[BVR]CarroForte' started
+[2026-12-26 13:51:47] INFO: Iniciando recurso: [BVR]CarroForte
+[2026-12-26 13:51:48] WARNING: [BVR]Celular/GoiabaC.lua(Line 1632) [Client] getControlState is deprecated and may not work in future versions. Please replace with getPedControlState.
+[2026-12-26 13:51:48] Some files in '[BVR]Celular' use deprecated functions.
+[2026-12-26 13:51:48] Use the 'upgrade' command to perform a basic upgrade of resources.
+[2026-12-26 13:51:48] Starting [BVR]Celular
+[2026-12-26 13:51:48] startResource: Resource '[BVR]Celular' started
+[2026-12-26 13:51:48] INFO: Iniciando recurso: [BVR]Celular
+[2026-12-26 13:51:48] Starting [BVR]Characters
+[2026-12-26 13:51:48] [BVR]Characters: Connected.
+[2026-12-26 13:51:48] startResource: Resource '[BVR]Characters' started
+[2026-12-26 13:51:48] INFO: Iniciando recurso: [BVR]Characters
+[2026-12-26 13:51:48] Starting [BVR]Chat
+[2026-12-26 13:51:48] startResource: Resource '[BVR]Chat' started
+[2026-12-26 13:51:48] INFO: Iniciando recurso: [BVR]Chat
+[2026-12-26 13:51:48] Starting [BVR]Chatbubble
+[2026-12-26 13:51:48] startResource: Resource '[BVR]Chatbubble' started
+[2026-12-26 13:51:48] INFO: Iniciando recurso: [BVR]Chatbubble
+[2026-12-26 13:51:49] Starting [BVR]Contagem
+[2026-12-26 13:51:49] INFO: [[BVR]Contagem] Startado com sucesso, qualquer bug contacte zJoaoFtw_#5562!
+[2026-12-26 13:51:49] startResource: Resource '[BVR]Contagem' started
+[2026-12-26 13:51:49] INFO: Iniciando recurso: [BVR]Contagem
+[2026-12-26 13:51:49] Starting [BVR]CorridaIlegal
+[2026-12-26 13:51:49] startResource: Resource '[BVR]CorridaIlegal' started
+[2026-12-26 13:51:49] INFO: Iniciando recurso: [BVR]CorridaIlegal
+[2026-12-26 13:51:49] Starting [BVR]Crafting
+[2026-12-26 13:51:49] [BVR]Crafting: Started.
+[2026-12-26 13:51:49] startResource: Resource '[BVR]Crafting' started
+[2026-12-26 13:51:49] INFO: Iniciando recurso: [BVR]Crafting
+[2026-12-26 13:51:49] Starting [BVR]Custom
+[2026-12-26 13:51:49] INFO: [BVR]Custom Database Conectada!
+[2026-12-26 13:51:49] startResource: Resource '[BVR]Custom' started
+[2026-12-26 13:51:49] INFO: Iniciando recurso: [BVR]Custom
+[2026-12-26 13:51:50] Starting [BVR]DJ
+[2026-12-26 13:51:50] INFO: [[BVR]DJ] Startado com sucesso, qualquer bug contacte zJoaoFtw_#5562!
+[2026-12-26 13:51:50] startResource: Resource '[BVR]DJ' started
+[2026-12-26 13:51:50] INFO: Iniciando recurso: [BVR]DJ
+[2026-12-26 13:51:50] Starting [BVR]Dealership
+[2026-12-26 13:51:50] [BVR]Dealership: Connected.
+[2026-12-26 13:51:50] [BVR]Dealership: Started.
+[2026-12-26 13:51:50] startResource: Resource '[BVR]Dealership' started
+[2026-12-26 13:51:50] INFO: Iniciando recurso: [BVR]Dealership
+[2026-12-26 13:51:50] Starting [BVR]Desmanche
+[2026-12-26 13:51:50] startResource: Resource '[BVR]Desmanche' started
+[2026-12-26 13:51:50] INFO: Iniciando recurso: [BVR]Desmanche
+[2026-12-26 13:51:50] Starting [BVR]Detran
+[2026-12-26 13:51:50] startResource: Resource '[BVR]Detran' started
+[2026-12-26 13:51:50] INFO: Iniciando recurso: [BVR]Detran
+[2026-12-26 13:51:51] Starting [BVR]DxMoney
+[2026-12-26 13:51:51] startResource: Resource '[BVR]DxMoney' started
+[2026-12-26 13:51:51] INFO: Iniciando recurso: [BVR]DxMoney
+[2026-12-26 13:51:51] Starting [BVR]Esc
+[2026-12-26 13:51:51] [BVR]Esc: Started.
+[2026-12-26 13:51:51] startResource: Resource '[BVR]Esc' started
+[2026-12-26 13:51:51] INFO: Iniciando recurso: [BVR]Esc
+[2026-12-26 13:51:51] Starting [BVR]Eventos
+[2026-12-26 13:51:51] startResource: Resource '[BVR]Eventos' started
+[2026-12-26 13:51:51] INFO: Iniciando recurso: [BVR]Eventos
+[2026-12-26 13:51:51] Starting [BVR]Events
+[2026-12-26 13:51:51] [BVR]Events: Started.
+[2026-12-26 13:51:51] startResource: Resource '[BVR]Events' started
+[2026-12-26 13:51:51] INFO: Iniciando recurso: [BVR]Events
+[2026-12-26 13:51:51] WARNING: [BVR]FomeSede/_s.lua(Line 86) [Server] killPlayer is deprecated and may not work in future versions. Please replace with killPed.
+[2026-12-26 13:51:51] WARNING: [BVR]FomeSede/_s.lua(Line 110) [Server] killPlayer is deprecated and may not work in future versions. Please replace with killPed.
+[2026-12-26 13:51:51] Some files in '[BVR]FomeSede' use deprecated functions.
+[2026-12-26 13:51:51] Use the 'upgrade' command to perform a basic upgrade of resources.
+[2026-12-26 13:51:51] Starting [BVR]FomeSede
+[2026-12-26 13:51:51] startResource: Resource '[BVR]FomeSede' started
+[2026-12-26 13:51:51] INFO: Iniciando recurso: [BVR]FomeSede
+[2026-12-26 13:51:52] Starting [BVR]Gamemode
+[2026-12-26 13:51:52] startResource: Resource '[BVR]Gamemode' started
+[2026-12-26 13:51:52] INFO: Iniciando recurso: [BVR]Gamemode
+[2026-12-26 13:51:52] Starting [BVR]Gerenciador
+[2026-12-26 13:51:52] startResource: Resource '[BVR]Gerenciador' started
+[2026-12-26 13:51:52] INFO: Iniciando recurso: [BVR]Gerenciador
+[2026-12-26 13:51:52] Starting [BVR]GerenciadorVIP
+[2026-12-26 13:51:52] [BVR]GerenciadorVIP: Connected.
+[2026-12-26 13:51:52] [BVR]GerenciadorVIP: Started.
+[2026-12-26 13:51:52] startResource: Resource '[BVR]GerenciadorVIP' started
+[2026-12-26 13:51:52] INFO: Iniciando recurso: [BVR]GerenciadorVIP
+[2026-12-26 13:51:52] Starting [BVR]GroupPanel
+[2026-12-26 13:51:52] INFO:  [BVR]GroupPanel Database conectada.
+[2026-12-26 13:51:52] INFO:  [BVR]GroupPanel Grupos carregados.
+[2026-12-26 13:51:52] startResource: Resource '[BVR]GroupPanel' started
+[2026-12-26 13:51:52] INFO: Iniciando recurso: [BVR]GroupPanel
+[2026-12-26 13:51:53] Starting [BVR]Grudar
+[2026-12-26 13:51:53] startResource: Resource '[BVR]Grudar' started
+[2026-12-26 13:51:53] INFO: Iniciando recurso: [BVR]Grudar
+[2026-12-26 13:51:53] INFO: "[LOG] Não há produtos pendentes."
+[2026-12-26 13:51:53] Starting [BVR]Heli
+[2026-12-26 13:51:53] INFO: [[BVR]Heli] Startado com sucesso!
+[2026-12-26 13:51:53] startResource: Resource '[BVR]Heli' started
+[2026-12-26 13:51:53] INFO: Iniciando recurso: [BVR]Heli
+[2026-12-26 13:51:53] Starting [BVR]Help
+[2026-12-26 13:51:53] [BVR]Help: Started.
+[2026-12-26 13:51:53] startResource: Resource '[BVR]Help' started
+[2026-12-26 13:51:53] INFO: Iniciando recurso: [BVR]Help
+[2026-12-26 13:51:53] Starting [BVR]Horareal
+[2026-12-26 13:51:53] startResource: Resource '[BVR]Horareal' started
+[2026-12-26 13:51:53] INFO: Iniciando recurso: [BVR]Horareal
+[2026-12-26 13:51:54] Starting [BVR]Horas
+[2026-12-26 13:51:54] INFO: [BVR]Horas database connected!
+[2026-12-26 13:51:54] startResource: Resource '[BVR]Horas' started
+[2026-12-26 13:51:54] INFO: Iniciando recurso: [BVR]Horas
+[2026-12-26 13:51:54] Starting [BVR]Houses
+[2026-12-26 13:51:54] startResource: Resource '[BVR]Houses' started
+[2026-12-26 13:51:54] INFO: Iniciando recurso: [BVR]Houses
+[2026-12-26 13:51:54] Starting [BVR]ID
+[2026-12-26 13:51:54] [PEDRO DEVELOPER] RESOURCE [BVR]ID ATIVADA COM SUCESSO
+[2026-12-26 13:51:54] startResource: Resource '[BVR]ID' started
+[2026-12-26 13:51:54] INFO: Iniciando recurso: [BVR]ID
+[2026-12-26 13:51:54] Starting [BVR]Inspect
+[2026-12-26 13:51:54] [BVR]Inspect: Started.
+[2026-12-26 13:51:54] startResource: Resource '[BVR]Inspect' started
+[2026-12-26 13:51:54] INFO: Iniciando recurso: [BVR]Inspect
+[2026-12-26 13:51:54] WARNING: [BVR]Interaction/assets/main/client.lua(Line 207) [Client] guiEditSetCaratIndex is deprecated and may not work in future versions. Please replace with guiEditSetCaretIndex.
+[2026-12-26 13:51:54] WARNING: [BVR]Interaction/assets/main/client.lua(Line 223) [Client] guiEditSetCaratIndex is deprecated and may not work in future versions. Please replace with guiEditSetCaretIndex.
+[2026-12-26 13:51:54] Some files in '[BVR]Interaction' use deprecated functions.
+[2026-12-26 13:51:54] Use the 'upgrade' command to perform a basic upgrade of resources.
+[2026-12-26 13:51:54] Starting [BVR]Interaction
+[2026-12-26 13:51:54] [BVR]Interaction: Started.
+[2026-12-26 13:51:54] startResource: Resource '[BVR]Interaction' started
+[2026-12-26 13:51:54] INFO: Iniciando recurso: [BVR]Interaction
+[2026-12-26 13:51:55] Starting [BVR]Interface
+[2026-12-26 13:51:55] startResource: Resource '[BVR]Interface' started
+[2026-12-26 13:51:55] INFO: Iniciando recurso: [BVR]Interface
+[2026-12-26 13:51:55] WARNING: [BVR]Inventario/cSchootz.lua(Line 714) [Client] setCameraShakeLevel is deprecated and may not work in future versions. Please replace with setCameraDrunkLevel.
+[2026-12-26 13:51:55] WARNING: [BVR]Inventario/cSchootz.lua(Line 728) [Client] setCameraShakeLevel is deprecated and may not work in future versions. Please replace with setCameraDrunkLevel.
+[2026-12-26 13:51:55] Some files in '[BVR]Inventario' use deprecated functions.
+[2026-12-26 13:51:55] Use the 'upgrade' command to perform a basic upgrade of resources.
+[2026-12-26 13:51:55] Starting [BVR]Inventario
+[2026-12-26 13:51:55] startResource: Resource '[BVR]Inventario' started
+[2026-12-26 13:51:55] INFO: Iniciando recurso: [BVR]Inventario
+[2026-12-26 13:51:55] Starting [BVR]JBL
+[2026-12-26 13:51:55] startResource: Resource '[BVR]JBL' started
+[2026-12-26 13:51:55] INFO: Iniciando recurso: [BVR]JBL
+[2026-12-26 13:51:56] Starting [BVR]Joalheria
+[2026-12-26 13:51:56] startResource: Resource '[BVR]Joalheria' started
+[2026-12-26 13:51:56] INFO: Iniciando recurso: [BVR]Joalheria
+[2026-12-26 13:51:56] Starting [BVR]Killmessages
+[2026-12-26 13:51:56] startResource: Resource '[BVR]Killmessages' started
+[2026-12-26 13:51:56] INFO: Iniciando recurso: [BVR]Killmessages
+[2026-12-26 13:51:56] Starting [BVR]Level
+[2026-12-26 13:51:56] startResource: Resource '[BVR]Level' started
+[2026-12-26 13:51:56] INFO: Iniciando recurso: [BVR]Level
+[2026-12-26 13:51:56] Starting [BVR]Loadscreen
+[2026-12-26 13:51:56] startResource: Resource '[BVR]Loadscreen' started
+[2026-12-26 13:51:56] INFO: Iniciando recurso: [BVR]Loadscreen
+[2026-12-26 13:51:56] Starting [BVR]Lockpick
+[2026-12-26 13:51:56] startResource: Resource '[BVR]Lockpick' started
+[2026-12-26 13:51:56] INFO: Iniciando recurso: [BVR]Lockpick
+[2026-12-26 13:51:57] WARNING: [BVR]Loginn/src/s.main.lua(Line 76) [Server] base64Decode no longer works. Please manually change this to decodeString (different syntax). Refer to the wiki for details
+[2026-12-26 13:51:57] WARNING: [BVR]Loginn/src/s.main.lua(Line 165) [Server] base64Decode no longer works. Please manually change this to decodeString (different syntax). Refer to the wiki for details
+[2026-12-26 13:51:57] WARNING: [BVR]Loginn/src/c.main.lua(Line 320) [Client] base64Encode no longer works. Please manually change this to encodeString (different syntax). Refer to the wiki for details
+[2026-12-26 13:51:57] WARNING: [BVR]Loginn/src/c.main.lua(Line 433) [Client] base64Encode no longer works. Please manually change this to encodeString (different syntax). Refer to the wiki for details
+[2026-12-26 13:51:57] Starting [BVR]Loginn
+[2026-12-26 13:51:57] [BVR]Loginn: Connected.
+[2026-12-26 13:51:57] startResource: Resource '[BVR]Loginn' started
+[2026-12-26 13:51:57] INFO: Iniciando recurso: [BVR]Loginn
+[2026-12-26 13:51:57] Starting [BVR]LogsDebug
+[2026-12-26 13:51:57] startResource: Resource '[BVR]LogsDebug' started
+[2026-12-26 13:51:57] INFO: Iniciando recurso: [BVR]LogsDebug
+[2026-12-26 13:51:57] Starting [BVR]LojaSkin
+[2026-12-26 13:51:57] startResource: Resource '[BVR]LojaSkin' started
+[2026-12-26 13:51:57] INFO: Iniciando recurso: [BVR]LojaSkin
+[2026-12-26 13:51:57] Starting [BVR]Marcador
+[2026-12-26 13:51:57] startResource: Resource '[BVR]Marcador' started
+[2026-12-26 13:51:57] INFO: Iniciando recurso: [BVR]Marcador
+[2026-12-26 13:51:58] Starting [BVR]Marker
+[2026-12-26 13:51:58] startResource: Resource '[BVR]Marker' started
+[2026-12-26 13:51:58] INFO: Iniciando recurso: [BVR]Marker
+[2026-12-26 13:51:58] Starting [BVR]Mira
+[2026-12-26 13:51:58] startResource: Resource '[BVR]Mira' started
+[2026-12-26 13:51:58] INFO: Iniciando recurso: [BVR]Mira
+[2026-12-26 13:52:02] WARNING: File 'assets/resources/Veiculos/462.dff' in resource '[BVR]Mods' contains errors.
+[2026-12-26 13:52:02] WARNING: File 'assets/resources/Veiculos/454.dff' in resource '[BVR]Mods' contains errors.
+[2026-12-26 13:52:02] WARNING: File 'assets/resources/Veiculos/581.dff' in resource '[BVR]Mods' contains errors.
+[2026-12-26 13:52:02] WARNING: File 'assets/resources/Veiculos/586.dff' in resource '[BVR]Mods' contains errors.
+[2026-12-26 13:52:02] WARNING: File 'assets/resources/Veiculos/522.dff' in resource '[BVR]Mods' contains errors.
+[2026-12-26 13:52:02] WARNING: File 'assets/resources/Veiculos/468.dff' in resource '[BVR]Mods' contains errors.
+[2026-12-26 13:52:02] WARNING: File 'assets/resources/Veiculos/461.dff' in resource '[BVR]Mods' contains errors.
+[2026-12-26 13:52:02] WARNING: File 'assets/resources/Veiculos/521.dff' in resource '[BVR]Mods' contains errors.
+[2026-12-26 13:52:02] WARNING: File 'assets/resources/Veiculos/527.dff' in resource '[BVR]Mods' contains errors.
+[2026-12-26 13:52:02] WARNING: File 'assets/resources/Veiculos/445.dff' in resource '[BVR]Mods' contains errors.
+[2026-12-26 13:52:02] WARNING: File 'assets/resources/Veiculos/507.dff' in resource '[BVR]Mods' contains errors.
+[2026-12-26 13:52:02] WARNING: File 'assets/resources/Veiculos/551.dff' in resource '[BVR]Mods' contains errors.
+[2026-12-26 13:52:02] WARNING: File 'assets/resources/Veiculos/546.dff' in resource '[BVR]Mods' contains errors.
+[2026-12-26 13:52:02] WARNING: File 'assets/resources/Veiculos/604.dff' in resource '[BVR]Mods' contains errors.
+[2026-12-26 13:52:02] WARNING: File 'assets/resources/Veiculos/426.dff' in resource '[BVR]Mods' contains errors.
+[2026-12-26 13:52:02] WARNING: File 'assets/resources/Veiculos/479.dff' in resource '[BVR]Mods' contains errors.
+[2026-12-26 13:52:02] WARNING: File 'assets/resources/Veiculos/451.dff' in resource '[BVR]Mods' contains errors.
+[2026-12-26 13:52:02] WARNING: File 'assets/resources/Veiculos/458.dff' in resource '[BVR]Mods' contains errors.
+[2026-12-26 13:52:02] WARNING: File 'assets/resources/Veiculos/540.dff' in resource '[BVR]Mods' contains errors.
+[2026-12-26 13:52:02] WARNING: File 'assets/resources/Veiculos/547.dff' in resource '[BVR]Mods' contains errors.
+[2026-12-26 13:52:02] WARNING: File 'assets/resources/Veiculos/405.dff' in resource '[BVR]Mods' contains errors.
+[2026-12-26 13:52:02] WARNING: File 'assets/resources/Veiculos/587.dff' in resource '[BVR]Mods' contains errors.
+[2026-12-26 13:52:02] WARNING: File 'assets/resources/Veiculos/529.dff' in resource '[BVR]Mods' contains errors.
+[2026-12-26 13:52:02] WARNING: File 'assets/resources/Veiculos/526.dff' in resource '[BVR]Mods' contains errors.
+[2026-12-26 13:52:02] WARNING: File 'assets/resources/Veiculos/517.dff' in resource '[BVR]Mods' contains errors.
+[2026-12-26 13:52:02] WARNING: File 'assets/resources/Veiculos/516.dff' in resource '[BVR]Mods' contains errors.
+[2026-12-26 13:52:02] WARNING: File 'assets/resources/Veiculos/558.dff' in resource '[BVR]Mods' contains errors.
+[2026-12-26 13:52:02] WARNING: File 'assets/resources/Veiculos/562.dff' in resource '[BVR]Mods' contains errors.
+[2026-12-26 13:52:02] WARNING: File 'assets/resources/Veiculos/411.dff' in resource '[BVR]Mods' contains errors.
+[2026-12-26 13:52:02] WARNING: File 'assets/resources/Veiculos/502.dff' in resource '[BVR]Mods' contains errors.
+[2026-12-26 13:52:02] WARNING: File 'assets/resources/Veiculos/560.dff' in resource '[BVR]Mods' contains errors.
+[2026-12-26 13:52:02] WARNING: File 'assets/resources/Veiculos/416.dff' in resource '[BVR]Mods' contains errors.
+[2026-12-26 13:52:02] WARNING: File 'assets/resources/Exclusivos/580.dff' in resource '[BVR]Mods' contains errors.
+[2026-12-26 13:52:02] WARNING: File 'assets/resources/Exclusivos/541.dff' in resource '[BVR]Mods' contains errors.
+[2026-12-26 13:52:02] WARNING: File 'assets/resources/Exclusivos/506.dff' in resource '[BVR]Mods' contains errors.
+[2026-12-26 13:52:02] WARNING: File 'assets/resources/Exclusivos/415.dff' in resource '[BVR]Mods' contains errors.
+[2026-12-26 13:52:02] WARNING: File 'assets/resources/Exclusivos/466.dff' in resource '[BVR]Mods' contains errors.
+[2026-12-26 13:52:02] WARNING: File 'assets/resources/Exclusivos/492.dff' in resource '[BVR]Mods' contains errors.
+[2026-12-26 13:52:02] WARNING: File 'assets/resources/Exclusivos/491.dff' in resource '[BVR]Mods' contains errors.
+[2026-12-26 13:52:02] WARNING: File 'assets/resources/Exclusivos/439.dff' in resource '[BVR]Mods' contains errors.
+[2026-12-26 13:52:02] WARNING: File 'assets/resources/Exclusivos/585.dff' in resource '[BVR]Mods' contains errors.
+[2026-12-26 13:52:02] WARNING: File 'assets/resources/Skins/42.txd' in resource '[BVR]Mods' contains errors.
+[2026-12-26 13:52:02] WARNING: File 'assets/resources/Skins/42.dff' in resource '[BVR]Mods' contains errors.
+[2026-12-26 13:52:02] WARNING: File 'assets/resources/Skins/12.dff' in resource '[BVR]Mods' contains errors.
+[2026-12-26 13:52:02] WARNING: File 'assets/resources/Corps/103.txd' in resource '[BVR]Mods' contains errors.
+[2026-12-26 13:52:02] WARNING: File 'assets/resources/Corps/83.dff' in resource '[BVR]Mods' contains errors.
+[2026-12-26 13:52:02] WARNING: File 'assets/resources/Corps/111.dff' in resource '[BVR]Mods' contains errors.
+[2026-12-26 13:52:02] WARNING: File 'assets/resources/Corps/12.dff' in resource '[BVR]Mods' contains errors.
+[2026-12-26 13:52:02] WARNING: File 'assets/resources/Corps/134.dff' in resource '[BVR]Mods' contains errors.
+[2026-12-26 13:52:02] WARNING: File 'assets/resources/Corps/136.dff' in resource '[BVR]Mods' contains errors.
+[2026-12-26 13:52:02] WARNING: File 'assets/resources/Corps/139.dff' in resource '[BVR]Mods' contains errors.
+[2026-12-26 13:52:02] WARNING: File 'assets/resources/Facs/123.dff' in resource '[BVR]Mods' contains errors.
+[2026-12-26 13:52:02] WARNING: File 'assets/resources/Facs/129.dff' in resource '[BVR]Mods' contains errors.
+[2026-12-26 13:52:02] WARNING: File 'assets/resources/Facs/51.txd' in resource '[BVR]Mods' contains errors.
+[2026-12-26 13:52:02] WARNING: File 'assets/resources/Facs/293.dff' in resource '[BVR]Mods' contains errors.
+[2026-12-26 13:52:02] WARNING: File 'assets/resources/Facs/14.dff' in resource '[BVR]Mods' contains errors.
+[2026-12-26 13:52:02] WARNING: File 'assets/resources/Facs/20.dff' in resource '[BVR]Mods' contains errors.
+[2026-12-26 13:52:02] WARNING: File 'assets/resources/Corps/169.dff' in resource '[BVR]Mods' contains errors.
+[2026-12-26 13:52:02] WARNING: File 'assets/resources/Corps/196.dff' in resource '[BVR]Mods' contains errors.
+[2026-12-26 13:52:02] WARNING: File 'assets/resources/Corps/197.dff' in resource '[BVR]Mods' contains errors.
+[2026-12-26 13:52:02] WARNING: File 'assets/resources/Corps/53.dff' in resource '[BVR]Mods' contains errors.
+[2026-12-26 13:52:02] WARNING: File 'assets/resources/Corps/173.dff' in resource '[BVR]Mods' contains errors.
+[2026-12-26 13:52:02] WARNING: File 'assets/resources/Corps/525.dff' in resource '[BVR]Mods' contains errors.
+[2026-12-26 13:52:02] WARNING: File 'assets/resources/Facs/55.dff' in resource '[BVR]Mods' contains errors.
+[2026-12-26 13:52:02] WARNING: File 'assets/resources/Facs/33.dff' in resource '[BVR]Mods' contains errors.
+[2026-12-26 13:52:02] WARNING: File 'assets/resources/Facs/94.txd' in resource '[BVR]Mods' contains errors.
+[2026-12-26 13:52:02] WARNING: File 'assets/resources/Facs/94.dff' in resource '[BVR]Mods' contains errors.
+[2026-12-26 13:52:02] WARNING: File 'assets/resources/Facs/113.dff' in resource '[BVR]Mods' contains errors.
+[2026-12-26 13:52:02] WARNING: File 'assets/resources/Facs/233.txd' in resource '[BVR]Mods' contains errors.
+[2026-12-26 13:52:02] WARNING: File 'assets/resources/Facs/233.dff' in resource '[BVR]Mods' contains errors.
+[2026-12-26 13:52:02] WARNING: File 'assets/resources/Facs/165.dff' in resource '[BVR]Mods' contains errors.
+[2026-12-26 13:52:02] WARNING: File 'assets/resources/Facs/166.dff' in resource '[BVR]Mods' contains errors.
+[2026-12-26 13:52:02] WARNING: File 'assets/resources/Facs/138.dff' in resource '[BVR]Mods' contains errors.
+[2026-12-26 13:52:02] WARNING: File 'assets/resources/Facs/43.dff' in resource '[BVR]Mods' contains errors.
+[2026-12-26 13:52:02] WARNING: File 'assets/resources/Facs/105.txd' in resource '[BVR]Mods' contains errors.
+[2026-12-26 13:52:02] WARNING: File 'assets/resources/Facs/105.dff' in resource '[BVR]Mods' contains errors.
+[2026-12-26 13:52:02] WARNING: File 'assets/resources/Facs/40.dff' in resource '[BVR]Mods' contains errors.
+[2026-12-26 13:52:02] Starting [BVR]Mods
+[2026-12-26 13:52:03] startResource: Resource '[BVR]Mods' started
+[2026-12-26 13:52:03] INFO: Iniciando recurso: [BVR]Mods
+[2026-12-26 13:52:03] Notice: There are now 30 database connections
+[2026-12-26 13:52:03] Starting [BVR]MudarAssento
+[2026-12-26 13:52:03] startResource: Resource '[BVR]MudarAssento' started
+[2026-12-26 13:52:03] INFO: Iniciando recurso: [BVR]MudarAssento
+[2026-12-26 13:52:03] Starting [BVR]MysteryBox
+[2026-12-26 13:52:03] [BVR]MysteryBox: Started.
+[2026-12-26 13:52:03] startResource: Resource '[BVR]MysteryBox' started
+[2026-12-26 13:52:03] INFO: Iniciando recurso: [BVR]MysteryBox
+[2026-12-26 13:52:03] Starting [BVR]Nao-Explodir
+[2026-12-26 13:52:03] startResource: Resource '[BVR]Nao-Explodir' started
+[2026-12-26 13:52:03] INFO: Iniciando recurso: [BVR]Nao-Explodir
+[2026-12-26 13:52:03] Starting [BVR]No-Recoil
+[2026-12-26 13:52:03] startResource: Resource '[BVR]No-Recoil' started
+[2026-12-26 13:52:03] INFO: Iniciando recurso: [BVR]No-Recoil
+[2026-12-26 13:52:04] Starting [BVR]Ocultar
+[2026-12-26 13:52:04] startResource: Resource '[BVR]Ocultar' started
+[2026-12-26 13:52:04] INFO: Iniciando recurso: [BVR]Ocultar
+[2026-12-26 13:52:04] Starting [BVR]PainelVIP
+[2026-12-26 13:52:04] [BVR]PainelVIP: Connected.
+[2026-12-26 13:52:04] [BVR]PainelVIP: Started.
+[2026-12-26 13:52:04] startResource: Resource '[BVR]PainelVIP' started
+[2026-12-26 13:52:04] INFO: Iniciando recurso: [BVR]PainelVIP
+[2026-12-26 13:52:04] Starting [BVR]PainelVeiculo
+[2026-12-26 13:52:04] startResource: Resource '[BVR]PainelVeiculo' started
+[2026-12-26 13:52:04] INFO: Iniciando recurso: [BVR]PainelVeiculo
+[2026-12-26 13:52:04] Starting [BVR]Paints
+[2026-12-26 13:52:04] startResource: Resource '[BVR]Paints' started
+[2026-12-26 13:52:04] INFO: Iniciando recurso: [BVR]Paints
+[2026-12-26 13:52:05] Starting [BVR]PanelPolice
+[2026-12-26 13:52:05] [BVR]PanelPolice: Started.
+[2026-12-26 13:52:05] startResource: Resource '[BVR]PanelPolice' started
+[2026-12-26 13:52:05] INFO: Iniciando recurso: [BVR]PanelPolice
+[2026-12-26 13:52:05] WARNING: [BVR]Patrocinador/assets/main/server.lua(Line 190) [Server] doesPedHaveJetPack is deprecated and may not work in future versions. Please replace with isPedWearingJetpack.
+[2026-12-26 13:52:05] WARNING: [BVR]Patrocinador/assets/main/server.lua(Line 190) [Server] givePedJetPack no longer works. Replaced with setPedWearingJetpack. Refer to the wiki for details
+[2026-12-26 13:52:05] WARNING: [BVR]Patrocinador/assets/main/server.lua(Line 194) [Server] removePedJetPack no longer works. Replaced with setPedWearingJetpack. Refer to the wiki for details
+[2026-12-26 13:52:05] Some files in '[BVR]Patrocinador' use deprecated functions.
+[2026-12-26 13:52:05] Use the 'upgrade' command to perform a basic upgrade of resources.
+[2026-12-26 13:52:05] Starting [BVR]Patrocinador
+[2026-12-26 13:52:05] INFO: SQUADY [SISTEMA DE PATROCINADOR] Banco de dados conectado e inicializado com sucesso.
+[2026-12-26 13:52:05] startResource: Resource '[BVR]Patrocinador' started
+[2026-12-26 13:52:05] INFO: Iniciando recurso: [BVR]Patrocinador
+[2026-12-26 13:52:05] Starting [BVR]Pedagio
+[2026-12-26 13:52:05] startResource: Resource '[BVR]Pedagio' started
+[2026-12-26 13:52:05] INFO: Iniciando recurso: [BVR]Pedagio
+[2026-12-26 13:52:05] Starting [BVR]Plant
+[2026-12-26 13:52:05] [BVR]Plant: Started.
+[2026-12-26 13:52:05] startResource: Resource '[BVR]Plant' started
+[2026-12-26 13:52:05] INFO: Iniciando recurso: [BVR]Plant
+[2026-12-26 13:52:06] WARNING: File 'resources/vehicles/566.dff' in resource '[BVR]Plotagem' contains errors.
+[2026-12-26 13:52:06] WARNING: File 'resources/vehicles/470.dff' in resource '[BVR]Plotagem' contains errors.
+[2026-12-26 13:52:06] WARNING: File 'resources/vehicles/421.dff' in resource '[BVR]Plotagem' contains errors.
+[2026-12-26 13:52:06] WARNING: File 'resources/vehicles/523.dff' in resource '[BVR]Plotagem' contains errors.
+[2026-12-26 13:52:06] WARNING: File 'resources/vehicles/497.dff' in resource '[BVR]Plotagem' contains errors.
+[2026-12-26 13:52:06] WARNING: File 'resources/vehicles/585.dff' in resource '[BVR]Plotagem' contains errors.
+[2026-12-26 13:52:06] WARNING: File 'resources/vehicles/427.dff' in resource '[BVR]Plotagem' contains errors.
+[2026-12-26 13:52:06] WARNING: File 'resources/vehicles/490.dff' in resource '[BVR]Plotagem' contains errors.
+[2026-12-26 13:52:06] WARNING: File 'resources/vehicles/596.dff' in resource '[BVR]Plotagem' contains errors.
+[2026-12-26 13:52:06] WARNING: File 'resources/vehicles/597.dff' in resource '[BVR]Plotagem' contains errors.
+[2026-12-26 13:52:06] WARNING: File 'resources/vehicles/598.dff' in resource '[BVR]Plotagem' contains errors.
+[2026-12-26 13:52:06] WARNING: [BVR]Plotagem/me/stringdev/vanishplotagem/utils/LoaderEncrypt.lua(Line 25) [Client] base64Decode no longer works. Please manually change this to decodeString (different syntax). Refer to the wiki for details
+[2026-12-26 13:52:06] Starting [BVR]Plotagem
+[2026-12-26 13:52:06] startResource: Resource '[BVR]Plotagem' started
+[2026-12-26 13:52:06] INFO: Iniciando recurso: [BVR]Plotagem
+[2026-12-26 13:52:07] Starting [BVR]Plunder
+[2026-12-26 13:52:07] [BVR]Plunder: Started.
+[2026-12-26 13:52:07] startResource: Resource '[BVR]Plunder' started
+[2026-12-26 13:52:07] INFO: Iniciando recurso: [BVR]Plunder
+[2026-12-26 13:52:07] Starting [BVR]PortaMalas
+[2026-12-26 13:52:07] startResource: Resource '[BVR]PortaMalas' started
+[2026-12-26 13:52:07] INFO: Iniciando recurso: [BVR]PortaMalas
+[2026-12-26 13:52:07] Starting [BVR]Porte
+[2026-12-26 13:52:07] startResource: Resource '[BVR]Porte' started
+[2026-12-26 13:52:07] INFO: Iniciando recurso: [BVR]Porte
+[2026-12-26 13:52:07] Starting [BVR]Posicao
+[2026-12-26 13:52:07] startResource: Resource '[BVR]Posicao' started
+[2026-12-26 13:52:07] INFO: Iniciando recurso: [BVR]Posicao
+[2026-12-26 13:52:08] Starting [BVR]Posto
+[2026-12-26 13:52:08] startResource: Resource '[BVR]Posto' started
+[2026-12-26 13:52:08] INFO: Iniciando recurso: [BVR]Posto
+[2026-12-26 13:52:08] Starting [BVR]Prefeitura
+[2026-12-26 13:52:08] startResource: Resource '[BVR]Prefeitura' started
+[2026-12-26 13:52:08] INFO: Iniciando recurso: [BVR]Prefeitura
+[2026-12-26 13:52:08] Starting [BVR]Presence
+[2026-12-26 13:52:08] startResource: Resource '[BVR]Presence' started
+[2026-12-26 13:52:08] INFO: Iniciando recurso: [BVR]Presence
+[2026-12-26 13:52:08] Starting [BVR]Prisao
+[2026-12-26 13:52:08] SQUADY [SISTEMA DE PRISÃO] BANCO DE DADOS CONECTADO COM SUCESSO.
+[2026-12-26 13:52:08] startResource: Resource '[BVR]Prisao' started
+[2026-12-26 13:52:08] INFO: Iniciando recurso: [BVR]Prisao
+[2026-12-26 13:52:08] Starting [BVR]Progressbar
+[2026-12-26 13:52:08] INFO: [[BVR]Progressbar] Startado com sucesso!
+[2026-12-26 13:52:08] startResource: Resource '[BVR]Progressbar' started
+[2026-12-26 13:52:08] INFO: Iniciando recurso: [BVR]Progressbar
+[2026-12-26 13:52:09] INFO: Iniciando recurso: [BVR]Punish
+[2026-12-26 13:52:09] Starting [BVR]Radar
+[2026-12-26 13:52:09] startResource: Resource '[BVR]Radar' started
+[2026-12-26 13:52:09] INFO: Iniciando recurso: [BVR]Radar
+[2026-12-26 13:52:09] Starting [BVR]Ranking
+[2026-12-26 13:52:09] [BVR]Ranking: Connected.
+[2026-12-26 13:52:09] [BVR]Ranking: Started.
+[2026-12-26 13:52:09] startResource: Resource '[BVR]Ranking' started
+[2026-12-26 13:52:09] INFO: Iniciando recurso: [BVR]Ranking
+[2026-12-26 13:52:09] Starting [BVR]Recompensas
+[2026-12-26 13:52:09] INFO: [BVR]Recompensas database connected!
+[2026-12-26 13:52:09] startResource: Resource '[BVR]Recompensas' started
+[2026-12-26 13:52:09] INFO: Iniciando recurso: [BVR]Recompensas
+[2026-12-26 13:52:10] Starting [BVR]Routes
+[2026-12-26 13:52:10] [BVR]Routes: Started.
+[2026-12-26 13:52:10] startResource: Resource '[BVR]Routes' started
+[2026-12-26 13:52:10] INFO: Iniciando recurso: [BVR]Routes
+[2026-12-26 13:52:10] Starting [BVR]Ruas
+[2026-12-26 13:52:10] startResource: Resource '[BVR]Ruas' started
+[2026-12-26 13:52:10] INFO: Iniciando recurso: [BVR]Ruas
+[2026-12-26 13:52:10] Starting [BVR]Samu
+[2026-12-26 13:52:10] [BVR]Samu: Started.
+[2026-12-26 13:52:10] startResource: Resource '[BVR]Samu' started
+[2026-12-26 13:52:10] INFO: Iniciando recurso: [BVR]Samu
+[2026-12-26 13:52:10] Starting [BVR]SaveSystem
+[2026-12-26 13:52:10] startResource: Resource '[BVR]SaveSystem' started
+[2026-12-26 13:52:10] INFO: Iniciando recurso: [BVR]SaveSystem
+[2026-12-26 13:52:11] Starting [BVR]Scoreboard
+[2026-12-26 13:52:11] [BVR]Scoreboard: Connected.
+[2026-12-26 13:52:11] startResource: Resource '[BVR]Scoreboard' started
+[2026-12-26 13:52:11] INFO: Iniciando recurso: [BVR]Scoreboard
+[2026-12-26 13:52:11] Starting [BVR]SellDrugs
+[2026-12-26 13:52:11] [BVR]SellDrugs: Started.
+[2026-12-26 13:52:11] startResource: Resource '[BVR]SellDrugs' started
+[2026-12-26 13:52:11] INFO: Iniciando recurso: [BVR]SellDrugs
+[2026-12-26 13:52:11] Starting [BVR]SemHud
+[2026-12-26 13:52:11] startResource: Resource '[BVR]SemHud' started
+[2026-12-26 13:52:11] INFO: Iniciando recurso: [BVR]SemHud
+[2026-12-26 13:52:11] Starting [BVR]Shop
+[2026-12-26 13:52:11] [BVR]Shop: Started.
+[2026-12-26 13:52:11] startResource: Resource '[BVR]Shop' started
+[2026-12-26 13:52:11] INFO: Iniciando recurso: [BVR]Shop
+[2026-12-26 13:52:12] Starting [BVR]SirenePM
+[2026-12-26 13:52:12] INFO: [[BVR]SirenePM] Startado com sucesso, qualquer bug contacte zJoaoFtw_#5562!
+[2026-12-26 13:52:12] startResource: Resource '[BVR]SirenePM' started
+[2026-12-26 13:52:12] INFO: Iniciando recurso: [BVR]SirenePM
+[2026-12-26 13:52:12] Starting [BVR]SomArmas
+[2026-12-26 13:52:12] startResource: Resource '[BVR]SomArmas' started
+[2026-12-26 13:52:12] INFO: Iniciando recurso: [BVR]SomArmas
+[2026-12-26 13:52:12] Starting [BVR]SpeedBlur
+[2026-12-26 13:52:12] startResource: Resource '[BVR]SpeedBlur' started
+[2026-12-26 13:52:12] INFO: Iniciando recurso: [BVR]SpeedBlur
+[2026-12-26 13:52:12] Starting [BVR]Spotify
+[2026-12-26 13:52:12] startResource: Resource '[BVR]Spotify' started
+[2026-12-26 13:52:12] INFO: Iniciando recurso: [BVR]Spotify
+[2026-12-26 13:52:12] Starting [BVR]Staff
+[2026-12-26 13:52:12] startResource: Resource '[BVR]Staff' started
+[2026-12-26 13:52:12] INFO: Iniciando recurso: [BVR]Staff
+[2026-12-26 13:52:13] INFO: Iniciando recurso: [BVR]Starter
+[2026-12-26 13:52:13] Starting [BVR]Tag_ID
+[2026-12-26 13:52:13] startResource: Resource '[BVR]Tag_ID' started
+[2026-12-26 13:52:13] INFO: Iniciando recurso: [BVR]Tag_ID
+[2026-12-26 13:52:13] Starting [BVR]Taser
+[2026-12-26 13:52:13] startResource: Resource '[BVR]Taser' started
+[2026-12-26 13:52:13] INFO: Iniciando recurso: [BVR]Taser
+[2026-12-26 13:52:13] Starting [BVR]Trancar
+[2026-12-26 13:52:13] [PEDRO DEVELOPER] RESOURCE [BVR]Trancar ATIVADA COM SUCESSO
+[2026-12-26 13:52:13] startResource: Resource '[BVR]Trancar' started
+[2026-12-26 13:52:13] INFO: Iniciando recurso: [BVR]Trancar
+[2026-12-26 13:52:14] Starting [BVR]Tuning
+[2026-12-26 13:52:14] INFO: backfire_settings.xml successfully open
+[2026-12-26 13:52:14] INFO: [[BVR]Tuning] Startado com sucesso, qualquer bug contacte zJoaoFtw_#5562!
+[2026-12-26 13:52:14] startResource: Resource '[BVR]Tuning' started
+[2026-12-26 13:52:14] INFO: Iniciando recurso: [BVR]Tuning
+[2026-12-26 13:52:14] Starting [BVR]Util
+[2026-12-26 13:52:14] startResource: Resource '[BVR]Util' started
+[2026-12-26 13:52:14] INFO: Iniciando recurso: [BVR]Util
+[2026-12-26 13:52:14] Starting [BVR]Wall
+[2026-12-26 13:52:14] INFO: [[BVR]Wall] Startado com sucesso, qualquer bug contacte vape.#0001
+[2026-12-26 13:52:14] startResource: Resource '[BVR]Wall' started
+[2026-12-26 13:52:14] INFO: Iniciando recurso: [BVR]Wall
+[2026-12-26 13:52:14] Starting [BVR]Warps
+[2026-12-26 13:52:14] [BVR]Warps: Started.
+[2026-12-26 13:52:14] startResource: Resource '[BVR]Warps' started
+[2026-12-26 13:52:14] INFO: Iniciando recurso: [BVR]Warps
+[2026-12-26 13:52:14] Starting [BVR]Washing
+[2026-12-26 13:52:14] [BVR]Washing: Started.
+[2026-12-26 13:52:14] startResource: Resource '[BVR]Washing' started
+[2026-12-26 13:52:14] INFO: Iniciando recurso: [BVR]Washing
+[2026-12-26 13:52:15] Starting [BVR]cursor
+[2026-12-26 13:52:15] startResource: Resource '[BVR]cursor' started
+[2026-12-26 13:52:15] INFO: Iniciando recurso: [BVR]cursor
+[2026-12-26 13:52:15] Starting [BVR]setradio
+[2026-12-26 13:52:15] startResource: Resource '[BVR]setradio' started
+[2026-12-26 13:52:15] INFO: Iniciando recurso: [BVR]setradio
+[2026-12-26 13:52:15] Starting [CPX]Favela
+[2026-12-26 13:52:15] startResource: Resource '[CPX]Favela' started
+[2026-12-26 13:52:15] INFO: Iniciando recurso: [CPX]Favela
+[2026-12-26 13:52:16] Starting [GROTA]Favela
+[2026-12-26 13:52:16] startResource: Resource '[GROTA]Favela' started
+[2026-12-26 13:52:16] INFO: Iniciando recurso: [GROTA]Favela
+[2026-12-26 13:52:16] Starting [MAPA]BancoCentral
+[2026-12-26 13:52:16] startResource: Resource '[MAPA]BancoCentral' started
+[2026-12-26 13:52:16] INFO: Iniciando recurso: [MAPA]BancoCentral
+[2026-12-26 13:52:16] Starting [MAPA]Beach
+[2026-12-26 13:52:16] startResource: Resource '[MAPA]Beach' started
+[2026-12-26 13:52:16] INFO: Iniciando recurso: [MAPA]Beach
+[2026-12-26 13:52:16] Starting [MAPA]Boate
+[2026-12-26 13:52:16] startResource: Resource '[MAPA]Boate' started
+[2026-12-26 13:52:16] INFO: Iniciando recurso: [MAPA]Boate
+[2026-12-26 13:52:17] Starting [MAPA]Cassino
+[2026-12-26 13:52:17] startResource: Resource '[MAPA]Cassino' started
+[2026-12-26 13:52:17] INFO: Iniciando recurso: [MAPA]Cassino
+[2026-12-26 13:52:17] Starting [MAPA]Conce
+[2026-12-26 13:52:17] startResource: Resource '[MAPA]Conce' started
+[2026-12-26 13:52:17] INFO: Iniciando recurso: [MAPA]Conce
+[2026-12-26 13:52:17] Starting [MAPA]Correcoes
+[2026-12-26 13:52:17] startResource: Resource '[MAPA]Correcoes' started
+[2026-12-26 13:52:17] INFO: Iniciando recurso: [MAPA]Correcoes
+[2026-12-26 13:52:17] Starting [MAPA]DPLS-Vanish
+[2026-12-26 13:52:17] startResource: Resource '[MAPA]DPLS-Vanish' started
+[2026-12-26 13:52:17] INFO: Iniciando recurso: [MAPA]DPLS-Vanish
+[2026-12-26 13:52:17] Starting [MAPA]DecoPrincipal
+[2026-12-26 13:52:17] startResource: Resource '[MAPA]DecoPrincipal' started
+[2026-12-26 13:52:17] INFO: Iniciando recurso: [MAPA]DecoPrincipal
+[2026-12-26 13:52:18] Starting [MAPA]Detran
+[2026-12-26 13:52:18] startResource: Resource '[MAPA]Detran' started
+[2026-12-26 13:52:18] INFO: Iniciando recurso: [MAPA]Detran
+[2026-12-26 13:52:18] Starting [MAPA]Empilhador
+[2026-12-26 13:52:18] startResource: Resource '[MAPA]Empilhador' started
+[2026-12-26 13:52:18] INFO: Iniciando recurso: [MAPA]Empilhador
+[2026-12-26 13:52:18] Starting [MAPA]HPLS
+[2026-12-26 13:52:18] startResource: Resource '[MAPA]HPLS' started
+[2026-12-26 13:52:18] INFO: Iniciando recurso: [MAPA]HPLS
+[2026-12-26 13:52:18] Starting [MAPA]Igreja
+[2026-12-26 13:52:18] startResource: Resource '[MAPA]Igreja' started
+[2026-12-26 13:52:18] INFO: Iniciando recurso: [MAPA]Igreja
+[2026-12-26 13:52:19] Starting [MAPA]Joalheria
+[2026-12-26 13:52:19] startResource: Resource '[MAPA]Joalheria' started
+[2026-12-26 13:52:19] INFO: Iniciando recurso: [MAPA]Joalheria
+[2026-12-26 13:52:19] Starting [MAPA]LojasAssalto
+[2026-12-26 13:52:19] startResource: Resource '[MAPA]LojasAssalto' started
+[2026-12-26 13:52:19] INFO: Iniciando recurso: [MAPA]LojasAssalto
+[2026-12-26 13:52:19] Starting [MAPA]MecanicaLS
+[2026-12-26 13:52:19] startResource: Resource '[MAPA]MecanicaLS' started
+[2026-12-26 13:52:19] INFO: Iniciando recurso: [MAPA]MecanicaLS
+[2026-12-26 13:52:19] Starting [MAPA]Montadora
+[2026-12-26 13:52:19] startResource: Resource '[MAPA]Montadora' started
+[2026-12-26 13:52:19] INFO: Iniciando recurso: [MAPA]Montadora
+[2026-12-26 13:52:19] Starting [MAPA]Onibus
+[2026-12-26 13:52:19] startResource: Resource '[MAPA]Onibus' started
+[2026-12-26 13:52:19] INFO: Iniciando recurso: [MAPA]Onibus
+[2026-12-26 13:52:20] Starting [MAPA]PistaSkate
+[2026-12-26 13:52:20] startResource: Resource '[MAPA]PistaSkate' started
+[2026-12-26 13:52:20] INFO: Iniciando recurso: [MAPA]PistaSkate
+[2026-12-26 13:52:20] Starting [MAPA]Pizzaria
+[2026-12-26 13:52:20] startResource: Resource '[MAPA]Pizzaria' started
+[2026-12-26 13:52:20] INFO: Iniciando recurso: [MAPA]Pizzaria
+[2026-12-26 13:52:20] Starting [MAPA]PlacaVinewood
+[2026-12-26 13:52:20] startResource: Resource '[MAPA]PlacaVinewood' started
+[2026-12-26 13:52:20] INFO: Iniciando recurso: [MAPA]PlacaVinewood
+[2026-12-26 13:52:20] Starting [MAPA]PlantacaoDroga
+[2026-12-26 13:52:20] startResource: Resource '[MAPA]PlantacaoDroga' started
+[2026-12-26 13:52:20] INFO: Iniciando recurso: [MAPA]PlantacaoDroga
+[2026-12-26 13:52:21] Starting [MAPA]PracaPrincipal
+[2026-12-26 13:52:21] startResource: Resource '[MAPA]PracaPrincipal' started
+[2026-12-26 13:52:21] INFO: Iniciando recurso: [MAPA]PracaPrincipal
+[2026-12-26 13:52:21] Starting [MAPA]PrefeituraMap
+[2026-12-26 13:52:21] startResource: Resource '[MAPA]PrefeituraMap' started
+[2026-12-26 13:52:21] INFO: Iniciando recurso: [MAPA]PrefeituraMap
+[2026-12-26 13:52:21] Starting [MAPA]Prisao
+[2026-12-26 13:52:21] startResource: Resource '[MAPA]Prisao' started
+[2026-12-26 13:52:21] INFO: Iniciando recurso: [MAPA]Prisao
+[2026-12-26 13:52:21] Starting [MODEL]Bags
+[2026-12-26 13:52:21] startResource: Resource '[MODEL]Bags' started
+[2026-12-26 13:52:21] INFO: Iniciando recurso: [MODEL]Bags
+[2026-12-26 13:52:21] Starting [MODEL]BancoCentral
+[2026-12-26 13:52:21] startResource: Resource '[MODEL]BancoCentral' started
+[2026-12-26 13:52:21] INFO: Iniciando recurso: [MODEL]BancoCentral
+[2026-12-26 13:52:22] Starting [MODEL]Caixinha
+[2026-12-26 13:52:22] startResource: Resource '[MODEL]Caixinha' started
+[2026-12-26 13:52:22] INFO: Iniciando recurso: [MODEL]Caixinha
+[2026-12-26 13:52:22] Starting [MODEL]Conce
+[2026-12-26 13:52:22] startResource: Resource '[MODEL]Conce' started
+[2026-12-26 13:52:22] INFO: Iniciando recurso: [MODEL]Conce
+[2026-12-26 13:52:22] Starting [MODEL]Cristo
+[2026-12-26 13:52:22] startResource: Resource '[MODEL]Cristo' started
+[2026-12-26 13:52:22] INFO: Iniciando recurso: [MODEL]Cristo
+[2026-12-26 13:52:22] Starting [MODEL]DPLS-Vanish
+[2026-12-26 13:52:22] startResource: Resource '[MODEL]DPLS-Vanish' started
+[2026-12-26 13:52:22] INFO: Iniciando recurso: [MODEL]DPLS-Vanish
+[2026-12-26 13:52:23] Starting [MODEL]EventSystem
+[2026-12-26 13:52:23] startResource: Resource '[MODEL]EventSystem' started
+[2026-12-26 13:52:23] INFO: Iniciando recurso: [MODEL]EventSystem
+[2026-12-26 13:52:23] Starting [MODEL]HPLS
+[2026-12-26 13:52:23] startResource: Resource '[MODEL]HPLS' started
+[2026-12-26 13:52:23] INFO: Iniciando recurso: [MODEL]HPLS
+[2026-12-26 13:52:23] Starting [MODEL]Igreja
+[2026-12-26 13:52:23] startResource: Resource '[MODEL]Igreja' started
+[2026-12-26 13:52:23] INFO: Iniciando recurso: [MODEL]Igreja
+[2026-12-26 13:52:23] WARNING: [MODEL]JBL <min_mta_version> section in the meta.xml is incorrect or missing (expected at least client 1.5.6-9.18728 because of 'client.mst')
+[2026-12-26 13:52:23] WARNING: [MODEL]JBL requires upgrade as <min_mta_version> section in the meta.xml is incorrect or missing (expected at least client 1.5.6-9.18728 because of 'client.mst')
+[2026-12-26 13:52:23] Use the 'upgrade' command to perform a basic upgrade of resources.
+[2026-12-26 13:52:23] Starting [MODEL]JBL
+[2026-12-26 13:52:23] startResource: Resource '[MODEL]JBL' started
+[2026-12-26 13:52:23] INFO: Iniciando recurso: [MODEL]JBL
+[2026-12-26 13:52:24] Starting [MODEL]Joalheria
+[2026-12-26 13:52:24] startResource: Resource '[MODEL]Joalheria' started
+[2026-12-26 13:52:24] INFO: Iniciando recurso: [MODEL]Joalheria
+[2026-12-26 13:52:24] Starting [MODEL]MecanicaLS
+[2026-12-26 13:52:24] startResource: Resource '[MODEL]MecanicaLS' started
+[2026-12-26 13:52:24] INFO: Iniciando recurso: [MODEL]MecanicaLS
+[2026-12-26 13:52:24] Starting [MODEL]Pizzaria
+[2026-12-26 13:52:24] startResource: Resource '[MODEL]Pizzaria' started
+[2026-12-26 13:52:24] INFO: Iniciando recurso: [MODEL]Pizzaria
+[2026-12-26 13:52:24] Starting [MODEL]PlacaVinewood
+[2026-12-26 13:52:24] startResource: Resource '[MODEL]PlacaVinewood' started
+[2026-12-26 13:52:24] INFO: Iniciando recurso: [MODEL]PlacaVinewood
+[2026-12-26 13:52:24] Starting [MODEL]PontoDeOnibus
+[2026-12-26 13:52:24] startResource: Resource '[MODEL]PontoDeOnibus' started
+[2026-12-26 13:52:24] INFO: Iniciando recurso: [MODEL]PontoDeOnibus
+[2026-12-26 13:52:25] Starting [MODEL]PracaPrincipal
+[2026-12-26 13:52:25] startResource: Resource '[MODEL]PracaPrincipal' started
+[2026-12-26 13:52:25] INFO: Iniciando recurso: [MODEL]PracaPrincipal
+[2026-12-26 13:52:25] Starting [MODEL]Prefeitura
+[2026-12-26 13:52:25] startResource: Resource '[MODEL]Prefeitura' started
+[2026-12-26 13:52:25] INFO: Iniciando recurso: [MODEL]Prefeitura
+[2026-12-26 13:52:25] Starting [MODEL]TXD-Jetdoor
+[2026-12-26 13:52:25] startResource: Resource '[MODEL]TXD-Jetdoor' started
+[2026-12-26 13:52:25] INFO: Iniciando recurso: [MODEL]TXD-Jetdoor
+[2026-12-26 13:52:25] Starting [PCC]Favela
+[2026-12-26 13:52:25] startResource: Resource '[PCC]Favela' started
+[2026-12-26 13:52:25] INFO: Iniciando recurso: [PCC]Favela
+[2026-12-26 13:52:26] Starting [PJL]Favela
+[2026-12-26 13:52:26] startResource: Resource '[PJL]Favela' started
+[2026-12-26 13:52:26] INFO: Iniciando recurso: [PJL]Favela
+[2026-12-26 13:52:26] Starting [TCP]Favela
+[2026-12-26 13:52:26] startResource: Resource '[TCP]Favela' started
+[2026-12-26 13:52:26] INFO: Iniciando recurso: [TCP]Favela
+[2026-12-26 13:52:26] Starting [TDF]Favela
+[2026-12-26 13:52:26] startResource: Resource '[TDF]Favela' started
+[2026-12-26 13:52:26] INFO: Iniciando recurso: [TDF]Favela
+[2026-12-26 13:52:27] Starting [TDT]Favela
+[2026-12-26 13:52:27] startResource: Resource '[TDT]Favela' started
+[2026-12-26 13:52:27] INFO: Iniciando recurso: [TDT]Favela
+[2026-12-26 13:52:27] INFO: Iniciando recurso: ajax
+[2026-12-26 13:52:27] Starting bone_attach
+[2026-12-26 13:52:27] startResource: Resource 'bone_attach' started
+[2026-12-26 13:52:27] INFO: Iniciando recurso: bone_attach
+[2026-12-26 13:52:28] Starting defaultstats
+[2026-12-26 13:52:28] startResource: Resource 'defaultstats' started
+[2026-12-26 13:52:28] INFO: Iniciando recurso: defaultstats
+[2026-12-26 13:52:28] Starting guincho_detran
+[2026-12-26 13:52:28] startResource: Resource 'guincho_detran' started
+[2026-12-26 13:52:28] INFO: Iniciando recurso: guincho_detran
+[2026-12-26 13:52:28] INFO: Iniciando recurso: ipb
+[2026-12-26 13:52:28] Starting mapmanager
+[2026-12-26 13:52:28] mapmanager: Running gamemode "[BVR]Gamemode" found
+[2026-12-26 13:52:28] mapmanager: Stopping running map "[CPX]Favela"
+[2026-12-26 13:52:28] mapmanager: Stopping running map "[GROTA]Favela"
+[2026-12-26 13:52:28] mapmanager: Stopping running map "[MAPA]BancoCentral"
+[2026-12-26 13:52:28] mapmanager: Stopping running map "[MAPA]Boate"
+[2026-12-26 13:52:28] mapmanager: Stopping running map "[MAPA]Cassino"
+[2026-12-26 13:52:28] mapmanager: Stopping running map "[MAPA]Conce"
+[2026-12-26 13:52:28] mapmanager: Stopping running map "[MAPA]Correcoes"
+[2026-12-26 13:52:28] mapmanager: Stopping running map "[MAPA]DPLS-Vanish"
+[2026-12-26 13:52:28] mapmanager: Stopping running map "[MAPA]DecoPrincipal"
+[2026-12-26 13:52:28] mapmanager: Stopping running map "[MAPA]Detran"
+[2026-12-26 13:52:28] mapmanager: Stopping running map "[MAPA]Empilhador"
+[2026-12-26 13:52:28] mapmanager: Stopping running map "[MAPA]HPLS"
+[2026-12-26 13:52:28] mapmanager: Stopping running map "[MAPA]Igreja"
+[2026-12-26 13:52:28] mapmanager: Stopping running map "[MAPA]Joalheria"
+[2026-12-26 13:52:28] mapmanager: Stopping running map "[MAPA]LojasAssalto"
+[2026-12-26 13:52:28] mapmanager: Stopping running map "[MAPA]MecanicaLS"
+[2026-12-26 13:52:28] mapmanager: Stopping running map "[MAPA]Montadora"
+[2026-12-26 13:52:28] mapmanager: Stopping running map "[MAPA]PistaSkate"
+[2026-12-26 13:52:28] mapmanager: Stopping running map "[MAPA]Pizzaria"
+[2026-12-26 13:52:28] mapmanager: Stopping running map "[MAPA]PlacaVinewood"
+[2026-12-26 13:52:28] mapmanager: Stopping running map "[MAPA]PlantacaoDroga"
+[2026-12-26 13:52:28] mapmanager: Stopping running map "[MAPA]PracaPrincipal"
+[2026-12-26 13:52:28] mapmanager: Stopping running map "[MAPA]PrefeituraMap"
+[2026-12-26 13:52:28] mapmanager: Stopping running map "[MAPA]Prisao"
+[2026-12-26 13:52:28] mapmanager: Stopping running map "[PCC]Favela"
+[2026-12-26 13:52:28] mapmanager: Stopping running map "[PJL]Favela"
+[2026-12-26 13:52:28] mapmanager: Stopping running map "[TCP]Favela"
+[2026-12-26 13:52:28] mapmanager: Stopping running map "[TDF]Favela"
+[2026-12-26 13:52:28] mapmanager: Stopping running map "[TDT]Favela"
+[2026-12-26 13:52:28] mapmanager: Running gamemode has no compatible maps
+[2026-12-26 13:52:28] startResource: Resource 'mapmanager' started
+[2026-12-26 13:52:28] INFO: Iniciando recurso: mapmanager
+[2026-12-26 13:52:28] Stopping [CPX]Favela
+[2026-12-26 13:52:29] Stopping [GROTA]Favela
+[2026-12-26 13:52:29] Stopping [MAPA]BancoCentral
+[2026-12-26 13:52:29] Stopping [MAPA]Boate
+[2026-12-26 13:52:29] Stopping [MAPA]Cassino
+[2026-12-26 13:52:29] Stopping [MAPA]Conce
+[2026-12-26 13:52:29] Stopping [MAPA]Correcoes
+[2026-12-26 13:52:29] Stopping [MAPA]DPLS-Vanish
+[2026-12-26 13:52:29] Stopping [MAPA]DecoPrincipal
+[2026-12-26 13:52:29] Stopping [MAPA]Detran
+[2026-12-26 13:52:29] Stopping [MAPA]Empilhador
+[2026-12-26 13:52:29] Stopping [MAPA]HPLS
+[2026-12-26 13:52:29] Stopping [MAPA]Igreja
+[2026-12-26 13:52:29] Stopping [MAPA]Joalheria
+[2026-12-26 13:52:29] Stopping [MAPA]LojasAssalto
+[2026-12-26 13:52:30] Stopping [MAPA]MecanicaLS
+[2026-12-26 13:52:30] Stopping [MAPA]Montadora
+[2026-12-26 13:52:30] Stopping [MAPA]PistaSkate
+[2026-12-26 13:52:30] Stopping [MAPA]Pizzaria
+[2026-12-26 13:52:30] Stopping [MAPA]PlacaVinewood
+[2026-12-26 13:52:30] Stopping [MAPA]PlantacaoDroga
+[2026-12-26 13:52:30] Stopping [MAPA]PracaPrincipal
+[2026-12-26 13:52:30] Stopping [MAPA]PrefeituraMap
+[2026-12-26 13:52:30] Stopping [MAPA]Prisao
+[2026-12-26 13:52:30] Stopping [PCC]Favela
+[2026-12-26 13:52:31] Stopping [PJL]Favela
+[2026-12-26 13:52:31] Stopping [TCP]Favela
+[2026-12-26 13:52:32] Stopping [TDF]Favela
+[2026-12-26 13:52:32] Stopping [TDT]Favela
+[2026-12-26 13:52:32] Starting objectpreview
+[2026-12-26 13:52:32] startResource: Resource 'objectpreview' started
+[2026-12-26 13:52:32] INFO: Iniciando recurso: objectpreview
+[2026-12-26 13:52:32] Starting pAttach
+[2026-12-26 13:52:32] startResource: Resource 'pAttach' started
+[2026-12-26 13:52:32] INFO: Iniciando recurso: pAttach
+[2026-12-26 13:52:33] INFO: Iniciando recurso: parachute
+[2026-12-26 13:52:33] INFO: Iniciando recurso: performancebrowser
+[2026-12-26 13:52:33] Starting print
+[2026-12-26 13:52:33] startResource: Resource 'print' started
+[2026-12-26 13:52:33] INFO: Iniciando recurso: print
+[2026-12-26 13:52:33] INFO: [pAttach] New release (v1.2.4) available on Github! Automatically downloaded into 'releases' directory inside pAttach, just replace the old one!
+[2026-12-26 13:52:33] Starting r3d_map-craco1
+[2026-12-26 13:52:33] startResource: Resource 'r3d_map-craco1' started
+[2026-12-26 13:52:33] INFO: Iniciando recurso: r3d_map-craco1
+[2026-12-26 13:52:33] Starting r3d_map-craco2
+[2026-12-26 13:52:33] startResource: Resource 'r3d_map-craco2' started
+[2026-12-26 13:52:33] INFO: Iniciando recurso: r3d_map-craco2
+[2026-12-26 13:52:34] Starting r3d_map-craco3
+[2026-12-26 13:52:34] startResource: Resource 'r3d_map-craco3' started
+[2026-12-26 13:52:34] INFO: Iniciando recurso: r3d_map-craco3
+[2026-12-26 13:52:34] Starting r3d_map-craco4
+[2026-12-26 13:52:34] startResource: Resource 'r3d_map-craco4' started
+[2026-12-26 13:52:34] INFO: Iniciando recurso: r3d_map-craco4
+[2026-12-26 13:52:34] Starting realdriveby
+[2026-12-26 13:52:34] startResource: Resource 'realdriveby' started
+[2026-12-26 13:52:34] INFO: Iniciando recurso: realdriveby
+[2026-12-26 13:52:34] INFO: Iniciando recurso: reload
+[2026-12-26 13:52:35] Starting removerjanelas
+[2026-12-26 13:52:35] startResource: Resource 'removerjanelas' started
+[2026-12-26 13:52:35] INFO: Iniciando recurso: removerjanelas
+[2026-12-26 13:52:35] Starting removerobjetos
+[2026-12-26 13:52:35] startResource: Resource 'removerobjetos' started
+[2026-12-26 13:52:35] INFO: Iniciando recurso: removerobjetos
+[2026-12-26 13:52:35] INFO: Iniciando recurso: resourcebrowser
+[2026-12-26 13:52:35] INFO: Iniciando recurso: resourcemanager
+[2026-12-26 13:52:35] Starting shader_fxaa
+[2026-12-26 13:52:35] startResource: Resource 'shader_fxaa' started
+[2026-12-26 13:52:35] INFO: Iniciando recurso: shader_fxaa
+[2026-12-26 13:52:36] Starting shader_skybox
+[2026-12-26 13:52:36] startResource: Resource 'shader_skybox' started
+[2026-12-26 13:52:36] INFO: Iniciando recurso: shader_skybox
+[2026-12-26 13:52:36] Starting shader_water
+[2026-12-26 13:52:36] startResource: Resource 'shader_water' started
+[2026-12-26 13:52:36] INFO: Iniciando recurso: shader_water
+[2026-12-26 13:52:36] WARNING: vanish_cassino/me/tr4jado/protection/shared.lua(Line 11) [Server] base64Encode no longer works. Please manually change this to encodeString (different syntax). Refer to the wiki for details
+[2026-12-26 13:52:36] WARNING: vanish_cassino/me/tr4jado/protection/shared.lua(Line 21) [Server] base64Decode no longer works. Please manually change this to decodeString (different syntax). Refer to the wiki for details
+[2026-12-26 13:52:36] WARNING: vanish_cassino/me/tr4jado/protection/shared.lua(Line 11) [Client] base64Encode no longer works. Please manually change this to encodeString (different syntax). Refer to the wiki for details
+[2026-12-26 13:52:36] WARNING: vanish_cassino/me/tr4jado/protection/shared.lua(Line 21) [Client] base64Decode no longer works. Please manually change this to decodeString (different syntax). Refer to the wiki for details
+[2026-12-26 13:52:36] Starting vanish_cassino
+[2026-12-26 13:52:36] startResource: Resource 'vanish_cassino' started
+[2026-12-26 13:52:36] INFO: Iniciando recurso: vanish_cassino
+[2026-12-26 13:52:36] Starting vanish_email
+[2026-12-26 13:52:36] WARNING: [SCRIPTS]\vanish_email\src\s.main.lua:16: Access denied @ 'dbConnect' [ModifyOtherObjects in ACL denied resource vanish_email to access [BVR]Loginn]
+[2026-12-26 13:52:36] vanish_email: Failed connection.
+[2026-12-26 13:52:36] Start up of resource vanish_email cancelled by script
+[2026-12-26 13:52:36] Stopping vanish_email
+[2026-12-26 13:52:36] startResource: Failed to start resource 'vanish_email'
+[2026-12-26 13:52:36] INFO: Iniciando recurso: vanish_email
+[2026-12-26 13:52:37] Starting vanish_embed
+[2026-12-26 13:52:37] startResource: Resource 'vanish_embed' started
+[2026-12-26 13:52:37] INFO: Iniciando recurso: vanish_embed
+[2026-12-26 13:52:37] WARNING: vanish_mechanic/config.lua(Line 71) [Server] base64Encode no longer works. Please manually change this to encodeString (different syntax). Refer to the wiki for details
+[2026-12-26 13:52:37] WARNING: vanish_mechanic/config.lua(Line 81) [Server] base64Decode no longer works. Please manually change this to decodeString (different syntax). Refer to the wiki for details
+[2026-12-26 13:52:37] WARNING: vanish_mechanic/config.lua(Line 71) [Client] base64Encode no longer works. Please manually change this to encodeString (different syntax). Refer to the wiki for details
+[2026-12-26 13:52:37] WARNING: vanish_mechanic/config.lua(Line 81) [Client] base64Decode no longer works. Please manually change this to decodeString (different syntax). Refer to the wiki for details
+[2026-12-26 13:52:37] Starting vanish_mechanic
+[2026-12-26 13:52:37] startResource: Resource 'vanish_mechanic' started
+[2026-12-26 13:52:37] INFO: Iniciando recurso: vanish_mechanic
+[2026-12-26 13:52:37] Starting vanish_radinho
+[2026-12-26 13:52:37] startResource: Resource 'vanish_radinho' started
+[2026-12-26 13:52:37] INFO: Iniciando recurso: vanish_radinho
+[2026-12-26 13:52:37] Starting vanish_see-services
+[2026-12-26 13:52:37] startResource: Resource 'vanish_see-services' started
+[2026-12-26 13:52:37] INFO: Iniciando recurso: vanish_see-services
+[2026-12-26 13:52:37] Starting vanish_voice
+[2026-12-26 13:52:37] startResource: Resource 'vanish_voice' started
+[2026-12-26 13:52:37] INFO: Iniciando recurso: vanish_voice
+[2026-12-26 13:52:38] INFO: Iniciando recurso: webadmin
