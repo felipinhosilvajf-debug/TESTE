@@ -10,10 +10,13 @@
 #define ATTACH_SLOT_PECA        9       // Slot de anexo (0 a 9) para evitar conflito com armas/acessórios
 
 // IDs 100% VERIFICADOS DE PEÇAS DE CARRO DO GTA SA
-#define OBJ_PECA_PORTA          1148    // Para-choque/Lataria inteira (rbmp_c_s)
-#define OBJ_PECA_CAPO           1004    // Peça de Capô (bnt_b_sc_m)
-#define OBJ_PECA_PORTAMALAS     1000    // Aerofólio / Peça traseira (spl_b_mar_m)
+#define OBJ_PECA_PORTA          1006    // Modelo indicado para representar as portas
+#define OBJ_PECA_CAPO           1011    // Modelo indicado para representar o capo
+#define OBJ_PECA_PORTAMALAS     1005    // Modelo indicado para representar o porta-malas
 #define OBJ_PECA_RODA           1073    // Roda Shadow (wheel_sr6)
+
+#define TEMPO_EXPIRAR_PECA      300000  // 5 minutos sem recolhimento
+#define DISTANCIA_LABEL_PECA    8.0
 
 
 
@@ -52,6 +55,8 @@ static bool:VeiculoPecaEmServico[MAX_VEHICLES][MAX_PECAS_CARRO];
 
 // Uma peça solta por jogador. O objeto é global: todos podem vê-lo.
 static ObjetoPecaNoChao[MAX_PLAYERS];
+static Text3D:LabelPecaNoChao[MAX_PLAYERS];
+static TimerPecaNoChao[MAX_PLAYERS];
 static e_TipoPeca:TipoPecaNoChao[MAX_PLAYERS];
 static VeiculoOrigemPecaNoChao[MAX_PLAYERS];
 
@@ -220,6 +225,8 @@ static stock ResetarVariaveisMecanica(playerid) {
     PlayerMecanica[playerid][mecServicoTimer] = 0;
     PlayerMecanica[playerid][mecPecaServico] = PECA_NENHUMA;
     ObjetoPecaNoChao[playerid] = INVALID_OBJECT_ID;
+    LabelPecaNoChao[playerid] = Text3D:INVALID_3DTEXT_ID;
+    TimerPecaNoChao[playerid] = 0;
     TipoPecaNoChao[playerid] = PECA_NENHUMA;
     VeiculoOrigemPecaNoChao[playerid] = INVALID_VEHICLE_ID;
 }
@@ -483,6 +490,14 @@ HOOK__ OnPlayerConnect(playerid) {
 }
 
 HOOK__ OnPlayerDisconnect(playerid, reason) {
+    if(TimerPecaNoChao[playerid]) {
+        KillTimer(TimerPecaNoChao[playerid]);
+        TimerPecaNoChao[playerid] = 0;
+    }
+    if(LabelPecaNoChao[playerid] != Text3D:INVALID_3DTEXT_ID) {
+        Delete3DTextLabel(LabelPecaNoChao[playerid]);
+        LabelPecaNoChao[playerid] = Text3D:INVALID_3DTEXT_ID;
+    }
     if(ObjetoPecaNoChao[playerid] != INVALID_OBJECT_ID) {
         DestroyObject(ObjetoPecaNoChao[playerid]);
         ObjetoPecaNoChao[playerid] = INVALID_OBJECT_ID;
@@ -581,6 +596,29 @@ CMD:desmontar(playerid, params[]) {
     return cmd_mecanica(playerid, params);
 }
 
+forward _ExpirarPecaNoChao(playerid, objectid);
+public _ExpirarPecaNoChao(playerid, objectid) {
+    if(playerid < 0 || playerid >= MAX_PLAYERS) return 0;
+    if(ObjetoPecaNoChao[playerid] != objectid) return 0;
+
+    TimerPecaNoChao[playerid] = 0;
+    if(LabelPecaNoChao[playerid] != Text3D:INVALID_3DTEXT_ID) {
+        Delete3DTextLabel(LabelPecaNoChao[playerid]);
+        LabelPecaNoChao[playerid] = Text3D:INVALID_3DTEXT_ID;
+    }
+    if(ObjetoPecaNoChao[playerid] != INVALID_OBJECT_ID) {
+        DestroyObject(ObjetoPecaNoChao[playerid]);
+        ObjetoPecaNoChao[playerid] = INVALID_OBJECT_ID;
+    }
+    TipoPecaNoChao[playerid] = PECA_NENHUMA;
+    VeiculoOrigemPecaNoChao[playerid] = INVALID_VEHICLE_ID;
+
+    if(IsPlayerConnected(playerid)) {
+        SendClientMessage(playerid, 0xFFA500FF, "[MECANICA] A peca ficou 5 minutos no chao e foi removida automaticamente.");
+    }
+    return 1;
+}
+
 CMD:soltarpeca(playerid, params[]) {
     #pragma unused params
     new e_TipoPeca:pecaAtual = PlayerMecanica[playerid][mecPecaNaMao];
@@ -608,6 +646,13 @@ CMD:soltarpeca(playerid, params[]) {
     ObjetoPecaNoChao[playerid] = objeto;
     TipoPecaNoChao[playerid] = pecaAtual;
     VeiculoOrigemPecaNoChao[playerid] = PlayerMecanica[playerid][mecOrigemVeiculo];
+
+    new textoLabel[32];
+    format(textoLabel, sizeof(textoLabel), "%s", NomePecas[_:pecaAtual]);
+    LabelPecaNoChao[playerid] = Create3DTextLabel(textoLabel, 0xFFFFFFFF, x, y, z + 0.35, DISTANCIA_LABEL_PECA, GetPlayerVirtualWorld(playerid), 0);
+    Attach3DTextLabelToObject(LabelPecaNoChao[playerid], objeto, 0.0, 0.0, 0.35);
+
+    TimerPecaNoChao[playerid] = SetTimerEx("_ExpirarPecaNoChao", TEMPO_EXPIRAR_PECA, false, "ii", playerid, objeto);
     RemoverPecaDaMao(playerid);
 
     EditObject(playerid, objeto);
@@ -629,6 +674,15 @@ CMD:pegarpeca(playerid, params[]) {
 
     new e_TipoPeca:peca = TipoPecaNoChao[playerid];
     new veiculo = VeiculoOrigemPecaNoChao[playerid];
+
+    if(TimerPecaNoChao[playerid]) {
+        KillTimer(TimerPecaNoChao[playerid]);
+        TimerPecaNoChao[playerid] = 0;
+    }
+    if(LabelPecaNoChao[playerid] != Text3D:INVALID_3DTEXT_ID) {
+        Delete3DTextLabel(LabelPecaNoChao[playerid]);
+        LabelPecaNoChao[playerid] = Text3D:INVALID_3DTEXT_ID;
+    }
     DestroyObject(objeto);
     ObjetoPecaNoChao[playerid] = INVALID_OBJECT_ID;
     TipoPecaNoChao[playerid] = PECA_NENHUMA;
