@@ -37,9 +37,21 @@ enum e_DadosMecanica {
     mecVeiculoAlvo,
     e_TipoPeca:mecPecaNaMao,
     mecOrigemVeiculo,
-    PlayerText:mecTD[13] // 0-2 Fundo/Título, 3-12 Botões das 10 peças
+    bool:mecServicoAtivo,
+    bool:mecServicoInstalando,
+    mecServicoProgresso,
+    mecServicoTimer,
+    e_TipoPeca:mecPecaServico,
+    Float:mecInicioX,
+    Float:mecInicioY,
+    Float:mecInicioZ,
+    PlayerText:mecTD[16] // 0-2 painel, 3-12 pecas, 13-15 progresso
 };
 static PlayerMecanica[MAX_PLAYERS][e_DadosMecanica];
+static bool:VeiculoPecaEmServico[MAX_VEHICLES][MAX_PECAS_CARRO];
+
+forward _AtualizarServicoPeca(playerid);
+forward _CancelarServicoPeca(playerid, const motivo[]);
 
 static const NomePecas[MAX_PECAS_CARRO][24] = {
     "Capo",
@@ -187,6 +199,11 @@ static stock ResetarVariaveisMecanica(playerid) {
     PlayerMecanica[playerid][mecVeiculoAlvo] = INVALID_VEHICLE_ID;
     PlayerMecanica[playerid][mecPecaNaMao] = PECA_NENHUMA;
     PlayerMecanica[playerid][mecOrigemVeiculo] = INVALID_VEHICLE_ID;
+    PlayerMecanica[playerid][mecServicoAtivo] = false;
+    PlayerMecanica[playerid][mecServicoInstalando] = false;
+    PlayerMecanica[playerid][mecServicoProgresso] = 0;
+    PlayerMecanica[playerid][mecServicoTimer] = 0;
+    PlayerMecanica[playerid][mecPecaServico] = PECA_NENHUMA;
 }
 
 static stock ObterVeiculoProximo(playerid, Float:raio) {
@@ -222,6 +239,23 @@ static stock CriarTextDrawsMecanica(playerid) {
     PlayerTextDrawColor(playerid, PlayerMecanica[playerid][mecTD][2], 0xFF4444FF);
     PlayerTextDrawTextSize(playerid, PlayerMecanica[playerid][mecTD][2], 620.0, 12.0);
     PlayerTextDrawSetSelectable(playerid, PlayerMecanica[playerid][mecTD][2], 1);
+
+    // Painel de progresso do servico.
+    PlayerMecanica[playerid][mecTD][13] = CreatePlayerTextDraw(playerid, 495.0, 350.0, "_");
+    PlayerTextDrawUseBox(playerid, PlayerMecanica[playerid][mecTD][13], 1);
+    PlayerTextDrawBoxColor(playerid, PlayerMecanica[playerid][mecTD][13], 0x080F1DDD);
+    PlayerTextDrawTextSize(playerid, PlayerMecanica[playerid][mecTD][13], 615.0, 0.0);
+    PlayerTextDrawLetterSize(playerid, PlayerMecanica[playerid][mecTD][13], 0.0, 2.0);
+
+    PlayerMecanica[playerid][mecTD][14] = CreatePlayerTextDraw(playerid, 500.0, 354.0, "[                    ]");
+    PlayerTextDrawFont(playerid, PlayerMecanica[playerid][mecTD][14], 1);
+    PlayerTextDrawLetterSize(playerid, PlayerMecanica[playerid][mecTD][14], 0.20, 1.0);
+    PlayerTextDrawColor(playerid, PlayerMecanica[playerid][mecTD][14], 0x29D6C7FF);
+
+    PlayerMecanica[playerid][mecTD][15] = CreatePlayerTextDraw(playerid, 500.0, 373.0, "PREPARANDO SERVICO...");
+    PlayerTextDrawFont(playerid, PlayerMecanica[playerid][mecTD][15], 1);
+    PlayerTextDrawLetterSize(playerid, PlayerMecanica[playerid][mecTD][15], 0.16, 0.8);
+    PlayerTextDrawColor(playerid, PlayerMecanica[playerid][mecTD][15], 0xFFFFFFFF);
 
     new Float:posY = 162.0;
     for(new i = 0; i < MAX_PECAS_CARRO; i++) {
@@ -276,7 +310,42 @@ stock FecharPainelMecanica(playerid) {
     for(new i = 0; i < 13; i++) {
         PlayerTextDrawHide(playerid, PlayerMecanica[playerid][mecTD][i]);
     }
+    for(new i = 13; i < 16; i++) {
+        PlayerTextDrawHide(playerid, PlayerMecanica[playerid][mecTD][i]);
+    }
     CancelSelectTextDraw(playerid);
+}
+
+static stock IniciarServicoPeca(playerid, e_TipoPeca:peca, bool:instalando) {
+    new vehid = PlayerMecanica[playerid][mecVeiculoAlvo];
+    if(!IsValidVehicle(vehid)) return 0;
+    if(VeiculoPecaEmServico[vehid][_ : peca]) {
+        SendClientMessage(playerid, 0xFF6347FF, "[MECANICA] Alguem ja esta trabalhando nessa peca.");
+        return 0;
+    }
+
+    VeiculoPecaEmServico[vehid][_ : peca] = true;
+    PlayerMecanica[playerid][mecServicoAtivo] = true;
+    PlayerMecanica[playerid][mecServicoInstalando] = instalando;
+    PlayerMecanica[playerid][mecServicoProgresso] = 0;
+    PlayerMecanica[playerid][mecPecaServico] = peca;
+    GetPlayerPos(playerid, PlayerMecanica[playerid][mecInicioX], PlayerMecanica[playerid][mecInicioY], PlayerMecanica[playerid][mecInicioZ]);
+
+    new acao[24], texto[96];
+    if(instalando) format(acao, sizeof(acao), "INSTALANDO");
+    else format(acao, sizeof(acao), "DESMONTANDO");
+    format(texto, sizeof(texto), "%s: %s", acao, NomePecas[_:peca]);
+    PlayerTextDrawSetString(playerid, PlayerMecanica[playerid][mecTD][15], texto);
+    PlayerTextDrawSetString(playerid, PlayerMecanica[playerid][mecTD][14], "[                    ]");
+    PlayerTextDrawShow(playerid, PlayerMecanica[playerid][mecTD][13]);
+    PlayerTextDrawShow(playerid, PlayerMecanica[playerid][mecTD][14]);
+    PlayerTextDrawShow(playerid, PlayerMecanica[playerid][mecTD][15]);
+
+    TogglePlayerControllable(playerid, 0);
+    ApplyAnimation(playerid, "CAR", "Fixn_Car_Loop", 4.1, 1, 0, 0, 0, 0);
+    PlayerMecanica[playerid][mecServicoTimer] = SetTimerEx("_AtualizarServicoPeca", 1000, true, "i", playerid);
+    SendClientMessage(playerid, 0x29D6C7FF, "[MECANICA] Servico iniciado. Fique na posicao ate concluir.");
+    return 1;
 }
 
 static stock ProcessarInteracaoPeca(playerid, e_TipoPeca:peca) {
@@ -285,42 +354,103 @@ static stock ProcessarInteracaoPeca(playerid, e_TipoPeca:peca) {
         FecharPainelMecanica(playerid);
         return 0;
     }
+    if(PlayerMecanica[playerid][mecServicoAtivo]) return 0;
 
     new bool:estaRemovida = VerificarPecaRemovida(vehid, peca);
-
     if(!estaRemovida) {
-        if(PlayerMecanica[playerid][mecPecaNaMao] != PECA_NENHUMA) {
+        if(PlayerMecanica[playerid][mecPecaNaMao] != PECA_NENHUMA && !PlayerMecanica[playerid][mecServicoAtivo]) {
             SendClientMessage(playerid, 0xFF6347FF, "[MECANICA] Suas maos ja estao ocupadas! Instale ou guarde a peca atual.");
             return 0;
         }
-
         if(!OnPlayerRemoveVehiclePart(playerid, vehid, peca)) return 0;
-
-        DefinirEstadoPeca(vehid, peca, true);
-        DarPecaNaMao(playerid, vehid, peca);
-
-        new msg[96];
-        format(msg, sizeof(msg), "[MECANICA] Voce desmontou: %s.", NomePecas[_:peca]);
-        SendClientMessage(playerid, 0x33AA33FF, msg);
-    } else {
-        if(PlayerMecanica[playerid][mecPecaNaMao] != peca) {
-            new msg[110];
-            format(msg, sizeof(msg), "[MECANICA] Voce precisa estar segurando um(a) %s para instalar aqui.", NomePecas[_:peca]);
-            SendClientMessage(playerid, 0xFF6347FF, msg);
-            return 0;
-        }
-
-        if(!OnPlayerInstallVehiclePart(playerid, vehid, peca)) return 0;
-
-        DefinirEstadoPeca(vehid, peca, false);
-        RemoverPecaDaMao(playerid);
-
-        new msg[96];
-        format(msg, sizeof(msg), "[MECANICA] Voce instalou: %s.", NomePecas[_:peca]);
-        SendClientMessage(playerid, 0x33AA33FF, msg);
+        return IniciarServicoPeca(playerid, peca, false);
     }
 
-    AtualizarTextDrawsMecanica(playerid);
+    if(PlayerMecanica[playerid][mecPecaNaMao] != peca) {
+        new msg[110];
+        format(msg, sizeof(msg), "[MECANICA] Voce precisa estar segurando um(a) %s para instalar aqui.", NomePecas[_ : peca]);
+        SendClientMessage(playerid, 0xFF6347FF, msg);
+        return 0;
+    }
+    if(!OnPlayerInstallVehiclePart(playerid, vehid, peca)) return 0;
+    return IniciarServicoPeca(playerid, peca, true);
+}
+
+public _AtualizarServicoPeca(playerid) {
+    if(!IsPlayerConnected(playerid) || !PlayerMecanica[playerid][mecServicoAtivo]) return 0;
+    new vehid = PlayerMecanica[playerid][mecVeiculoAlvo];
+    new e_TipoPeca:peca = PlayerMecanica[playerid][mecPecaServico];
+    if(!IsValidVehicle(vehid)) {
+        _CancelarServicoPeca(playerid, "O veiculo nao esta mais disponivel.");
+        return 0;
+    }
+
+    new Float:px, Float:py, Float:pz, Float:vx, Float:vy, Float:vz;
+    GetPlayerPos(playerid, px, py, pz);
+    GetVehiclePos(vehid, vx, vy, vz);
+    if(!IsPlayerInRangeOfPoint(playerid, 4.5, vx, vy, vz) ||
+       VectorSize(px - PlayerMecanica[playerid][mecInicioX], py - PlayerMecanica[playerid][mecInicioY], pz - PlayerMecanica[playerid][mecInicioZ]) > 0.35 ||
+       GetPlayerState(playerid) == PLAYER_STATE_WASTED) {
+        _CancelarServicoPeca(playerid, "Servico cancelado: voce saiu da posicao ou foi incapacitado.");
+        return 0;
+    }
+
+    PlayerMecanica[playerid][mecServicoProgresso] += 20;
+    new progresso = PlayerMecanica[playerid][mecServicoProgresso];
+    new barra[32], preenchido = progresso / 5;
+    format(barra, sizeof(barra), "[");
+    for(new i = 0; i < 20; i++) {
+        strcat(barra, (i < preenchido) ? "|" : ".");
+    }
+    strcat(barra, "]");
+    PlayerTextDrawSetString(playerid, PlayerMecanica[playerid][mecTD][14], barra);
+
+    if(progresso >= 100) {
+        KillTimer(PlayerMecanica[playerid][mecServicoTimer]);
+        PlayerMecanica[playerid][mecServicoTimer] = 0;
+        PlayerMecanica[playerid][mecServicoAtivo] = false;
+        VeiculoPecaEmServico[vehid][_ : peca] = false;
+        TogglePlayerControllable(playerid, 1);
+        ClearAnimations(playerid);
+
+        if(PlayerMecanica[playerid][mecServicoInstalando]) {
+            if(!VerificarPecaRemovida(vehid, peca) || PlayerMecanica[playerid][mecPecaNaMao] != peca) {
+                _CancelarServicoPeca(playerid, "A peca mudou de estado durante o servico.");
+                return 0;
+            }
+            DefinirEstadoPeca(vehid, peca, false);
+            RemoverPecaDaMao(playerid);
+            SendClientMessage(playerid, 0x33AA33FF, "[MECANICA] Peca instalada com sucesso!");
+        } else {
+            if(VerificarPecaRemovida(vehid, peca) || PlayerMecanica[playerid][mecPecaNaMao] != PECA_NENHUMA) {
+                _CancelarServicoPeca(playerid, "A peca mudou de estado durante o servico.");
+                return 0;
+            }
+            DefinirEstadoPeca(vehid, peca, true);
+            DarPecaNaMao(playerid, vehid, peca);
+            SendClientMessage(playerid, 0x33AA33FF, "[MECANICA] Peca removida com sucesso!");
+        }
+        for(new i = 13; i < 16; i++) PlayerTextDrawHide(playerid, PlayerMecanica[playerid][mecTD][i]);
+        AtualizarTextDrawsMecanica(playerid);
+        ApplyAnimation(playerid, "CARRY", "putdwn", 4.1, 0, 0, 0, 0, 0);
+    }
+    return 1;
+}
+
+public _CancelarServicoPeca(playerid, const motivo[]) {
+    if(PlayerMecanica[playerid][mecServicoTimer]) {
+        KillTimer(PlayerMecanica[playerid][mecServicoTimer]);
+        PlayerMecanica[playerid][mecServicoTimer] = 0;
+    }
+    new vehid = PlayerMecanica[playerid][mecVeiculoAlvo];
+    new e_TipoPeca:peca = PlayerMecanica[playerid][mecPecaServico];
+    if(IsValidVehicle(vehid) && peca != PECA_NENHUMA) VeiculoPecaEmServico[vehid][_ : peca] = false;
+    PlayerMecanica[playerid][mecServicoAtivo] = false;
+    PlayerMecanica[playerid][mecServicoProgresso] = 0;
+    TogglePlayerControllable(playerid, 1);
+    ClearAnimations(playerid);
+    for(new i = 13; i < 16; i++) PlayerTextDrawHide(playerid, PlayerMecanica[playerid][mecTD][i]);
+    SendClientMessage(playerid, 0xFF6347FF, motivo);
     return 1;
 }
 
@@ -338,13 +468,19 @@ HOOK__ OnPlayerConnect(playerid) {
 }
 
 HOOK__ OnPlayerDisconnect(playerid, reason) {
+    if(PlayerMecanica[playerid][mecServicoAtivo]) _CancelarServicoPeca(playerid, "Servico interrompido.");
     if(PlayerMecanica[playerid][mecPecaNaMao] != PECA_NENHUMA) {
         RemoverPecaDaMao(playerid);
     }
+    for(new i = 0; i < 16; i++) PlayerTextDrawDestroy(playerid, PlayerMecanica[playerid][mecTD][i]);
     return 1;
 }
 
 HOOK__ OnPlayerKeyStateChange(playerid, newkeys, oldkeys) {
+    if(PlayerMecanica[playerid][mecServicoAtivo] && ((newkeys & KEY_JUMP) || (newkeys & KEY_SPRINT))) {
+        _CancelarServicoPeca(playerid, "Servico cancelado pelo jogador.");
+        return 1;
+    }
     if((newkeys & KEY_YES) && !(oldkeys & KEY_YES)) {
         if(!IsPlayerInAnyVehicle(playerid)) {
             if(PlayerMecanica[playerid][mecModoAtivo]) {
@@ -368,7 +504,7 @@ HOOK__ OnPlayerKeyStateChange(playerid, newkeys, oldkeys) {
 }
 
 HOOK__ OnPlayerClickPlayerTextDraw(playerid, PlayerText:playertextid) {
-    if(!PlayerMecanica[playerid][mecModoAtivo]) return 0;
+    if(!PlayerMecanica[playerid][mecModoAtivo] || PlayerMecanica[playerid][mecServicoAtivo]) return 0;
 
     if(playertextid == PlayerMecanica[playerid][mecTD][2]) {
         FecharPainelMecanica(playerid);
