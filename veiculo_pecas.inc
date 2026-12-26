@@ -1,0 +1,432 @@
+#if defined _pecas_veiculos_included
+    #endinput
+#endif
+#define _pecas_veiculos_included
+
+// =========================================================================
+// DEFINIÇÕES E CONSTANTES
+// =========================================================================
+#define MAX_PECAS_CARRO         10
+#define ATTACH_SLOT_PECA        9       // Slot de anexo (0 a 9) para evitar conflito com armas/acessórios
+
+// IDs 100% VERIFICADOS DE PEÇAS DE CARRO DO GTA SA
+#define OBJ_PECA_PORTA          1148    // Para-choque/Lataria inteira (rbmp_c_s)
+#define OBJ_PECA_CAPO           1004    // Peça de Capô (bnt_b_sc_m)
+#define OBJ_PECA_PORTAMALAS     1000    // Aerofólio / Peça traseira (spl_b_mar_m)
+#define OBJ_PECA_RODA           1073    // Roda Shadow (wheel_sr6)
+
+
+
+// Enumeração das peças
+enum e_TipoPeca {
+    PECA_NENHUMA = -1,
+    PECA_CAPO = 0,
+    PECA_PORTA_MALAS,
+    PECA_PORTA_FE,      // Frente Esquerda (Motorista)
+    PECA_PORTA_FD,      // Frente Direita (Carona)
+    PECA_PORTA_TE,      // Traseira Esquerda
+    PECA_PORTA_TD,      // Traseira Direita
+    PECA_RODA_FE,       // Roda Frente Esquerda
+    PECA_RODA_FD,       // Roda Frente Direita
+    PECA_RODA_TE,       // Roda Traseira Esquerda
+    PECA_RODA_TD        // Roda Traseira Direita
+};
+
+enum e_DadosMecanica {
+    bool:mecModoAtivo,
+    mecVeiculoAlvo,
+    e_TipoPeca:mecPecaNaMao,
+    mecOrigemVeiculo,
+    PlayerText:mecTD[13] // 0-2 Fundo/Título, 3-12 Botões das 10 peças
+};
+static PlayerMecanica[MAX_PLAYERS][e_DadosMecanica];
+
+static const NomePecas[MAX_PECAS_CARRO][24] = {
+    "Capo",
+    "Porta-Malas",
+    "Porta Motorista",
+    "Porta Carona",
+    "Porta Tras. Esq.",
+    "Porta Tras. Dir.",
+    "Roda Diant. Esq.",
+    "Roda Diant. Dir.",
+    "Roda Tras. Esq.",
+    "Roda Tras. Dir."
+};
+
+// =========================================================================
+// FUNÇÕES DE EXTENSÃO (DECLARADAS ANTES PARA EVITAR WARNING 208)
+// =========================================================================
+stock e_TipoPeca:GetPlayerHoldingVehiclePart(playerid) {
+    return PlayerMecanica[playerid][mecPecaNaMao];
+}
+
+stock bool:OnPlayerRemoveVehiclePart(playerid, vehicleid, e_TipoPeca:peca) {
+    #pragma unused playerid, vehicleid, peca
+    return true;
+}
+
+stock bool:OnPlayerInstallVehiclePart(playerid, vehicleid, e_TipoPeca:peca) {
+    #pragma unused playerid, vehicleid, peca
+    return true;
+}
+
+// =========================================================================
+// MANIPULAÇÃO DE BITS DE DANO DO VEÍCULO
+// =========================================================================
+stock bool:VerificarPecaRemovida(vehicleid, e_TipoPeca:peca) {
+    new panels, doors, lights, tires;
+    GetVehicleDamageStatus(vehicleid, panels, doors, lights, tires);
+
+    switch(peca) {
+        case PECA_CAPO:         return ((doors & 0xFF) == 4);
+        case PECA_PORTA_MALAS:  return (((doors >> 8) & 0xFF) == 4);
+        case PECA_PORTA_FE:     return (((doors >> 16) & 0xFF) == 4);
+        case PECA_PORTA_FD:     return (((doors >> 24) & 0xFF) == 4);
+        
+        case PECA_PORTA_TE:     return (((panels >> 24) & 0x0F) == 1);
+        case PECA_PORTA_TD:     return (((panels >> 28) & 0x0F) == 1);
+
+        case PECA_RODA_TD:      return ((tires & 1) != 0);
+        case PECA_RODA_FD:      return (((tires >> 1) & 1) != 0);
+        case PECA_RODA_TE:      return (((tires >> 2) & 1) != 0);
+        case PECA_RODA_FE:      return (((tires >> 3) & 1) != 0);
+        default:                return false;
+    }
+    return false;
+}
+
+// Timer auxiliar para evitar que o GTA ejete a peça física no chão
+forward _RestaurarVWVeiculo(vehicleid, vw);
+public _RestaurarVWVeiculo(vehicleid, vw) {
+    if(IsValidVehicle(vehicleid)) {
+        SetVehicleVirtualWorld(vehicleid, vw);
+    }
+    return 1;
+}
+
+stock DefinirEstadoPeca(vehicleid, e_TipoPeca:peca, bool:remover) {
+    new panels, doors, lights, tires;
+    GetVehicleDamageStatus(vehicleid, panels, doors, lights, tires);
+
+    new valPorta = remover ? 4 : 0;
+
+    switch(peca) {
+        case PECA_CAPO:         doors = (doors & ~0x000000FF) | valPorta;
+        case PECA_PORTA_MALAS:  doors = (doors & ~0x0000FF00) | (valPorta << 8);
+        case PECA_PORTA_FE:     doors = (doors & ~0x00FF0000) | (valPorta << 16);
+        case PECA_PORTA_FD:     doors = (doors & ~0xFF000000) | (valPorta << 24);
+        
+        case PECA_PORTA_TE:     panels = (panels & ~0x0F000000) | ((remover ? 1 : 0) << 24);
+        case PECA_PORTA_TD:     panels = (panels & ~0xF0000000) | ((remover ? 1 : 0) << 28);
+
+        case PECA_RODA_TD:      tires = remover ? (tires | 1) : (tires & ~1);
+        case PECA_RODA_FD:      tires = remover ? (tires | (1 << 1)) : (tires & ~(1 << 1));
+        case PECA_RODA_TE:      tires = remover ? (tires | (1 << 2)) : (tires & ~(1 << 2));
+        case PECA_RODA_FE:      tires = remover ? (tires | (1 << 3)) : (tires & ~(1 << 3));
+        default:                return 0;
+    }
+
+    // Truque de VirtualWorld: impede o cliente GTA SA de ejetar a peça física no chão
+    if(remover && (peca == PECA_CAPO || peca == PECA_PORTA_MALAS || peca == PECA_PORTA_FE || peca == PECA_PORTA_FD)) {
+        new vwAtual = GetVehicleVirtualWorld(vehicleid);
+        SetVehicleVirtualWorld(vehicleid, vwAtual + 5000);
+        UpdateVehicleDamageStatus(vehicleid, panels, doors, lights, tires);
+        SetTimerEx("_RestaurarVWVeiculo", 60, false, "ii", vehicleid, vwAtual);
+    } else {
+        UpdateVehicleDamageStatus(vehicleid, panels, doors, lights, tires);
+    }
+    return 1;
+}
+
+stock DarPecaNaMao(playerid, vehid, e_TipoPeca:peca) {
+    PlayerMecanica[playerid][mecPecaNaMao] = peca;
+    PlayerMecanica[playerid][mecOrigemVeiculo] = vehid;
+
+    SetPlayerSpecialAction(playerid, SPECIAL_ACTION_CARRY);
+
+    switch(peca) {
+        case PECA_CAPO: {
+            SetPlayerAttachedObject(playerid, ATTACH_SLOT_PECA, OBJ_PECA_CAPO, 1, 0.05, 0.42, 0.0, 0.0, 90.0, 0.0, 0.85, 0.85, 0.85);
+        }
+        case PECA_PORTA_MALAS: {
+            SetPlayerAttachedObject(playerid, ATTACH_SLOT_PECA, OBJ_PECA_PORTAMALAS, 1, 0.05, 0.42, 0.0, 0.0, 90.0, 0.0, 0.70, 0.70, 0.70);
+        }
+        case PECA_PORTA_FE, PECA_PORTA_FD, PECA_PORTA_TE, PECA_PORTA_TD: {
+            // Para-choque/lataria segurado horizontalmente com as duas mãos
+            SetPlayerAttachedObject(playerid, ATTACH_SLOT_PECA, OBJ_PECA_PORTA, 1, 0.05, 0.40, 0.0, 0.0, 90.0, 0.0, 0.65, 0.65, 0.65);
+        }
+        case PECA_RODA_FE, PECA_RODA_FD, PECA_RODA_TE, PECA_RODA_TD: {
+            SetPlayerAttachedObject(playerid, ATTACH_SLOT_PECA, OBJ_PECA_RODA, 1, 0.05, 0.38, 0.0, 0.0, 90.0, 0.0, 0.72, 0.72, 0.72);
+        }
+        default: return 0;
+    }
+    return 1;
+}
+
+
+
+
+stock RemoverPecaDaMao(playerid) {
+    PlayerMecanica[playerid][mecPecaNaMao] = PECA_NENHUMA;
+    PlayerMecanica[playerid][mecOrigemVeiculo] = INVALID_VEHICLE_ID;
+
+    if(IsPlayerAttachedObjectSlotUsed(playerid, ATTACH_SLOT_PECA)) {
+        RemovePlayerAttachedObject(playerid, ATTACH_SLOT_PECA);
+    }
+    SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
+    ClearAnimations(playerid);
+    return 1;
+}
+
+// =========================================================================
+// INTERFACE TEXTDRAW E AUXILIARES
+// =========================================================================
+static stock ResetarVariaveisMecanica(playerid) {
+    PlayerMecanica[playerid][mecModoAtivo] = false;
+    PlayerMecanica[playerid][mecVeiculoAlvo] = INVALID_VEHICLE_ID;
+    PlayerMecanica[playerid][mecPecaNaMao] = PECA_NENHUMA;
+    PlayerMecanica[playerid][mecOrigemVeiculo] = INVALID_VEHICLE_ID;
+}
+
+static stock ObterVeiculoProximo(playerid, Float:raio) {
+    new Float:px, Float:py, Float:pz, Float:vx, Float:vy, Float:vz;
+    GetPlayerPos(playerid, px, py, pz);
+
+    for(new v = 1; v < MAX_VEHICLES; v++) {
+        if(!IsValidVehicle(v)) continue;
+        GetVehiclePos(v, vx, vy, vz);
+        if(VectorSize(px - vx, py - vy, pz - vz) <= raio) {
+            return v;
+        }
+    }
+    return INVALID_VEHICLE_ID;
+}
+
+static stock CriarTextDrawsMecanica(playerid) {
+    PlayerMecanica[playerid][mecTD][0] = CreatePlayerTextDraw(playerid, 490.0, 140.0, "_");
+    PlayerTextDrawUseBox(playerid, PlayerMecanica[playerid][mecTD][0], 1);
+    PlayerTextDrawBoxColor(playerid, PlayerMecanica[playerid][mecTD][0], 0x111111CC);
+    PlayerTextDrawTextSize(playerid, PlayerMecanica[playerid][mecTD][0], 620.0, 0.0);
+    PlayerTextDrawLetterSize(playerid, PlayerMecanica[playerid][mecTD][0], 0.0, 22.5);
+
+    PlayerMecanica[playerid][mecTD][1] = CreatePlayerTextDraw(playerid, 495.0, 143.0, "PECAS DO VEICULO");
+    PlayerTextDrawFont(playerid, PlayerMecanica[playerid][mecTD][1], 2);
+    PlayerTextDrawLetterSize(playerid, PlayerMecanica[playerid][mecTD][1], 0.22, 1.1);
+    PlayerTextDrawColor(playerid, PlayerMecanica[playerid][mecTD][1], 0xFFFFFFFF);
+    PlayerTextDrawSetOutline(playerid, PlayerMecanica[playerid][mecTD][1], 1);
+
+    PlayerMecanica[playerid][mecTD][2] = CreatePlayerTextDraw(playerid, 608.0, 143.0, "X");
+    PlayerTextDrawFont(playerid, PlayerMecanica[playerid][mecTD][2], 2);
+    PlayerTextDrawLetterSize(playerid, PlayerMecanica[playerid][mecTD][2], 0.25, 1.1);
+    PlayerTextDrawColor(playerid, PlayerMecanica[playerid][mecTD][2], 0xFF4444FF);
+    PlayerTextDrawTextSize(playerid, PlayerMecanica[playerid][mecTD][2], 620.0, 12.0);
+    PlayerTextDrawSetSelectable(playerid, PlayerMecanica[playerid][mecTD][2], 1);
+
+    new Float:posY = 162.0;
+    for(new i = 0; i < MAX_PECAS_CARRO; i++) {
+        PlayerMecanica[playerid][mecTD][i + 3] = CreatePlayerTextDraw(playerid, 495.0, posY, NomePecas[i]);
+        PlayerTextDrawFont(playerid, PlayerMecanica[playerid][mecTD][i + 3], 1);
+        PlayerTextDrawLetterSize(playerid, PlayerMecanica[playerid][mecTD][i + 3], 0.23, 1.15);
+        PlayerTextDrawColor(playerid, PlayerMecanica[playerid][mecTD][i + 3], 0x33AA33FF);
+        PlayerTextDrawUseBox(playerid, PlayerMecanica[playerid][mecTD][i + 3], 1);
+        PlayerTextDrawBoxColor(playerid, PlayerMecanica[playerid][mecTD][i + 3], 0x222222AA);
+        PlayerTextDrawTextSize(playerid, PlayerMecanica[playerid][mecTD][i + 3], 615.0, 12.0);
+        PlayerTextDrawSetSelectable(playerid, PlayerMecanica[playerid][mecTD][i + 3], 1);
+        posY += 18.0;
+    }
+}
+
+stock AtualizarTextDrawsMecanica(playerid) {
+    new vehid = PlayerMecanica[playerid][mecVeiculoAlvo];
+    if(!IsValidVehicle(vehid)) return;
+
+    new str[40];
+    for(new i = 0; i < MAX_PECAS_CARRO; i++) {
+        new bool:removida = VerificarPecaRemovida(vehid, e_TipoPeca:i);
+        if(removida) {
+            format(str, sizeof(str), "[SEM] %s", NomePecas[i]);
+            PlayerTextDrawColor(playerid, PlayerMecanica[playerid][mecTD][i + 3], 0xFF5555FF);
+        }
+		else 
+		{
+            format(str, sizeof(str), "[OK] %s", NomePecas[i]);
+            PlayerTextDrawColor(playerid, PlayerMecanica[playerid][mecTD][i + 3], 0x55FF55FF);
+        }
+        PlayerTextDrawSetString(playerid, PlayerMecanica[playerid][mecTD][i + 3], str);
+    }
+}
+
+stock AbrirPainelMecanica(playerid, vehid) {
+    PlayerMecanica[playerid][mecModoAtivo] = true;
+    PlayerMecanica[playerid][mecVeiculoAlvo] = vehid;
+
+    AtualizarTextDrawsMecanica(playerid);
+
+    for(new i = 0; i < 13; i++) {
+        PlayerTextDrawShow(playerid, PlayerMecanica[playerid][mecTD][i]);
+    }
+    SelectTextDraw(playerid, 0xFFA500FF);
+}
+
+stock FecharPainelMecanica(playerid) {
+    PlayerMecanica[playerid][mecModoAtivo] = false;
+    PlayerMecanica[playerid][mecVeiculoAlvo] = INVALID_VEHICLE_ID;
+
+    for(new i = 0; i < 13; i++) {
+        PlayerTextDrawHide(playerid, PlayerMecanica[playerid][mecTD][i]);
+    }
+    CancelSelectTextDraw(playerid);
+}
+
+static stock ProcessarInteracaoPeca(playerid, e_TipoPeca:peca) {
+    new vehid = PlayerMecanica[playerid][mecVeiculoAlvo];
+    if(!IsValidVehicle(vehid)) {
+        FecharPainelMecanica(playerid);
+        return 0;
+    }
+
+    new bool:estaRemovida = VerificarPecaRemovida(vehid, peca);
+
+    if(!estaRemovida) {
+        if(PlayerMecanica[playerid][mecPecaNaMao] != PECA_NENHUMA) {
+            SendClientMessage(playerid, 0xFF6347FF, "[MECANICA] Suas maos ja estao ocupadas! Instale ou guarde a peca atual.");
+            return 0;
+        }
+
+        if(!OnPlayerRemoveVehiclePart(playerid, vehid, peca)) return 0;
+
+        DefinirEstadoPeca(vehid, peca, true);
+        DarPecaNaMao(playerid, vehid, peca);
+
+        new msg[96];
+        format(msg, sizeof(msg), "[MECANICA] Voce desmontou: %s.", NomePecas[_:peca]);
+        SendClientMessage(playerid, 0x33AA33FF, msg);
+    } else {
+        if(PlayerMecanica[playerid][mecPecaNaMao] != peca) {
+            new msg[110];
+            format(msg, sizeof(msg), "[MECANICA] Voce precisa estar segurando um(a) %s para instalar aqui.", NomePecas[_:peca]);
+            SendClientMessage(playerid, 0xFF6347FF, msg);
+            return 0;
+        }
+
+        if(!OnPlayerInstallVehiclePart(playerid, vehid, peca)) return 0;
+
+        DefinirEstadoPeca(vehid, peca, false);
+        RemoverPecaDaMao(playerid);
+
+        new msg[96];
+        format(msg, sizeof(msg), "[MECANICA] Voce instalou: %s.", NomePecas[_:peca]);
+        SendClientMessage(playerid, 0x33AA33FF, msg);
+    }
+
+    AtualizarTextDrawsMecanica(playerid);
+    return 1;
+}
+
+// =========================================================================
+// HOOKS PRINCIPAIS (PADRÃO YSI / HOOK__)
+// =========================================================================
+// =========================================================================
+// HOOKS PRINCIPAIS (PADRÃO YSI / HOOK__)
+// =========================================================================
+#pragma warning disable 218
+HOOK__ OnPlayerConnect(playerid) {
+    ResetarVariaveisMecanica(playerid);
+    CriarTextDrawsMecanica(playerid);
+    return 1;
+}
+
+HOOK__ OnPlayerDisconnect(playerid, reason) {
+    if(PlayerMecanica[playerid][mecPecaNaMao] != PECA_NENHUMA) {
+        RemoverPecaDaMao(playerid);
+    }
+    return 1;
+}
+
+HOOK__ OnPlayerKeyStateChange(playerid, newkeys, oldkeys) {
+    if((newkeys & KEY_YES) && !(oldkeys & KEY_YES)) {
+        if(!IsPlayerInAnyVehicle(playerid)) {
+            if(PlayerMecanica[playerid][mecModoAtivo]) {
+                FecharPainelMecanica(playerid);
+            } else {
+                new vehid = ObterVeiculoProximo(playerid, 4.0);
+                if(vehid != INVALID_VEHICLE_ID) {
+                    AbrirPainelMecanica(playerid, vehid);
+                }
+            }
+        }
+    }
+
+    if(PlayerMecanica[playerid][mecPecaNaMao] != PECA_NENHUMA) {
+        if((newkeys & KEY_JUMP) || (newkeys & KEY_SPRINT)) {
+            SetPlayerSpecialAction(playerid, SPECIAL_ACTION_CARRY);
+            SendClientMessage(playerid, 0xFF6347FF, "[MECANICA] Voce esta carregando uma peca pesada e nao pode correr ou pular!");
+        }
+    }
+    return 1;
+}
+
+HOOK__ OnPlayerClickPlayerTextDraw(playerid, PlayerText:playertextid) {
+    if(!PlayerMecanica[playerid][mecModoAtivo]) return 0;
+
+    if(playertextid == PlayerMecanica[playerid][mecTD][2]) {
+        FecharPainelMecanica(playerid);
+        return 1;
+    }
+
+    for(new i = 0; i < MAX_PECAS_CARRO; i++) {
+        if(playertextid == PlayerMecanica[playerid][mecTD][i + 3]) {
+            ProcessarInteracaoPeca(playerid, e_TipoPeca:i);
+            return 1;
+        }
+    }
+    return 0;
+}
+#pragma warning enable 218
+
+// =========================================================================
+// COMANDOS (COMPATÍVEL COM ZCMD / PAWN.CMD)
+// =========================================================================
+CMD:mecanica(playerid, params[]) {
+    #pragma unused params
+    if(IsPlayerInAnyVehicle(playerid))
+        return SendClientMessage(playerid, 0xFF6347FF, "[ERRO] Saia do veiculo para mexer nas pecas.");
+
+    if(PlayerMecanica[playerid][mecModoAtivo]) {
+        FecharPainelMecanica(playerid);
+        return 1;
+    }
+
+    new vehid = ObterVeiculoProximo(playerid, 4.0);
+    if(vehid == INVALID_VEHICLE_ID)
+        return SendClientMessage(playerid, 0xFF6347FF, "[ERRO] Nenhum veiculo encontrado por perto.");
+
+    AbrirPainelMecanica(playerid, vehid);
+    return 1;
+}
+
+CMD:desmontar(playerid, params[]) {
+    return cmd_mecanica(playerid, params);
+}
+
+CMD:soltarpeca(playerid, params[]) {
+    #pragma unused params
+    new e_TipoPeca:pecaAtual = PlayerMecanica[playerid][mecPecaNaMao];
+
+    if(pecaAtual == PECA_NENHUMA) {
+        return SendClientMessage(playerid, 0xFF6347FF, "[MECANICA] Voce nao esta segurando nenhuma peca no momento.");
+    }
+
+    new msg[96];
+    format(msg, sizeof(msg), "[MECANICA] Voce descartou no chao: %s.", NomePecas[_:pecaAtual]);
+    SendClientMessage(playerid, 0xFFA500FF, msg);
+
+    RemoverPecaDaMao(playerid);
+    return 1;
+}
+
+CMD:largarpeca(playerid, params[]) {
+    return cmd_soltarpeca(playerid, params);
+}
+
