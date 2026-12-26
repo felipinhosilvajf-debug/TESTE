@@ -135,14 +135,16 @@ stock CriarCelularGlobal()
         new Float:x = 544.0 + (coluna * 34.0);
         new Float:y = 153.0 + (linha * 23.5);
 
-        // Circulo colorido do app.
-        CelularAppBG[i] = TextDrawCreate(x, y - 3.0, "●");
-        TextDrawLetterSize(CelularAppBG[i], 0.0, 1.45);
-        TextDrawAlignment(CelularAppBG[i], 2);
+        // Sprite circular nativo do GTA/SAMP, colorido por aplicativo.
+        CelularAppBG[i] = TextDrawCreate(x, y - 2.0, "LD_BEAT:chit");
+        TextDrawBackgroundColor(CelularAppBG[i], 0x00000000);
+        TextDrawFont(CelularAppBG[i], 4);
         TextDrawColor(CelularAppBG[i], CelularCorApp[i]);
-        TextDrawFont(CelularAppBG[i], 1);
+        TextDrawSetOutline(CelularAppBG[i], 0);
         TextDrawSetProportional(CelularAppBG[i], 1);
         TextDrawSetShadow(CelularAppBG[i], 0);
+        TextDrawTextSize(CelularAppBG[i], 18.0, 18.0);
+        TextDrawSetSelectable(CelularAppBG[i], 0);
 
         // Abreviacao centralizada: somente o icone recebe clique.
         CelularApp[i] = TextDrawCreate(x, y, CelularIconeApp[i]);
