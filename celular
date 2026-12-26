@@ -136,7 +136,7 @@ stock CriarCelularGlobal()
         new Float:y = 153.0 + (linha * 23.5);
 
         // Sprite circular nativo do GTA/SAMP, colorido por aplicativo.
-        CelularAppBG[i] = TextDrawCreate(x, y - 2.0, "LD_BEAT:chit");
+        CelularAppBG[i] = TextDrawCreate(x - 9.0, y - 7.0, "LD_BEAT:chit");
         TextDrawBackgroundColor(CelularAppBG[i], 0x00000000);
         TextDrawFont(CelularAppBG[i], 4);
         TextDrawColor(CelularAppBG[i], CelularCorApp[i]);
