@@ -341,7 +341,6 @@ static stock IniciarServicoPeca(playerid, e_TipoPeca:peca, bool:instalando) {
     PlayerTextDrawShow(playerid, PlayerMecanica[playerid][mecTD][14]);
     PlayerTextDrawShow(playerid, PlayerMecanica[playerid][mecTD][15]);
 
-    TogglePlayerControllable(playerid, 0);
     ApplyAnimation(playerid, "CAR", "Fixn_Car_Loop", 4.1, 1, 0, 0, 0, 0);
     PlayerMecanica[playerid][mecServicoTimer] = SetTimerEx("_AtualizarServicoPeca", 1000, true, "i", playerid);
     SendClientMessage(playerid, 0x29D6C7FF, "[MECANICA] Servico iniciado. Fique na posicao ate concluir.");
@@ -410,7 +409,6 @@ public _AtualizarServicoPeca(playerid) {
         PlayerMecanica[playerid][mecServicoTimer] = 0;
         PlayerMecanica[playerid][mecServicoAtivo] = false;
         VeiculoPecaEmServico[vehid][_ : peca] = false;
-        TogglePlayerControllable(playerid, 1);
         ClearAnimations(playerid);
 
         if(PlayerMecanica[playerid][mecServicoInstalando]) {
@@ -447,7 +445,6 @@ public _CancelarServicoPeca(playerid, const motivo[]) {
     if(IsValidVehicle(vehid) && peca != PECA_NENHUMA) VeiculoPecaEmServico[vehid][_ : peca] = false;
     PlayerMecanica[playerid][mecServicoAtivo] = false;
     PlayerMecanica[playerid][mecServicoProgresso] = 0;
-    TogglePlayerControllable(playerid, 1);
     ClearAnimations(playerid);
     for(new i = 13; i < 16; i++) PlayerTextDrawHide(playerid, PlayerMecanica[playerid][mecTD][i]);
     SendClientMessage(playerid, 0xFF6347FF, motivo);
