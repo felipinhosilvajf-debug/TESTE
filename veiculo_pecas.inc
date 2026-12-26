@@ -319,12 +319,12 @@ stock FecharPainelMecanica(playerid) {
 static stock IniciarServicoPeca(playerid, e_TipoPeca:peca, bool:instalando) {
     new vehid = PlayerMecanica[playerid][mecVeiculoAlvo];
     if(!IsValidVehicle(vehid)) return 0;
-    if(VeiculoPecaEmServico[vehid][_ : peca]) {
+    if(VeiculoPecaEmServico[vehid][_: peca]) {
         SendClientMessage(playerid, 0xFF6347FF, "[MECANICA] Alguem ja esta trabalhando nessa peca.");
         return 0;
     }
 
-    VeiculoPecaEmServico[vehid][_ : peca] = true;
+    VeiculoPecaEmServico[vehid][_: peca] = true;
     PlayerMecanica[playerid][mecServicoAtivo] = true;
     PlayerMecanica[playerid][mecServicoInstalando] = instalando;
     PlayerMecanica[playerid][mecServicoProgresso] = 0;
@@ -367,7 +367,7 @@ static stock ProcessarInteracaoPeca(playerid, e_TipoPeca:peca) {
 
     if(PlayerMecanica[playerid][mecPecaNaMao] != peca) {
         new msg[110];
-        format(msg, sizeof(msg), "[MECANICA] Voce precisa estar segurando um(a) %s para instalar aqui.", NomePecas[_ : peca]);
+        format(msg, sizeof(msg), "[MECANICA] Voce precisa estar segurando um(a) %s para instalar aqui.", NomePecas[_: peca]);
         SendClientMessage(playerid, 0xFF6347FF, msg);
         return 0;
     }
@@ -408,7 +408,7 @@ public _AtualizarServicoPeca(playerid) {
         KillTimer(PlayerMecanica[playerid][mecServicoTimer]);
         PlayerMecanica[playerid][mecServicoTimer] = 0;
         PlayerMecanica[playerid][mecServicoAtivo] = false;
-        VeiculoPecaEmServico[vehid][_ : peca] = false;
+        VeiculoPecaEmServico[vehid][_: peca] = false;
         ClearAnimations(playerid);
 
         if(PlayerMecanica[playerid][mecServicoInstalando]) {
@@ -442,7 +442,7 @@ public _CancelarServicoPeca(playerid, const motivo[]) {
     }
     new vehid = PlayerMecanica[playerid][mecVeiculoAlvo];
     new e_TipoPeca:peca = PlayerMecanica[playerid][mecPecaServico];
-    if(IsValidVehicle(vehid) && peca != PECA_NENHUMA) VeiculoPecaEmServico[vehid][_ : peca] = false;
+    if(IsValidVehicle(vehid) && peca != PECA_NENHUMA) VeiculoPecaEmServico[vehid][_: peca] = false;
     PlayerMecanica[playerid][mecServicoAtivo] = false;
     PlayerMecanica[playerid][mecServicoProgresso] = 0;
     ClearAnimations(playerid);
