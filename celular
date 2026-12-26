@@ -12,6 +12,7 @@
 
 new Text:CelularBG[6];
 new Text:CelularApp[18];
+new Text:CelularAppBG[18];
 new Text:CelularLabel[18];
 new Text:CelularLock[4];
 new bool:CelularTelaBloqueio[MAX_PLAYERS];
@@ -134,28 +135,34 @@ stock CriarCelularGlobal()
         new Float:x = 544.0 + (coluna * 34.0);
         new Float:y = 153.0 + (linha * 23.5);
 
+        // Circulo colorido do app.
+        CelularAppBG[i] = TextDrawCreate(x, y - 3.0, "●");
+        TextDrawLetterSize(CelularAppBG[i], 0.0, 1.45);
+        TextDrawAlignment(CelularAppBG[i], 2);
+        TextDrawColor(CelularAppBG[i], CelularCorApp[i]);
+        TextDrawFont(CelularAppBG[i], 1);
+        TextDrawSetProportional(CelularAppBG[i], 1);
+        TextDrawSetShadow(CelularAppBG[i], 0);
+
+        // Abreviacao centralizada: somente o icone recebe clique.
         CelularApp[i] = TextDrawCreate(x, y, CelularIconeApp[i]);
-        TextDrawLetterSize(CelularApp[i], 0.19, 0.95);
-        TextDrawTextSize(CelularApp[i], 28.0, 20.5);
+        TextDrawLetterSize(CelularApp[i], 0.16, 0.78);
+        TextDrawTextSize(CelularApp[i], 20.0, 17.5);
         TextDrawAlignment(CelularApp[i], 2);
         TextDrawColor(CelularApp[i], 0xFFFFFFFF);
-        TextDrawUseBox(CelularApp[i], 1);
-        TextDrawBoxColor(CelularApp[i], CelularCorApp[i]);
-        TextDrawSetOutline(CelularApp[i], 0);
         TextDrawFont(CelularApp[i], 2);
         TextDrawSetProportional(CelularApp[i], 1);
         TextDrawSetShadow(CelularApp[i], 0);
         TextDrawSetSelectable(CelularApp[i], 1);
 
-        CelularLabel[i] = TextDrawCreate(x, y + 11.5, CelularNomeApp[i]);
-        TextDrawLetterSize(CelularLabel[i], 0.075, 0.42);
+        CelularLabel[i] = TextDrawCreate(x, y + 10.5, CelularNomeApp[i]);
+        TextDrawLetterSize(CelularLabel[i], 0.068, 0.36);
         TextDrawAlignment(CelularLabel[i], 2);
         TextDrawColor(CelularLabel[i], 0xEAF4FFFF);
         TextDrawFont(CelularLabel[i], 1);
         TextDrawSetProportional(CelularLabel[i], 1);
         TextDrawSetShadow(CelularLabel[i], 0);
-        TextDrawTextSize(CelularLabel[i], 31.0, 8.0);
-        TextDrawSetSelectable(CelularLabel[i], 1);
+        TextDrawSetSelectable(CelularLabel[i], 0);
     }
 
     // ==================== TELA DE BLOQUEIO ====================
@@ -480,7 +487,7 @@ stock CriarCelularGlobal()
 	WhatsCelularAberto[playerid] = false;
 	for(new i = 0; i < 2; i++) TextDrawShowForPlayer(playerid, CelularBG[i]);
     for(new i = 2; i < 6; i++) TextDrawHideForPlayer(playerid, CelularBG[i]);
-    for(new i = 0; i < 18; i++) { TextDrawHideForPlayer(playerid, CelularApp[i]); TextDrawHideForPlayer(playerid, CelularLabel[i]); }
+    for(new i = 0; i < 18; i++) { TextDrawHideForPlayer(playerid, CelularApp[i]); TextDrawHideForPlayer(playerid, CelularAppBG[i]); TextDrawHideForPlayer(playerid, CelularLabel[i]); }
     for(new i = 0; i < 4; i++) TextDrawShowForPlayer(playerid, CelularLock[i]);
     CelularTelaBloqueio[playerid] = true;
     CelularAberto[playerid] = true;
@@ -490,7 +497,7 @@ stock CriarCelularGlobal()
 	// ==================== CONTROLE WHATSAPP ====================
 	stock AbrirAppWhatsAppCelular(playerid)
 	{
-	for(new i = 0; i < 18; i++) { TextDrawHideForPlayer(playerid, CelularApp[i]); TextDrawHideForPlayer(playerid, CelularLabel[i]); }
+	for(new i = 0; i < 18; i++) { TextDrawHideForPlayer(playerid, CelularApp[i]); TextDrawHideForPlayer(playerid, CelularAppBG[i]); TextDrawHideForPlayer(playerid, CelularLabel[i]); }
 	for(new i = 2; i < 6; i++) TextDrawHideForPlayer(playerid, CelularBG[i]);
 	AtualizarTelaFeedWhatsApp(playerid);
 	for(new i = 0; i < 7; i++) TextDrawShowForPlayer(playerid, WhatsAppBG[i]);
@@ -505,7 +512,7 @@ stock CriarCelularGlobal()
 	PlayerTextDrawHide(playerid, WhatsUltimaMsgTD[playerid]);
 	WhatsCelularAberto[playerid] = false;
 	for(new i = 2; i < 6; i++) TextDrawShowForPlayer(playerid, CelularBG[i]);
-	for(new i = 0; i < 18; i++) { TextDrawShowForPlayer(playerid, CelularApp[i]); TextDrawShowForPlayer(playerid, CelularLabel[i]); }
+	for(new i = 0; i < 18; i++) { TextDrawShowForPlayer(playerid, CelularAppBG[i]); TextDrawShowForPlayer(playerid, CelularApp[i]); TextDrawShowForPlayer(playerid, CelularLabel[i]); }
 	return 1;
 	}
 	stock AdicionarMensagemChatWhats(playerid, outroId, const outroNome[], bool:fuiEuQueEnviei, const mensagem[])
@@ -601,7 +608,7 @@ stock CriarCelularGlobal()
 	// ==================== CONTROLE NUBANK & CNH ====================
 	stock AbrirAppNubankCelular(playerid, saldo)
 	{
-	for(new i = 0; i < 18; i++) { TextDrawHideForPlayer(playerid, CelularApp[i]); TextDrawHideForPlayer(playerid, CelularLabel[i]); }
+	for(new i = 0; i < 18; i++) { TextDrawHideForPlayer(playerid, CelularApp[i]); TextDrawHideForPlayer(playerid, CelularAppBG[i]); TextDrawHideForPlayer(playerid, CelularLabel[i]); }
 	for(new i = 2; i < 6; i++) TextDrawHideForPlayer(playerid, CelularBG[i]);
 	new str[32];
 	format(str, sizeof(str), "R$ %d", saldo);
@@ -618,12 +625,12 @@ stock CriarCelularGlobal()
 	PlayerTextDrawHide(playerid, NubankSaldoTD[playerid]);
 	NubankCelularAberto[playerid] = false;
 	for(new i = 2; i < 6; i++) TextDrawShowForPlayer(playerid, CelularBG[i]);
-	for(new i = 0; i < 18; i++) { TextDrawShowForPlayer(playerid, CelularApp[i]); TextDrawShowForPlayer(playerid, CelularLabel[i]); }
+	for(new i = 0; i < 18; i++) { TextDrawShowForPlayer(playerid, CelularAppBG[i]); TextDrawShowForPlayer(playerid, CelularApp[i]); TextDrawShowForPlayer(playerid, CelularLabel[i]); }
 	return 1;
 	}
 	stock AbrirAppCNHCelular(playerid, car, moto, cam, fly, boat, gun, vCar, vMoto, vCam, vFly, vBoat)
 	{
-	for(new i = 0; i < 18; i++) { TextDrawHideForPlayer(playerid, CelularApp[i]); TextDrawHideForPlayer(playerid, CelularLabel[i]); }
+	for(new i = 0; i < 18; i++) { TextDrawHideForPlayer(playerid, CelularApp[i]); TextDrawHideForPlayer(playerid, CelularAppBG[i]); TextDrawHideForPlayer(playerid, CelularLabel[i]); }
 	for(new i = 2; i < 6; i++) TextDrawHideForPlayer(playerid, CelularBG[i]);
 	new str[256];
 	format(str, sizeof(str),
@@ -648,7 +655,7 @@ stock CriarCelularGlobal()
 	PlayerTextDrawHide(playerid, CnhDadosTD[playerid]);
 	CnhCelularAberto[playerid] = false;
 	for(new i = 2; i < 6; i++) TextDrawShowForPlayer(playerid, CelularBG[i]);
-	for(new i = 0; i < 18; i++) { TextDrawShowForPlayer(playerid, CelularApp[i]); TextDrawShowForPlayer(playerid, CelularLabel[i]); }
+	for(new i = 0; i < 18; i++) { TextDrawShowForPlayer(playerid, CelularAppBG[i]); TextDrawShowForPlayer(playerid, CelularApp[i]); TextDrawShowForPlayer(playerid, CelularLabel[i]); }
 	return 1;
 	}
 	stock EsconderCelularVB(playerid)
@@ -661,7 +668,7 @@ stock CriarCelularGlobal()
 	CancelSelectTextDraw(playerid);
 	for(new i = 0; i < 6; i++) TextDrawHideForPlayer(playerid, CelularBG[i]);
     for(new i = 0; i < 4; i++) TextDrawHideForPlayer(playerid, CelularLock[i]);
-	for(new i = 0; i < 18; i++) { TextDrawHideForPlayer(playerid, CelularApp[i]); TextDrawHideForPlayer(playerid, CelularLabel[i]); }
+	for(new i = 0; i < 18; i++) { TextDrawHideForPlayer(playerid, CelularApp[i]); TextDrawHideForPlayer(playerid, CelularAppBG[i]); TextDrawHideForPlayer(playerid, CelularLabel[i]); }
 	for(new i = 0; i < 7; i++) TextDrawHideForPlayer(playerid, NubankAppBG[i]);
 	PlayerTextDrawHide(playerid, NubankSaldoTD[playerid]);
 	for(new i = 0; i < 6; i++) TextDrawHideForPlayer(playerid, CnhAppBG[i]);
@@ -740,7 +747,7 @@ stock CriarCelularGlobal()
 	if(CelularCriadoGlobal)
 	{
 	for(new i = 0; i < 6; i++) TextDrawDestroy(CelularBG[i]);
-	for(new i = 0; i < 18; i++) { TextDrawDestroy(CelularApp[i]); TextDrawDestroy(CelularLabel[i]); }
+	for(new i = 0; i < 18; i++) { TextDrawDestroy(CelularApp[i]); TextDrawDestroy(CelularAppBG[i]); TextDrawDestroy(CelularLabel[i]); }
 	for(new i = 0; i < 4; i++) TextDrawDestroy(CelularLock[i]);
 	for(new i = 0; i < 7; i++) TextDrawDestroy(NubankAppBG[i]);
 	for(new i = 0; i < 6; i++) TextDrawDestroy(CnhAppBG[i]);
@@ -791,7 +798,7 @@ stock CriarCelularGlobal()
         {
             for(new l = 0; l < 4; l++) TextDrawHideForPlayer(playerid, CelularLock[l]);
             for(new b = 2; b < 6; b++) TextDrawShowForPlayer(playerid, CelularBG[b]);
-            for(new a = 0; a < 18; a++) { TextDrawShowForPlayer(playerid, CelularApp[a]); TextDrawShowForPlayer(playerid, CelularLabel[a]); }
+            for(new a = 0; a < 18; a++) { TextDrawShowForPlayer(playerid, CelularAppBG[a]); TextDrawShowForPlayer(playerid, CelularApp[a]); TextDrawShowForPlayer(playerid, CelularLabel[a]); }
             CelularTelaBloqueio[playerid] = false;
             SelectTextDraw(playerid, 0x25D366FF);
         }
