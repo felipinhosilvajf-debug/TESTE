@@ -680,6 +680,9 @@ CMD:soltarpeca(playerid, params[]) {
 
 CMD:pegarpeca(playerid, params[]) {
     #pragma unused params
+    if(PlayerMecanica[playerid][mecPecaNaMao] != PECA_NENHUMA)
+        return SendClientMessage(playerid, 0xFF6347FF, "[MECANICA] Suas maos ja estao ocupadas. Solte ou instale a peca atual antes de pegar outra.");
+
     new slotPerto = -1;
     new Float:menorDistancia = 999999.0;
 
