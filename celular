@@ -80,7 +80,7 @@ stock CriarCelularGlobal()
     TextDrawLetterSize(CelularBG[idx], 0.0, 25.5);
     TextDrawTextSize(CelularBG[idx], 639.5, 0.0);
     TextDrawUseBox(CelularBG[idx], 1);
-    TextDrawBoxColor(CelularBG[idx], 0x22252BFF);
+    TextDrawBoxColor(CelularBG[idx], 0x0A1220FF);
     TextDrawFont(CelularBG[idx], 1);
     idx++;
 
@@ -88,7 +88,7 @@ stock CriarCelularGlobal()
     TextDrawLetterSize(CelularBG[idx], 0.0, 24.5);
     TextDrawTextSize(CelularBG[idx], 635.5, 0.0);
     TextDrawUseBox(CelularBG[idx], 1);
-    TextDrawBoxColor(CelularBG[idx], 0x101A2BFF);
+    TextDrawBoxColor(CelularBG[idx], 0x111F33FF);
     TextDrawFont(CelularBG[idx], 1);
     idx++;
 
@@ -136,11 +136,12 @@ stock CriarCelularGlobal()
 
         CelularApp[i] = TextDrawCreate(x, y, CelularIconeApp[i]);
         TextDrawLetterSize(CelularApp[i], 0.19, 0.95);
-        TextDrawTextSize(CelularApp[i], 22.0, 19.0);
+        TextDrawTextSize(CelularApp[i], 28.0, 20.5);
         TextDrawAlignment(CelularApp[i], 2);
         TextDrawColor(CelularApp[i], 0xFFFFFFFF);
         TextDrawUseBox(CelularApp[i], 1);
         TextDrawBoxColor(CelularApp[i], CelularCorApp[i]);
+        TextDrawSetOutline(CelularApp[i], 0);
         TextDrawFont(CelularApp[i], 2);
         TextDrawSetProportional(CelularApp[i], 1);
         TextDrawSetShadow(CelularApp[i], 0);
@@ -153,6 +154,8 @@ stock CriarCelularGlobal()
         TextDrawFont(CelularLabel[i], 1);
         TextDrawSetProportional(CelularLabel[i], 1);
         TextDrawSetShadow(CelularLabel[i], 0);
+        TextDrawTextSize(CelularLabel[i], 31.0, 8.0);
+        TextDrawSetSelectable(CelularLabel[i], 1);
     }
 
     // ==================== TELA DE BLOQUEIO ====================
@@ -239,7 +242,7 @@ stock CriarCelularGlobal()
 
     NubankAppBG[idx] = TextDrawCreate(578.0, 228.0, "TRANSFERIR");
     TextDrawLetterSize(NubankAppBG[idx], 0.18, 0.95);
-    TextDrawTextSize(NubankAppBG[idx], 18.0, 96.0);
+    TextDrawTextSize(NubankAppBG[idx], 22.0, 104.0);
     TextDrawAlignment(NubankAppBG[idx], 2);
     TextDrawColor(NubankAppBG[idx], 0xFFFFFFFF);
     TextDrawUseBox(NubankAppBG[idx], 1);
@@ -314,7 +317,7 @@ stock CriarCelularGlobal()
 
     CnhAppBG[idx] = TextDrawCreate(578.0, 268.0, "FECHAR APP");
     TextDrawLetterSize(CnhAppBG[idx], 0.16, 0.85);
-    TextDrawTextSize(CnhAppBG[idx], 18.0, 96.0);
+    TextDrawTextSize(CnhAppBG[idx], 22.0, 104.0);
     TextDrawAlignment(CnhAppBG[idx], 2);
     TextDrawColor(CnhAppBG[idx], 0xFFFFFFFF);
     TextDrawUseBox(CnhAppBG[idx], 1);
@@ -360,7 +363,7 @@ stock CriarCelularGlobal()
 	// Botoes bem na base do celular! (idx 4 = NOVA MENSAGEM)
 	WhatsAppBG[idx] = TextDrawCreate(578.0, 258.0, "NOVA MENSAGEM");
 	TextDrawLetterSize(WhatsAppBG[idx], 0.135, 0.72);
-	TextDrawTextSize(WhatsAppBG[idx], 13.0, 98.0);
+	TextDrawTextSize(WhatsAppBG[idx], 16.0, 104.0);
 	TextDrawAlignment(WhatsAppBG[idx], 2);
 	TextDrawColor(WhatsAppBG[idx], 0xFFFFFFFF);
 	TextDrawUseBox(WhatsAppBG[idx], 1);
@@ -373,7 +376,7 @@ stock CriarCelularGlobal()
 	// (idx 5 = CONVERSAS)
 	WhatsAppBG[idx] = TextDrawCreate(578.0, 274.0, "CONVERSAS");
 	TextDrawLetterSize(WhatsAppBG[idx], 0.135, 0.72);
-	TextDrawTextSize(WhatsAppBG[idx], 13.0, 98.0);
+	TextDrawTextSize(WhatsAppBG[idx], 16.0, 104.0);
 	TextDrawAlignment(WhatsAppBG[idx], 2);
 	TextDrawColor(WhatsAppBG[idx], 0xFFFFFFFF);
 	TextDrawUseBox(WhatsAppBG[idx], 1);
@@ -386,7 +389,7 @@ stock CriarCelularGlobal()
 	// (idx 6 = FECHAR APP)
 	WhatsAppBG[idx] = TextDrawCreate(578.0, 290.0, "FECHAR APP");
 	TextDrawLetterSize(WhatsAppBG[idx], 0.135, 0.72);
-	TextDrawTextSize(WhatsAppBG[idx], 13.0, 98.0);
+	TextDrawTextSize(WhatsAppBG[idx], 16.0, 104.0);
 	TextDrawAlignment(WhatsAppBG[idx], 2);
 	TextDrawColor(WhatsAppBG[idx], 0xFFFFFFFF);
 	TextDrawUseBox(WhatsAppBG[idx], 1);
@@ -844,7 +847,7 @@ stock CriarCelularGlobal()
 	}
 	for(new i = 0; i < 18; i++)
 	{
-	if(clickedid == CelularApp[i]) return AcionarAppCelular(playerid, i);
+	if(clickedid == CelularApp[i] || clickedid == CelularLabel[i]) return AcionarAppCelular(playerid, i);
 	}
 	return 0;
 	}
