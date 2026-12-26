@@ -62,6 +62,7 @@ static VeiculoOrigemPecaNoChao[MAX_PLAYERS];
 
 stock ObterModeloObjetoPeca(e_TipoPeca:peca) {
     switch (peca) {
+        case PECA_NENHUMA: return 0;
         case PECA_CAPO: return OBJ_PECA_CAPO;
         case PECA_PORTA_MALAS: return OBJ_PECA_PORTAMALAS;
         case PECA_PORTA_FE, PECA_PORTA_FD, PECA_PORTA_TE, PECA_PORTA_TD: return OBJ_PECA_PORTA;
@@ -546,6 +547,14 @@ HOOK__ OnPlayerEditObject(playerid, objectid, response, Float:x, Float:y, Float:
     if(objectid != ObjetoPecaNoChao[playerid]) return 0;
 
     if(response == EDIT_RESPONSE_FINAL) {
+        // Reposiciona a etiqueta acima da peca na posicao final do editor.
+        if(LabelPecaNoChao[playerid] != Text3D:INVALID_3DTEXT_ID) {
+            Delete3DTextLabel(LabelPecaNoChao[playerid]);
+            LabelPecaNoChao[playerid] = Text3D:INVALID_3DTEXT_ID;
+        }
+        new textoLabel[32];
+        format(textoLabel, sizeof(textoLabel), "%s", NomePecas[_:TipoPecaNoChao[playerid]]);
+        LabelPecaNoChao[playerid] = Create3DTextLabel(textoLabel, 0xFFFFFFFF, x, y, z + 0.15, DISTANCIA_LABEL_PECA, GetPlayerVirtualWorld(playerid), 0);
         SendClientMessage(playerid, 0x33AA33FF, "[MECANICA] Posicao e rotacao da peca salvas no mundo.");
     } else if(response == EDIT_RESPONSE_CANCEL) {
         SendClientMessage(playerid, 0xFFA500FF, "[MECANICA] Edicao cancelada. A peca continua no local anterior.");
@@ -649,8 +658,7 @@ CMD:soltarpeca(playerid, params[]) {
 
     new textoLabel[32];
     format(textoLabel, sizeof(textoLabel), "%s", NomePecas[_:pecaAtual]);
-    LabelPecaNoChao[playerid] = Create3DTextLabel(textoLabel, 0xFFFFFFFF, x, y, z + 0.35, DISTANCIA_LABEL_PECA, GetPlayerVirtualWorld(playerid), 0);
-    Attach3DTextLabelToObject(LabelPecaNoChao[playerid], objeto, 0.0, 0.0, 0.35);
+    LabelPecaNoChao[playerid] = Create3DTextLabel(textoLabel, 0xFFFFFFFF, x, y, z + 0.15, DISTANCIA_LABEL_PECA, GetPlayerVirtualWorld(playerid), 0);
 
     TimerPecaNoChao[playerid] = SetTimerEx("_ExpirarPecaNoChao", TEMPO_EXPIRAR_PECA, false, "ii", playerid, objeto);
     RemoverPecaDaMao(playerid);
