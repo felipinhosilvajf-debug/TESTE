@@ -482,6 +482,10 @@ HOOK__ OnPlayerKeyStateChange(playerid, newkeys, oldkeys) {
         return 1;
     }
     if((newkeys & KEY_YES) && !(oldkeys & KEY_YES)) {
+        if(PlayerMecanica[playerid][mecServicoAtivo]) {
+            _CancelarServicoPeca(playerid, "Servico cancelado pelo jogador.");
+            return 1;
+        }
         if(!IsPlayerInAnyVehicle(playerid)) {
             if(PlayerMecanica[playerid][mecModoAtivo]) {
                 FecharPainelMecanica(playerid);
