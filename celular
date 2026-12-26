@@ -255,7 +255,7 @@ stock CriarCelularGlobal()
 
     NubankAppBG[idx] = TextDrawCreate(578.0, 256.0, "FECHAR APP");
     TextDrawLetterSize(NubankAppBG[idx], 0.16, 0.85);
-    TextDrawTextSize(NubankAppBG[idx], 18.0, 96.0);
+    TextDrawTextSize(NubankAppBG[idx], 22.0, 104.0);
     TextDrawAlignment(NubankAppBG[idx], 2);
     TextDrawColor(NubankAppBG[idx], 0xFFFFFFFF);
     TextDrawUseBox(NubankAppBG[idx], 1);
