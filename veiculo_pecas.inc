@@ -50,6 +50,21 @@ enum e_DadosMecanica {
 static PlayerMecanica[MAX_PLAYERS][e_DadosMecanica];
 static bool:VeiculoPecaEmServico[MAX_VEHICLES][MAX_PECAS_CARRO];
 
+// Uma peça solta por jogador. O objeto é global: todos podem vê-lo.
+static ObjetoPecaNoChao[MAX_PLAYERS];
+static e_TipoPeca:TipoPecaNoChao[MAX_PLAYERS];
+static VeiculoOrigemPecaNoChao[MAX_PLAYERS];
+
+stock ObterModeloObjetoPeca(e_TipoPeca:peca) {
+    switch (peca) {
+        case PECA_CAPO: return OBJ_PECA_CAPO;
+        case PECA_PORTA_MALAS: return OBJ_PECA_PORTAMALAS;
+        case PECA_PORTA_FE, PECA_PORTA_FD, PECA_PORTA_TE, PECA_PORTA_TD: return OBJ_PECA_PORTA;
+        case PECA_RODA_FE, PECA_RODA_FD, PECA_RODA_TE, PECA_RODA_TD: return OBJ_PECA_RODA;
+    }
+    return 0;
+}
+
 forward _AtualizarServicoPeca(playerid);
 forward _CancelarServicoPeca(playerid, const motivo[]);
 
@@ -204,6 +219,9 @@ static stock ResetarVariaveisMecanica(playerid) {
     PlayerMecanica[playerid][mecServicoProgresso] = 0;
     PlayerMecanica[playerid][mecServicoTimer] = 0;
     PlayerMecanica[playerid][mecPecaServico] = PECA_NENHUMA;
+    ObjetoPecaNoChao[playerid] = INVALID_OBJECT_ID;
+    TipoPecaNoChao[playerid] = PECA_NENHUMA;
+    VeiculoOrigemPecaNoChao[playerid] = INVALID_VEHICLE_ID;
 }
 
 static stock ObterVeiculoProximo(playerid, Float:raio) {
@@ -465,6 +483,10 @@ HOOK__ OnPlayerConnect(playerid) {
 }
 
 HOOK__ OnPlayerDisconnect(playerid, reason) {
+    if(ObjetoPecaNoChao[playerid] != INVALID_OBJECT_ID) {
+        DestroyObject(ObjetoPecaNoChao[playerid]);
+        ObjetoPecaNoChao[playerid] = INVALID_OBJECT_ID;
+    }
     if(PlayerMecanica[playerid][mecServicoAtivo]) _CancelarServicoPeca(playerid, "Servico interrompido.");
     if(PlayerMecanica[playerid][mecPecaNaMao] != PECA_NENHUMA) {
         RemoverPecaDaMao(playerid);
@@ -500,6 +522,18 @@ HOOK__ OnPlayerKeyStateChange(playerid, newkeys, oldkeys) {
             SetPlayerSpecialAction(playerid, SPECIAL_ACTION_CARRY);
             SendClientMessage(playerid, 0xFF6347FF, "[MECANICA] Voce esta carregando uma peca pesada e nao pode correr ou pular!");
         }
+    }
+    return 1;
+}
+
+HOOK__ OnPlayerEditObject(playerid, objectid, response, Float:x, Float:y, Float:z, Float:rx, Float:ry, Float:rz) {
+    #pragma unused x, y, z, rx, ry, rz
+    if(objectid != ObjetoPecaNoChao[playerid]) return 0;
+
+    if(response == EDIT_RESPONSE_FINAL) {
+        SendClientMessage(playerid, 0x33AA33FF, "[MECANICA] Posicao e rotacao da peca salvas no mundo.");
+    } else if(response == EDIT_RESPONSE_CANCEL) {
+        SendClientMessage(playerid, 0xFFA500FF, "[MECANICA] Edicao cancelada. A peca continua no local anterior.");
     }
     return 1;
 }
@@ -551,15 +585,57 @@ CMD:soltarpeca(playerid, params[]) {
     #pragma unused params
     new e_TipoPeca:pecaAtual = PlayerMecanica[playerid][mecPecaNaMao];
 
-    if(pecaAtual == PECA_NENHUMA) {
-        return SendClientMessage(playerid, 0xFF6347FF, "[MECANICA] Voce nao esta segurando nenhuma peca no momento.");
-    }
+    if(pecaAtual == PECA_NENHUMA)
+        return SendClientMessage(playerid, 0xFF6347FF, "[MECANICA] Voce nao esta segurando nenhuma peca.");
 
-    new msg[96];
-    format(msg, sizeof(msg), "[MECANICA] Voce descartou no chao: %s.", NomePecas[_:pecaAtual]);
-    SendClientMessage(playerid, 0xFFA500FF, msg);
+    if(ObjetoPecaNoChao[playerid] != INVALID_OBJECT_ID)
+        return SendClientMessage(playerid, 0xFF6347FF, "[MECANICA] Voce ja tem uma peca no chao. Pegue-a antes de soltar outra.");
 
+    new modelo = ObterModeloObjetoPeca(pecaAtual);
+    if(modelo <= 0)
+        return SendClientMessage(playerid, 0xFF6347FF, "[MECANICA] Modelo visual indisponivel para esta peca.");
+
+    new Float:x, Float:y, Float:z, Float:angulo;
+    GetPlayerPos(playerid, x, y, z);
+    GetPlayerFacingAngle(playerid, angulo);
+    x += 1.0 * floatsin(-angulo, degrees);
+    y += 1.0 * floatcos(-angulo, degrees);
+
+    new objeto = CreateObject(modelo, x, y, z - 0.65, 0.0, 0.0, angulo, 100.0);
+    if(objeto == INVALID_OBJECT_ID)
+        return SendClientMessage(playerid, 0xFF6347FF, "[MECANICA] Nao foi possivel criar a peca no mundo.");
+
+    ObjetoPecaNoChao[playerid] = objeto;
+    TipoPecaNoChao[playerid] = pecaAtual;
+    VeiculoOrigemPecaNoChao[playerid] = PlayerMecanica[playerid][mecOrigemVeiculo];
     RemoverPecaDaMao(playerid);
+
+    EditObject(playerid, objeto);
+    SendClientMessage(playerid, 0x29D6C7FF, "[MECANICA] Peca colocada no mundo. Use o editor para posicionar na bancada, parede ou suporte.");
+    SendClientMessage(playerid, 0xFFFFFFFF, "[MECANICA] Finalize a edicao e use /pegarpeca para recolher.");
+    return 1;
+}
+
+CMD:pegarpeca(playerid, params[]) {
+    #pragma unused params
+    new objeto = ObjetoPecaNoChao[playerid];
+    if(objeto == INVALID_OBJECT_ID)
+        return SendClientMessage(playerid, 0xFF6347FF, "[MECANICA] Voce nao tem nenhuma peca sua no chao.");
+
+    new Float:x, Float:y, Float:z;
+    GetObjectPos(objeto, x, y, z);
+    if(!IsPlayerInRangeOfPoint(playerid, 2.5, x, y, z))
+        return SendClientMessage(playerid, 0xFF6347FF, "[MECANICA] Chegue mais perto da peca para pega-la.");
+
+    new e_TipoPeca:peca = TipoPecaNoChao[playerid];
+    new veiculo = VeiculoOrigemPecaNoChao[playerid];
+    DestroyObject(objeto);
+    ObjetoPecaNoChao[playerid] = INVALID_OBJECT_ID;
+    TipoPecaNoChao[playerid] = PECA_NENHUMA;
+    VeiculoOrigemPecaNoChao[playerid] = INVALID_VEHICLE_ID;
+
+    DarPecaNaMao(playerid, veiculo, peca);
+    SendClientMessage(playerid, 0x33AA33FF, "[MECANICA] Peca recolhida. Voce pode instala-la ou posiciona-la novamente.");
     return 1;
 }
 
