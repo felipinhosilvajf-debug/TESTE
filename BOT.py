@@ -4,6 +4,8 @@ from discord import ui
 import io
 import datetime
 from collections import defaultdict, deque
+import sqlite3
+from discord.ext import commands, tasks
 
 # --- CONFIGURAÇÕES ---
 TOKEN = ""
@@ -18,6 +20,11 @@ ID_CANAL_LOGS = 1575972983778844782        # Canal onde vão os transcripts
 ID_CANAL_AVALIACOES = 1575989298316972174  # Canal onde vão as avaliações de 1 a 5
 ID_CANAL_AUDITORIA = 1579939347732373665  # Central de auditoria administrativa
 ID_CANAL_PUNICOES = 1576788740381348021  # Registro de punições automáticas
+
+CAMINHO_DB_SYNC = r"C:\inetpub\wwwroot\public\scriptfiles\Discords\discord_sync.db"  # Ajuste o caminho da VPS
+ID_CANAL_VINCULOS = 1587213963719086150  # Canal de avisos de verificação
+ID_CARGO_VERIFICADO = 1587215273025339542  # (Opcional) Coloque o ID do cargo de verificado ou deixe 0
+
 
 # Limites da moderação automática
 TEMPO_TIMEOUT_PUNICAO = datetime.timedelta(hours=1)
@@ -226,6 +233,11 @@ class PainelView(ui.View):
 async def on_ready():
     bot.add_view(PainelView())
     bot.add_view(FecharTicketView())
+	bot.add_view(PainelVincularView())
+    
+    # Inicia a sincronização automática de nicks com o servidor
+    if not checar_troca_nicks.is_running():
+        checar_troca_nicks.start()
     
     atividade = discord.Game(name="Virtual Boost • RolePlay")
     await bot.change_presence(status=discord.Status.online, activity=atividade)
@@ -237,7 +249,6 @@ async def on_ready():
         print(f"Falha ao sincronizar comandos slash: {erro}")
     
     print(f"VBoost conectado como {bot.user}!")
-
 @bot.event
 async def on_member_join(member):
     cargo = member.guild.get_role(ID_CARGO_INICIAL)
@@ -772,6 +783,182 @@ async def limpar(
         await interaction.followup.send("❌ Não tenho permissão de **Gerenciar Mensagens** neste canal.", ephemeral=True)
     except discord.HTTPException as e:
         await interaction.followup.send(f"❌ Erro ao limpar o chat: `{e}`", ephemeral=True)
+
+# --- SINCRONIZAÇÃO DE CONTAS SA-MP (SQLITE) ---
+CAMINHO_DB_SYNC = "/home/samp/server/scriptfiles/Discords/discord_sync.db" # <-- Ajuste para o caminho real da sua VPS
+ID_CANAL_VERIFICADOS = 1587213963719086150
+ID_CARGO_VERIFICADO = 1549997645181886508 # Usando seu ID_CARGO_INICIAL (ou troque pelo ID de um cargo específico)
+
+def conectar_db_sync():
+    conn = sqlite3.connect(CAMINHO_DB_SYNC, timeout=10)
+    conn.row_factory = sqlite3.Row
+    return conn
+
+async def processar_vinculo(guild: discord.Guild, membro: discord.Member, codigo: str) -> tuple[bool, str]:
+    codigo = codigo.strip().upper()
+    try:
+        conn = conectar_db_sync()
+        cursor = conn.cursor()
+        cursor.execute("SELECT nick, discord_id FROM vinculos WHERE codigo = ?", (codigo,))
+        registro = cursor.fetchone()
+
+        if not registro:
+            conn.close()
+            return False, "❌ Código inválido ou expirado. Digite `/vincular` no servidor para gerar um novo."
+
+        if registro["discord_id"]:
+            conn.close()
+            return False, "⚠️ Este código já foi utilizado."
+
+        nick_jogo = registro["nick"]
+        discord_id = str(membro.id)
+
+        cursor.execute(
+            "UPDATE vinculos SET discord_id = ?, codigo = '' WHERE nick = ?",
+            (discord_id, nick_jogo)
+        )
+        conn.commit()
+        conn.close()
+    except Exception as e:
+        return False, f"❌ Erro ao acessar o banco de sincronização: `{e}`"
+
+    # Altera o apelido para o nick do jogo
+    aviso_nick = ""
+    try:
+        await membro.edit(nick=nick_jogo)
+    except discord.Forbidden:
+        aviso_nick = "\n⚠️ *(Não consegui alterar seu apelido pois seu cargo é maior ou igual ao meu)*"
+
+    # Entrega o cargo
+    cargo = guild.get_role(ID_CARGO_VERIFICADO)
+    if cargo and cargo not in membro.roles:
+        try:
+            await membro.add_roles(cargo)
+        except discord.Forbidden:
+            pass
+
+    # Emite a mensagem no canal 1587213963719086150
+    canal_log = guild.get_channel(ID_CANAL_VERIFICADOS) or bot.get_channel(ID_CANAL_VERIFICADOS)
+    if canal_log:
+        embed = discord. Embed(
+            title="✅ Conta Sincronizada — Virtual Boost",
+            description=(
+                f"**Membro:** {membro.mention} (`{membro.name}`)\n"
+                f"**Personagem no Jogo:** `{nick_jogo}`"
+            ),
+            color=discord.Color.from_rgb(0, 255, 255),
+            timestamp=discord.utils.utcnow()
+        )
+        embed.set_thumbnail(url=membro.display_avatar.url)
+        embed.set_footer(text="Virtual Boost • Sincronização SA-MP")
+        try:
+            await canal_log.send(embed=embed)
+        except (discord.Forbidden, discord.HTTPException):
+            pass
+
+    return True, f"✅ Conta sincronizada com sucesso ao personagem **{nick_jogo}**!{aviso_nick}"
+
+# Comando Slash: /vincular
+@bot.tree.command(name="vincular", description="Sincroniza sua conta do Discord com seu personagem no SA-MP.")
+@discord.app_commands.describe(codigo="Código gerado no jogo com /vincular (Ex: VB-1234)")
+async def slash_vincular(interaction: discord.Interaction, codigo: str):
+    if interaction.guild is None:
+        return await interaction.response.send_message("Use este comando dentro do servidor Discord.", ephemeral=True)
+
+    await interaction.response.defer(ephemeral=True)
+    membro = interaction.guild.get_member(interaction.user.id) or interaction.user
+    _, resposta = await processar_vinculo(interaction.guild, membro, codigo)
+    await interaction.followup.send(resposta, ephemeral=True)
+
+# Comando com prefixo: !vincular
+@bot.command(name="vincular")
+async def cmd_vincular(ctx, codigo: str = None):
+    if not codigo:
+        return await ctx.send("❌ Use: `!vincular VB-0000` (pegue o código digitando `/vincular` no jogo).")
+    _, resposta = await processar_vinculo(ctx.guild, ctx.author, codigo)
+    await ctx.send(resposta)
+
+# Tarefa automática: atualiza apelido se o jogador trocar de nick no jogo
+@tasks.loop(seconds=15)
+async def checar_troca_nicks():
+    try:
+        conn = conectar_db_sync()
+        cursor = conn.cursor()
+        cursor.execute("SELECT nick, discord_id FROM vinculos WHERE atualizar_nick = 1 AND discord_id != ''")
+        pendentes = cursor.fetchall()
+
+        if pendentes:
+            for linha in pendentes:
+                for guild in bot.guilds:
+                    membro = guild.get_member(int(linha["discord_id"]))
+                    if membro:
+                        try:
+                            await membro.edit(nick=linha["nick"])
+                        except discord.Forbidden:
+                            pass
+                cursor.execute(
+                    "UPDATE vinculos SET atualizar_nick = 0 WHERE discord_id = ?",
+                    (linha["discord_id"],)
+                )
+            conn.commit()
+        conn.close()
+    except Exception:
+        pass
+
+# --- MODAL (JANELA POP-UP) PARA DIGITAR O CÓDIGO ---
+class VincularModal(ui.Modal, title="Vincular Conta — Virtual Boost"):
+    codigo = ui.TextInput(
+        label="Código gerado na cidade",
+        placeholder="Ex: VB-1234 (digite /vincular dentro do jogo)",
+        style=discord.TextStyle.short,
+        required=True,
+        min_length=4,
+        max_length=15
+    )
+
+    async def on_submit(self, interaction: discord.Interaction):
+        if interaction.guild is None:
+            return await interaction.response.send_message("Use este botão dentro do servidor.", ephemeral=True)
+
+        await interaction.response.defer(ephemeral=True)
+        membro = interaction.guild.get_member(interaction.user.id) or interaction.user
+        _, resposta = await processar_vinculo(interaction.guild, membro, self.codigo.value)
+        await interaction.followup.send(resposta, ephemeral=True)
+
+# --- BOTÃO PERSISTENTE DO PAINEL DE VINCULAÇÃO ---
+class PainelVincularView(ui.View):
+    def __init__(self):
+        super().__init__(timeout=None)
+
+    @ui.button(
+        label="Vincular Conta",
+        style=discord.ButtonStyle.primary,
+        emoji="🔗",
+        custom_id="btn_vincular_conta_vb"
+    )
+    async def abrir_modal_vincular(self, interaction: discord.Interaction, button: ui.Button):
+        await interaction.response.send_modal(VincularModal())
+
+# --- COMANDO PARA POSTAR O PAINEL NO CANAL (!painelvincular) ---
+@bot.command(name="painelvincular")
+@commands.has_permissions(administrator=True)
+async def painelvincular(ctx):
+    await ctx.message.delete()
+    embed = discord.Embed(
+        title="🔗 Sincronização de Conta — Virtual Boost",
+        description=(
+            "Vincule seu personagem da cidade ao nosso Discord para sincronizar seu nome automaticamente e liberar novidades!\n\n"
+            "**Como funciona:**\n"
+            "1️⃣ Entre no servidor **Virtual Boost** e digite **`/vincular`**.\n"
+            "2️⃣ Copie o código gerado (ex: `VB-4829`).\n"
+            "3️⃣ Clique no botão **Vincular Conta** abaixo e cole o código."
+        ),
+        color=discord.Color.from_rgb(0, 255, 255)
+    )
+    if ctx.guild.icon:
+        embed.set_thumbnail(url=ctx.guild.icon.url)
+    embed.set_footer(text="Virtual Boost • Sistema de Sincronização")
+    await ctx.send(embed=embed, view=PainelVincularView())
 
 
 bot.run(TOKEN)
