@@ -711,7 +711,7 @@ CMD:pegarpeca(playerid, params[]) {
     }
     if(LabelPecaNoChao[playerid][slotPerto] != Text3D:INVALID_3DTEXT_ID)
         Delete3DTextLabel(LabelPecaNoChao[playerid][slotPerto]);
-    DestroyObject(ObjetoPecaNoChao[playerid][slotPerto]);
+    DestroyPlayerObject(playerid, ObjetoPecaNoChao[playerid][slotPerto]);
 
     ObjetoPecaNoChao[playerid][slotPerto] = INVALID_OBJECT_ID;
     LabelPecaNoChao[playerid][slotPerto] = Text3D:INVALID_3DTEXT_ID;
