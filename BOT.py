@@ -36,6 +36,68 @@ LIMITE_MENCOES_MASSIVAS = 5
 _historico_mensagens = defaultdict(deque)
 _usuarios_punidos_automaticamente = set()
 
+# --- PROTEÇÃO ANTI-NUKE (CONTRA ABUSO DE STAFF) ---
+IDS_WHITELIST_ANTINUKE = {
+    # Coloque aqui o SEU ID do Discord e o ID de outros bots confiáveis separados por vírgula
+    # Exemplo: 123456789012345678,
+}
+
+LIMITE_ACOES_STAFF = 3       # Quantidade máxima de ações punitivas permitidas
+JANELA_ANTINUKE_SEG = 60     # Intervalo de tempo em segundos (3 ações em 60s = bloqueio)
+
+_historico_acoes_staff = defaultdict(deque)
+_staff_bloqueados = set()
+
+async def verificar_abuso_staff(guild: discord.Guild, responsavel: discord.User | discord.Member | None, acao_descricao: str):
+    if not responsavel or responsavel.bot:
+        return
+    if responsavel.id == guild.owner_id or responsavel.id in IDS_WHITELIST_ANTINUKE:
+        return
+
+    agora = discord.utils.utcnow().timestamp()
+    chave = (guild.id, responsavel.id)
+    historico = _historico_acoes_staff[chave]
+
+    # Limpa ações antigas fora da janela de tempo
+    while historico and agora - historico[0] > JANELA_ANTINUKE_SEG:
+        historico.popleft()
+
+    historico.append(agora)
+
+    if len(historico) >= LIMITE_ACOES_STAFF and chave not in _staff_bloqueados:
+        _staff_bloqueados.add(chave)
+        membro_staff = guild.get_member(responsavel.id)
+
+        if membro_staff:
+            # Filtra todos os cargos que o bot consegue remover (abaixo do cargo mais alto do bot)
+            cargos_para_remover = [
+                cargo for cargo in membro_staff.roles
+                if cargo != guild.default_role and cargo < guild.me.top_role and not cargo.managed
+            ]
+            try:
+                await membro_staff.remove_roles(
+                    *cargos_para_remover,
+                    reason=f"Anti-Nuke Virtual Boost: Abuso detectado ({acao_descricao})"
+                )
+                status_punicao = "✅ **Todos os cargos foram removidos automaticamente!**"
+            except discord.Forbidden:
+                status_punicao = "❌ **FALHA:** O cargo deste staff é maior ou igual ao meu!"
+            except discord.HTTPException as erro:
+                status_punicao = f"❌ **Erro ao remover cargos:** `{erro}`"
+
+            await enviar_auditoria(
+                guild,
+                "🚨 ALERTA DE SEGURANÇA — ANTI-NUKE ATIVADO",
+                (
+                    f"**Staff Infrator:** {membro_staff.mention} (`{membro_staff.id}`)\n"
+                    f"**Motivo:** Realizou **{len(historico)} ações** em menos de {JANELA_ANTINUKE_SEG}s.\n"
+                    f"**Última ação:** {acao_descricao}\n\n"
+                    f"{status_punicao}"
+                ),
+                discord.Color.dark_red()
+            )
+
+
 intents = discord.Intents.default()
 intents.members = True
 intents.message_content = True
@@ -441,6 +503,10 @@ async def on_member_update(before, after):
             await enviar_auditoria(guild, "🔇 Membro colocado de castigo",
                 f"**Administrador:** {nome_responsavel(entry)}\n**Membro:** {after.mention}\n"
                 f"**Castigo até:** {discord.utils.format_dt(castigo_depois, style='F')}", discord.Color.red())
+            
+            # --- VERIFICAÇÃO ANTI-NUKE ---
+            if entry:
+                await verificar_abuso_staff(guild, entry.user, f"Colocou {after.name} de castigo")
         else:
             await enviar_auditoria(guild, "🔊 Castigo removido",
                 f"**Administrador:** {nome_responsavel(entry)}\n**Membro:** {after.mention}", discord.Color.green())
@@ -452,6 +518,9 @@ async def on_member_remove(member):
         await enviar_auditoria(member.guild, "👢 Membro expulso",
             f"**Administrador:** {nome_responsavel(entry)}\n**Membro:** {member} (ID: {member.id})",
             discord.Color.red())
+        
+        # --- VERIFICAÇÃO ANTI-NUKE ---
+        await verificar_abuso_staff(member.guild, entry.user, f"Expulsou {member.name}")
         return
     ban = await buscar_responsavel(member.guild, discord.AuditLogAction.ban, member.id)
     if ban:
@@ -465,6 +534,11 @@ async def on_member_ban(guild, user):
     entry = await buscar_responsavel(guild, discord.AuditLogAction.ban, user.id)
     await enviar_auditoria(guild, "🔨 Membro banido",
         f"**Administrador:** {nome_responsavel(entry)}\n**Membro:** {user} (ID: {user.id})", discord.Color.red())
+    
+    # --- VERIFICAÇÃO ANTI-NUKE ---
+    if entry:
+        await verificar_abuso_staff(guild, entry.user, f"Baniu {user.name}")
+
     canal = bot.get_channel(ID_CANAL_BOAS_VINDAS)
     if canal:
         await canal.send(f"**{user.name}** foi banido da cidade. **STAFF:** {entry.user.display_name if entry and entry.user else 'Desconhecido'}.")
