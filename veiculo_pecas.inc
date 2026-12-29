@@ -497,7 +497,7 @@ HOOK__ OnPlayerDisconnect(playerid, reason) {
         if(LabelPecaNoChao[playerid][slot] != Text3D:INVALID_3DTEXT_ID)
             Delete3DTextLabel(LabelPecaNoChao[playerid][slot]);
         if(ObjetoPecaNoChao[playerid][slot] != INVALID_OBJECT_ID)
-            DestroyPlayerObject(playerid, ObjetoPecaNoChao[playerid][slot]);
+            DestroyObject(ObjetoPecaNoChao[playerid][slot]);
         TimerPecaNoChao[playerid][slot] = 0;
         LabelPecaNoChao[playerid][slot] = Text3D:INVALID_3DTEXT_ID;
         ObjetoPecaNoChao[playerid][slot] = INVALID_OBJECT_ID;
@@ -541,7 +541,7 @@ HOOK__ OnPlayerKeyStateChange(playerid, newkeys, oldkeys) {
     return 1;
 }
 
-HOOK__ OnPlayerEditPlayerObject(playerid, objectid, response, Float:x, Float:y, Float:z, Float:rx, Float:ry, Float:rz) {
+HOOK__ OnPlayerEditObject(playerid, objectid, response, Float:x, Float:y, Float:z, Float:rx, Float:ry, Float:rz) {
     new slotEncontrado = -1;
     for(new slot = 0; slot < MAX_PECAS_NO_CHAO; slot++) {
         if(ObjetoPecaNoChao[playerid][slot] == objectid) {
@@ -616,7 +616,7 @@ public _ExpirarPecaNoChao(playerid, slot, objectid) {
     if(LabelPecaNoChao[playerid][slot] != Text3D:INVALID_3DTEXT_ID)
         Delete3DTextLabel(LabelPecaNoChao[playerid][slot]);
     if(ObjetoPecaNoChao[playerid][slot] != INVALID_OBJECT_ID)
-        DestroyPlayerObject(playerid, ObjetoPecaNoChao[playerid][slot]);
+        DestroyObject(ObjetoPecaNoChao[playerid][slot]);
 
     LabelPecaNoChao[playerid][slot] = Text3D:INVALID_3DTEXT_ID;
     ObjetoPecaNoChao[playerid][slot] = INVALID_OBJECT_ID;
@@ -654,7 +654,7 @@ CMD:soltarpeca(playerid, params[]) {
     x += 1.0 * floatsin(-angulo, degrees);
     y += 1.0 * floatcos(-angulo, degrees);
 
-    new objeto = CreatePlayerObject(playerid, modelo, x, y, z - 0.65, 0.0, 0.0, angulo, 100.0);
+    new objeto = CreateObject(modelo, x, y, z - 0.65, 0.0, 0.0, angulo, 100.0);
     if(objeto == INVALID_OBJECT_ID)
         return SendClientMessage(playerid, 0xFF6347FF, "[MECANICA] Nao foi possivel criar a peca no mundo.");
 
@@ -669,7 +669,7 @@ CMD:soltarpeca(playerid, params[]) {
     TimerPecaNoChao[playerid][slotLivre] = SetTimerEx("_ExpirarPecaNoChao", TEMPO_EXPIRAR_PECA, false, "iii", playerid, slotLivre, objeto);
     RemoverPecaDaMao(playerid);
 
-    EditPlayerObject(playerid, objeto);
+    EditObject(playerid, objeto);
     SendClientMessage(playerid, 0x29D6C7FF, "[MECANICA] Peca colocada no mundo. Use o editor para posicionar na bancada, parede ou suporte.");
     SendClientMessage(playerid, 0xFFFFFFFF, "[MECANICA] Voce pode manter ate 4 pecas no chao. Use /pegarpeca para recolher.");
     return 1;
@@ -686,7 +686,7 @@ CMD:pegarpeca(playerid, params[]) {
     for(new slot = 0; slot < MAX_PECAS_NO_CHAO; slot++) {
         if(ObjetoPecaNoChao[playerid][slot] == INVALID_OBJECT_ID) continue;
         new Float:x, Float:y, Float:z;
-        GetPlayerObjectPos(playerid, ObjetoPecaNoChao[playerid][slot], x, y, z);
+        GetObjectPos(ObjetoPecaNoChao[playerid][slot], x, y, z);
         new Float:distancia;
         if(IsPlayerInRangeOfPoint(playerid, 2.5, x, y, z)) {
             // Entre as pecas ao alcance, escolhe a mais proxima.
@@ -711,7 +711,7 @@ CMD:pegarpeca(playerid, params[]) {
     }
     if(LabelPecaNoChao[playerid][slotPerto] != Text3D:INVALID_3DTEXT_ID)
         Delete3DTextLabel(LabelPecaNoChao[playerid][slotPerto]);
-    DestroyPlayerObject(playerid, ObjetoPecaNoChao[playerid][slotPerto]);
+    DestroyObject(ObjetoPecaNoChao[playerid][slotPerto]);
 
     ObjetoPecaNoChao[playerid][slotPerto] = INVALID_OBJECT_ID;
     LabelPecaNoChao[playerid][slotPerto] = Text3D:INVALID_3DTEXT_ID;
