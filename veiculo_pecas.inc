@@ -12,9 +12,10 @@
 
 // IDs 100% VERIFICADOS DE PEÇAS DE CARRO DO GTA SA
 // Modelos grandes de tuning escolhidos como aproximação visual (não são peças OEM).
-#define OBJ_PECA_PORTA          1103
-#define OBJ_PECA_CAPO           1103
-#define OBJ_PECA_PORTAMALAS     1130
+#define OBJ_PECA_CAIXA          1224    // Caixa usada para todas as pecas, exceto rodas
+#define OBJ_PECA_PORTA          OBJ_PECA_CAIXA
+#define OBJ_PECA_CAPO           OBJ_PECA_CAIXA
+#define OBJ_PECA_PORTAMALAS     OBJ_PECA_CAIXA
 #define OBJ_PECA_RODA           1073    // Roda Shadow (wheel_sr6)
 
 #define TEMPO_EXPIRAR_PECA      300000  // 5 minutos sem recolhimento
@@ -181,15 +182,9 @@ stock DarPecaNaMao(playerid, vehid, e_TipoPeca:peca) {
     SetPlayerSpecialAction(playerid, SPECIAL_ACTION_CARRY);
 
     switch(peca) {
-        case PECA_CAPO: {
-            SetPlayerAttachedObject(playerid, ATTACH_SLOT_PECA, OBJ_PECA_CAPO, 1, 0.05, 0.42, 0.0, 0.0, 90.0, 0.0, 0.85, 0.85, 0.85);
-        }
-        case PECA_PORTA_MALAS: {
-            SetPlayerAttachedObject(playerid, ATTACH_SLOT_PECA, OBJ_PECA_PORTAMALAS, 1, 0.05, 0.42, 0.0, 0.0, 90.0, 0.0, 0.70, 0.70, 0.70);
-        }
-        case PECA_PORTA_FE, PECA_PORTA_FD, PECA_PORTA_TE, PECA_PORTA_TD: {
-            // Para-choque/lataria segurado horizontalmente com as duas mãos
-            SetPlayerAttachedObject(playerid, ATTACH_SLOT_PECA, OBJ_PECA_PORTA, 1, 0.05, 0.40, 0.0, 0.0, 90.0, 0.0, 0.65, 0.65, 0.65);
+        case PECA_CAPO, PECA_PORTA_MALAS, PECA_PORTA_FE, PECA_PORTA_FD, PECA_PORTA_TE, PECA_PORTA_TD: {
+            // Caixa carregada nas maos; rodas permanecem com o objeto e posicao originais.
+            SetPlayerAttachedObject(playerid, ATTACH_SLOT_PECA, OBJ_PECA_CAIXA, 1, 0.05, 0.38, 0.0, 0.0, 0.0, 0.0, 0.45, 0.45, 0.45);
         }
         case PECA_RODA_FE, PECA_RODA_FD, PECA_RODA_TE, PECA_RODA_TD: {
             SetPlayerAttachedObject(playerid, ATTACH_SLOT_PECA, OBJ_PECA_RODA, 1, 0.05, 0.38, 0.0, 0.0, 90.0, 0.0, 0.72, 0.72, 0.72);
