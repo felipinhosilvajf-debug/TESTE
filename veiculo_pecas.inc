@@ -10,9 +10,11 @@
 #define ATTACH_SLOT_PECA        9       // Slot de anexo (0 a 9) para evitar conflito com armas/acessórios
 #define MAX_PECAS_NO_CHAO       4       // Limite de peças soltas por jogador
 
-// Modelo de caixa usado visualmente para transportar peças grandes.
-// A identificação real da peça continua sendo controlada pelo enum e pelo sistema.
-#define OBJ_PECA_CAIXA          1224    // Caixa de madeira
+// IDs 100% VERIFICADOS DE PEÇAS DE CARRO DO GTA SA
+// Modelos grandes de tuning escolhidos como aproximação visual (não são peças OEM).
+#define OBJ_PECA_PORTA          1103
+#define OBJ_PECA_CAPO           1103
+#define OBJ_PECA_PORTAMALAS     1130
 #define OBJ_PECA_RODA           1073    // Roda Shadow (wheel_sr6)
 
 #define TEMPO_EXPIRAR_PECA      300000  // 5 minutos sem recolhimento
@@ -63,11 +65,10 @@ static VeiculoOrigemPecaNoChao[MAX_PLAYERS][MAX_PECAS_NO_CHAO];
 stock ObterModeloObjetoPeca(e_TipoPeca:peca) {
     switch (peca) {
         case PECA_NENHUMA: return 0;
-        case PECA_CAPO, PECA_PORTA_MALAS,
-             PECA_PORTA_FE, PECA_PORTA_FD, PECA_PORTA_TE, PECA_PORTA_TD:
-            return OBJ_PECA_CAIXA;
-        case PECA_RODA_FE, PECA_RODA_FD, PECA_RODA_TE, PECA_RODA_TD:
-            return OBJ_PECA_RODA;
+        case PECA_CAPO: return OBJ_PECA_CAPO;
+        case PECA_PORTA_MALAS: return OBJ_PECA_PORTAMALAS;
+        case PECA_PORTA_FE, PECA_PORTA_FD, PECA_PORTA_TE, PECA_PORTA_TD: return OBJ_PECA_PORTA;
+        case PECA_RODA_FE, PECA_RODA_FD, PECA_RODA_TE, PECA_RODA_TD: return OBJ_PECA_RODA;
     }
     return 0;
 }
@@ -180,15 +181,17 @@ stock DarPecaNaMao(playerid, vehid, e_TipoPeca:peca) {
     SetPlayerSpecialAction(playerid, SPECIAL_ACTION_CARRY);
 
     switch(peca) {
-        case PECA_CAPO, PECA_PORTA_MALAS,
-             PECA_PORTA_FE, PECA_PORTA_FD, PECA_PORTA_TE, PECA_PORTA_TD: {
-            // Peças grandes são representadas por uma caixa carregada à frente do corpo.
-            // Isso evita modelos de lataria desalinhados ou atravessando as mãos.
-            SetPlayerAttachedObject(playerid, ATTACH_SLOT_PECA, OBJ_PECA_CAIXA, 1,
-                0.05, 0.38, 0.0, 0.0, 0.0, 0.0, 0.45, 0.45, 0.45);
+        case PECA_CAPO: {
+            SetPlayerAttachedObject(playerid, ATTACH_SLOT_PECA, OBJ_PECA_CAPO, 1, 0.05, 0.42, 0.0, 0.0, 90.0, 0.0, 0.85, 0.85, 0.85);
+        }
+        case PECA_PORTA_MALAS: {
+            SetPlayerAttachedObject(playerid, ATTACH_SLOT_PECA, OBJ_PECA_PORTAMALAS, 1, 0.05, 0.42, 0.0, 0.0, 90.0, 0.0, 0.70, 0.70, 0.70);
+        }
+        case PECA_PORTA_FE, PECA_PORTA_FD, PECA_PORTA_TE, PECA_PORTA_TD: {
+            // Para-choque/lataria segurado horizontalmente com as duas mãos
+            SetPlayerAttachedObject(playerid, ATTACH_SLOT_PECA, OBJ_PECA_PORTA, 1, 0.05, 0.40, 0.0, 0.0, 90.0, 0.0, 0.65, 0.65, 0.65);
         }
         case PECA_RODA_FE, PECA_RODA_FD, PECA_RODA_TE, PECA_RODA_TD: {
-            // Mantém exatamente o modelo e o posicionamento atual da roda.
             SetPlayerAttachedObject(playerid, ATTACH_SLOT_PECA, OBJ_PECA_RODA, 1, 0.05, 0.38, 0.0, 0.0, 90.0, 0.0, 0.72, 0.72, 0.72);
         }
         default: return 0;
