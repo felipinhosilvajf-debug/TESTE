@@ -21,7 +21,7 @@ ID_CANAL_AVALIACOES = 1575989298316972174  # Canal onde vão as avaliações de 
 ID_CANAL_AUDITORIA = 1579939347732373665  # Central de auditoria administrativa
 ID_CANAL_PUNICOES = 1576788740381348021  # Registro de punições automáticas
 
-CAMINHO_DB_SYNC = r"C:\inetpub\wwwroot\public\scriptfiles\Discords\discord_sync.db"  # Ajuste o caminho da VPS
+CAMINHO_DB_SYNC = r"C:\inetpub\wwwroot\public\scriptfiles\Discords\discord_sync.db"  # Local
 ID_CANAL_VINCULOS = 1587213963719086150  # Canal de avisos de verificação
 ID_CARGO_VERIFICADO = 1587215273025339542  # (Opcional) Coloque o ID do cargo de verificado ou deixe 0
 
@@ -75,23 +75,23 @@ class AvaliacaoView(ui.View):
             embed.set_footer(text="Virtual Boost • Sistema de Avaliações")
             await canal_aval.send(embed=embed)
 
-    @ui.button(label="1", style=discord.ButtonStyle.secondary, emoji="⭐")
+    @ui.button(label="1", style=discord.ButtonStyle.secondary, emoji="\U0001f517")
     async def nota_1(self, interaction: discord.Interaction, button: ui.Button):
         await self.registrar_nota(interaction, 1)
 
-    @ui.button(label="2", style=discord.ButtonStyle.secondary, emoji="⭐")
+    @ui.button(label="2", style=discord.ButtonStyle.secondary, emoji="\U0001f517")
     async def nota_2(self, interaction: discord.Interaction, button: ui.Button):
         await self.registrar_nota(interaction, 2)
 
-    @ui.button(label="3", style=discord.ButtonStyle.secondary, emoji="⭐")
+    @ui.button(label="3", style=discord.ButtonStyle.secondary, emoji="\U0001f517")
     async def nota_3(self, interaction: discord.Interaction, button: ui.Button):
         await self.registrar_nota(interaction, 3)
 
-    @ui.button(label="4", style=discord.ButtonStyle.secondary, emoji="⭐")
+    @ui.button(label="4", style=discord.ButtonStyle.secondary, emoji="\U0001f517")
     async def nota_4(self, interaction: discord.Interaction, button: ui.Button):
         await self.registrar_nota(interaction, 4)
 
-    @ui.button(label="5", style=discord.ButtonStyle.secondary, emoji="⭐")
+    @ui.button(label="5", style=discord.ButtonStyle.secondary, emoji="\U0001f517")
     async def nota_5(self, interaction: discord.Interaction, button: ui.Button):
         await self.registrar_nota(interaction, 5)
 
@@ -167,7 +167,7 @@ class FecharTicketView(ui.View):
     def __init__(self):
         super().__init__(timeout=None)
 
-    @ui.button(label="Fechar e Salvar Transcript", style=discord.ButtonStyle.red, emoji="🔒", custom_id="fechar_ticket_btn")
+    @ui.button(label="Fechar e Salvar Transcript", style=discord.ButtonStyle.red, emoji="\U0001f517", custom_id="fechar_ticket_btn")
     async def fechar_ticket(self, interaction: discord.Interaction, button: ui.Button):
         # Abre a janela pop-up (Modal) para digitar o motivo
         await interaction.response.send_modal(MotivoFecharModal())
@@ -177,9 +177,9 @@ class FecharTicketView(ui.View):
 class SelectSuporte(ui.Select):
     def __init__(self):
         options = [
-            discord.SelectOption(label="Suporte", description="Dúvidas gerais e ajuda técnica", emoji="🛠️"),
-            discord.SelectOption(label="Denúncia", description="Reportar usuários ou problemas graves", emoji="🚨"),
-            discord.SelectOption(label="Financeiro", description="Assuntos sobre pagamentos, VIPs ou boosts", emoji="💰")
+            discord.SelectOption(label="Suporte", description="Dúvidas gerais e ajuda técnica", emoji="\U0001f517"),
+            discord.SelectOption(label="Denúncia", description="Reportar usuários ou problemas graves", emoji="\U0001f517"),
+            discord.SelectOption(label="Financeiro", description="Assuntos sobre pagamentos, VIPs ou boosts", emoji="\U0001f517")
         ]
         super().__init__(placeholder="Escolha uma opção de atendimento...", min_values=1, max_values=1, options=options, custom_id="select_suporte_vboost")
 
@@ -233,7 +233,7 @@ class PainelView(ui.View):
 async def on_ready():
     bot.add_view(PainelView())
     bot.add_view(FecharTicketView())
-	bot.add_view(PainelVincularView())
+    bot.add_view(PainelVincularView())
     
     # Inicia a sincronização automática de nicks com o servidor
     if not checar_troca_nicks.is_running():
@@ -785,13 +785,22 @@ async def limpar(
         await interaction.followup.send(f"❌ Erro ao limpar o chat: `{e}`", ephemeral=True)
 
 # --- SINCRONIZAÇÃO DE CONTAS SA-MP (SQLITE) ---
-CAMINHO_DB_SYNC = "/home/samp/server/scriptfiles/Discords/discord_sync.db" # <-- Ajuste para o caminho real da sua VPS
-ID_CANAL_VERIFICADOS = 1587213963719086150
-ID_CARGO_VERIFICADO = 1549997645181886508 # Usando seu ID_CARGO_INICIAL (ou troque pelo ID de um cargo específico)
+CAMINHO_DB_SYNC = r"C:\inetpub\wwwroot\public\scriptfiles\Discords\discord_sync.db" # <-- Ajuste para o caminho real da sua VPS
+ID_CANAL_VERIFICADOS = 1587252856979853462
+ID_CARGO_VERIFICADO = 1587215273025339542 # Usando seu ID_CARGO_INICIAL (ou troque pelo ID de um cargo específico)
 
 def conectar_db_sync():
     conn = sqlite3.connect(CAMINHO_DB_SYNC, timeout=10)
     conn.row_factory = sqlite3.Row
+    conn.execute("""
+        CREATE TABLE IF NOT EXISTS vinculos (
+            nick TEXT PRIMARY KEY,
+            codigo TEXT,
+            discord_id TEXT DEFAULT '',
+            atualizar_nick INTEGER DEFAULT 0
+        )
+    """)
+    conn.commit()
     return conn
 
 async def processar_vinculo(guild: discord.Guild, membro: discord.Member, codigo: str) -> tuple[bool, str]:
@@ -933,7 +942,7 @@ class PainelVincularView(ui.View):
     @ui.button(
         label="Vincular Conta",
         style=discord.ButtonStyle.primary,
-        emoji="🔗",
+        emoji="\U0001f517",
         custom_id="btn_vincular_conta_vb"
     )
     async def abrir_modal_vincular(self, interaction: discord.Interaction, button: ui.Button):
@@ -945,7 +954,7 @@ class PainelVincularView(ui.View):
 async def painelvincular(ctx):
     await ctx.message.delete()
     embed = discord.Embed(
-        title="🔗 Sincronização de Conta — Virtual Boost",
+        title="\U0001f517 Sincronização de Conta — Virtual Boost",
         description=(
             "Vincule seu personagem da cidade ao nosso Discord para sincronizar seu nome automaticamente e liberar novidades!\n\n"
             "**Como funciona:**\n"
