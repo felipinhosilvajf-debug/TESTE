@@ -38,7 +38,8 @@ static
     Text:gTd247PagProx = Text:INVALID_TEXT_DRAW,
     Text:gTd247Comprar = Text:INVALID_TEXT_DRAW,
     PlayerText:td247Info[MAX_PLAYERS],
-    PlayerText:td247ModoPag[MAX_PLAYERS],
+    Text:gTd247BtnDin = Text:INVALID_TEXT_DRAW,
+    Text:gTd247BtnDeb = Text:INVALID_TEXT_DRAW,
     PlayerText:td247Box[MAX_PLAYERS][L247_ITENS_POR_PAGINA],
     PlayerText:td247Mod[MAX_PLAYERS][L247_ITENS_POR_PAGINA],
     PlayerText:td247Txt[MAX_PLAYERS][L247_ITENS_POR_PAGINA],
@@ -106,6 +107,29 @@ stock Loja247_Init()
     TextDrawBoxColor(gTd247Comprar, 0x28A745FF);
     TextDrawTextSize(gTd247Comprar, 13.0, 74.0);
     TextDrawSetSelectable(gTd247Comprar, 1);
+	
+	gTd247BtnDin = TextDrawCreate(382.0, 302.0, "DINHEIRO");
+    TextDrawAlignment(gTd247BtnDin, 2);
+    TextDrawFont(gTd247BtnDin, 2);
+    TextDrawLetterSize(gTd247BtnDin, 0.20, 1.0);
+    TextDrawColor(gTd247BtnDin, -1);
+    TextDrawSetShadow(gTd247BtnDin, 0);
+    TextDrawUseBox(gTd247BtnDin, 1);
+    TextDrawBoxColor(gTd247BtnDin, 0x6F42C1FF);
+    TextDrawTextSize(gTd247BtnDin, 13.0, 76.0);
+    TextDrawSetSelectable(gTd247BtnDin, 1);
+
+    gTd247BtnDeb = TextDrawCreate(382.0, 302.0, "DEBITO");
+    TextDrawAlignment(gTd247BtnDeb, 2);
+    TextDrawFont(gTd247BtnDeb, 2);
+    TextDrawLetterSize(gTd247BtnDeb, 0.20, 1.0);
+    TextDrawColor(gTd247BtnDeb, -1);
+    TextDrawSetShadow(gTd247BtnDeb, 0);
+    TextDrawUseBox(gTd247BtnDeb, 1);
+    TextDrawBoxColor(gTd247BtnDeb, 0x6F42C1FF);
+    TextDrawTextSize(gTd247BtnDeb, 13.0, 76.0);
+    TextDrawSetSelectable(gTd247BtnDeb, 1);
+
 
     return 1;
 }
@@ -127,6 +151,7 @@ stock AbrirLoja247TD(playerid)
     TextDrawShowForPlayer(playerid, gTd247PagAnt);
     TextDrawShowForPlayer(playerid, gTd247PagProx);
     TextDrawShowForPlayer(playerid, gTd247Comprar);
+    TextDrawShowForPlayer(playerid, gTd247BtnDin);
 
     CriarTextDraws247(playerid);
     AtualizarPagina247(playerid);
@@ -146,12 +171,15 @@ stock FecharLoja247TD(playerid)
     TextDrawHideForPlayer(playerid, gTd247PagAnt);
     TextDrawHideForPlayer(playerid, gTd247PagProx);
     TextDrawHideForPlayer(playerid, gTd247Comprar);
+    TextDrawHideForPlayer(playerid, gTd247BtnDin);
+    TextDrawHideForPlayer(playerid, gTd247BtnDeb);
 
     DestruirTextDraws247(playerid);
     TogglePlayerControllable(playerid, 1);
     CancelSelectTextDraw(playerid);
     return 1;
 }
+
 
 static stock CriarTextDraws247(playerid)
 {
@@ -164,33 +192,41 @@ static stock CriarTextDraws247(playerid)
         PlayerTextDrawLetterSize(playerid, td247Box[playerid][i], 0.5, 7.6);
         PlayerTextDrawTextSize(playerid, td247Box[playerid][i], 70.0, 86.0);
         PlayerTextDrawSetSelectable(playerid, td247Box[playerid][i], 1);
+
         td247Mod[playerid][i] = CreatePlayerTextDraw(playerid, posX + 8.0, posY + 4.0, "_");
         PlayerTextDrawFont(playerid, td247Mod[playerid][i], 5);
         PlayerTextDrawBackgroundColor(playerid, td247Mod[playerid][i], 0);
         PlayerTextDrawTextSize(playerid, td247Mod[playerid][i], 70.0, 42.0);
         PlayerTextDrawSetPreviewRot(playerid, td247Mod[playerid][i], -10.0, 0.0, -35.0, 1.0);
+
         td247Txt[playerid][i] = CreatePlayerTextDraw(playerid, posX + 43.0, posY + 47.0, "_");
-		PlayerTextDrawSetShadow(playerid, td247Txt[playerid][i], 0);
+        PlayerTextDrawSetShadow(playerid, td247Txt[playerid][i], 0);
         PlayerTextDrawAlignment(playerid, td247Txt[playerid][i], 2);
         PlayerTextDrawLetterSize(playerid, td247Txt[playerid][i], 0.18, 0.85);
     }
 
-    td247Info[playerid] = CreatePlayerTextDraw(playerid, 315.0, 298.0, "Selecione");
-	PlayerTextDrawSetShadow(playerid, td247Info[playerid], 0);
+    td247Info[playerid] = CreatePlayerTextDraw(playerid, 340.0, 291.0, "Selecione");
+    PlayerTextDrawFont(playerid, td247Info[playerid], 2);
+    PlayerTextDrawSetShadow(playerid, td247Info[playerid], 0);
     PlayerTextDrawAlignment(playerid, td247Info[playerid], 2);
-    PlayerTextDrawLetterSize(playerid, td247Info[playerid], 0.19, 0.9);
+    PlayerTextDrawLetterSize(playerid, td247Info[playerid], 0.17, 0.85);
+    PlayerTextDrawColor(playerid, td247Info[playerid], -1);
     PlayerTextDrawShow(playerid, td247Info[playerid]);
 
-    td247ModoPag[playerid] = CreatePlayerTextDraw(playerid, 340.0, 314.0, "~g~PAGAR: DINHEIRO");
-	PlayerTextDrawAlignment(playerid, td247ModoPag[playerid], 2);
-	PlayerTextDrawLetterSize(playerid, td247ModoPag[playerid], 0.18, 0.9);
-	PlayerTextDrawSetShadow(playerid, td247ModoPag[playerid], 0);
-	PlayerTextDrawUseBox(playerid, td247ModoPag[playerid], 1);
-	PlayerTextDrawBoxColor(playerid, td247ModoPag[playerid], 0x2B3038FF);
-    PlayerTextDrawTextSize(playerid, td247ModoPag[playerid], 12.0, 110.0);
+    td247ModoPag[playerid] = CreatePlayerTextDraw(playerid, 340.0, 302.0, "~g~PAGAR: DINHEIRO");
+    PlayerTextDrawAlignment(playerid, td247ModoPag[playerid], 2);
+    PlayerTextDrawFont(playerid, td247ModoPag[playerid], 2);
+    PlayerTextDrawLetterSize(playerid, td247ModoPag[playerid], 0.18, 0.9);
+    PlayerTextDrawColor(playerid, td247ModoPag[playerid], -1);
+    PlayerTextDrawSetShadow(playerid, td247ModoPag[playerid], 0);
+    PlayerTextDrawUseBox(playerid, td247ModoPag[playerid], 1);
+    PlayerTextDrawBoxColor(playerid, td247ModoPag[playerid], 0x2B3038FF);
+    PlayerTextDrawTextSize(playerid, td247ModoPag[playerid], 13.0, 118.0);
     PlayerTextDrawSetSelectable(playerid, td247ModoPag[playerid], 1);
     PlayerTextDrawShow(playerid, td247ModoPag[playerid]);
 }
+
+
 
 static stock AtualizarPagina247(playerid)
 {
@@ -254,6 +290,20 @@ stock Loja247_ClickTextDraw(playerid, Text:clickedid)
     {
         new k = pLoja247Sel[playerid];
         OnPlayerComprar247TD(playerid, k, Loja247Itens[k][l247ItemID], Loja247Itens[k][l247Qtd], Loja247Itens[k][l247Preco], pLoja247Cartao[playerid], Loja247Itens[k][l247Nome]);
+        return 1;
+    }
+	if(clickedid == gTd247BtnDin)
+    {
+        pLoja247Cartao[playerid] = 1;
+        TextDrawHideForPlayer(playerid, gTd247BtnDin);
+        TextDrawShowForPlayer(playerid, gTd247BtnDeb);
+        return 1;
+    }
+    if(clickedid == gTd247BtnDeb)
+    {
+        pLoja247Cartao[playerid] = 0;
+        TextDrawHideForPlayer(playerid, gTd247BtnDeb);
+        TextDrawShowForPlayer(playerid, gTd247BtnDin);
         return 1;
     }
     return 0;
