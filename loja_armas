@@ -214,7 +214,7 @@ static stock AtualizarPaginaAmmu(playerid)
             PlayerTextDrawSetPreviewModel(playerid, tdAmmuSlotModel[playerid][i], LojaArmas[idx][laModelo3D]);
 
             if(LojaArmas[idx][laVip] == 1)
-                format(str, sizeof(str), "%s~n~~y~EXCLUSIVO VIP", LojaArmas[idx][laNome]);
+                format(str, sizeof(str), "%s~n~~y~DESATIVADO", LojaArmas[idx][laNome]);
             else
                 format(str, sizeof(str), "%s~n~~g~R$%d (%d mun)", LojaArmas[idx][laNome], LojaArmas[idx][laPreco], LojaArmas[idx][laMunicao]);
 
@@ -236,7 +236,7 @@ static stock AtualizarPaginaAmmu(playerid)
     if(sel >= 0 && sel < total)
     {
         if(LojaArmas[sel][laVip] == 1)
-            format(str, sizeof(str), "%s - Exclusivo VIP", LojaArmas[sel][laNome]);
+            format(str, sizeof(str), "%s - DESATIVADO", LojaArmas[sel][laNome]);
         else
             format(str, sizeof(str), "%s - R$%d", LojaArmas[sel][laNome], LojaArmas[sel][laPreco]);
 
