@@ -73,7 +73,6 @@ stock Loja247_Init()
     TextDrawSetShadow(gTd247Fechar, 0);
     TextDrawTextSize(gTd247Fechar, 15.0, 15.0);
     TextDrawSetSelectable(gTd247Fechar, 1);
-   
 
     gTd247PagAnt = TextDrawCreate(160.0, 302.0, "< ANTERIOR");
     TextDrawAlignment(gTd247PagAnt, 2);
@@ -107,8 +106,10 @@ stock Loja247_Init()
     TextDrawBoxColor(gTd247Comprar, 0x28A745FF);
     TextDrawTextSize(gTd247Comprar, 13.0, 74.0);
     TextDrawSetSelectable(gTd247Comprar, 1);
-	return 1;
+
+    return 1;
 }
+
 
 stock AbrirLoja247TD(playerid)
 {
@@ -186,6 +187,9 @@ static stock CriarTextDraws247(playerid)
 	PlayerTextDrawSetShadow(playerid, td247ModoPag[playerid], 0);
 	PlayerTextDrawUseBox(playerid, td247ModoPag[playerid], 1);
 	PlayerTextDrawBoxColor(playerid, td247ModoPag[playerid], 0x2B3038FF);
+    PlayerTextDrawTextSize(playerid, td247ModoPag[playerid], 12.0, 110.0);
+    PlayerTextDrawSetSelectable(playerid, td247ModoPag[playerid], 1);
+    PlayerTextDrawShow(playerid, td247ModoPag[playerid]);
 }
 
 static stock AtualizarPagina247(playerid)
