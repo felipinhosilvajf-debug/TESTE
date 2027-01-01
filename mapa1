@@ -919,21 +919,16 @@ CMD:portaopf(playerid, params[])
     return 1;
 }
 
-// Tecla F abre o portao PF mais proximo; H/CapsLock mantem os portoes do EB e PCC.
+// Buzina abre o portao proximo, seguindo o mesmo padrao do Exercito.
 public OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 {
-    if((newkeys & KEY_SECONDARY_ATTACK) && !(oldkeys & KEY_SECONDARY_ATTACK))
-    {
-        if(GetPlayerState(playerid) == PLAYER_STATE_ONFOOT)
-            AbrirPortaoPF(playerid, true);
-    }
-
     if((newkeys & KEY_CROUCH) && !(oldkeys & KEY_CROUCH))
     {
         if(GetPlayerState(playerid) == PLAYER_STATE_DRIVER)
         {
             AbrirPortaoEB(playerid, false);
-			AbrirPortaoPCC(playerid, false);
+            AbrirPortaoPCC(playerid, false);
+            AbrirPortaoPF(playerid, false);
         }
     }
 
