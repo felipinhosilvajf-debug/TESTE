@@ -10,7 +10,7 @@ new timerPortaoEB[2], timerPortaoPCC;
 
 // Portoes da Policia Federal
 new portao_pf, porta_pf;
-new timerPortaoPF;
+new timerPortaoPF[2];
 
 stock mapas1()
 {
@@ -867,7 +867,7 @@ CMD:portaopcc(playerid, params[])
     return 1;
 }
 
-// Abre os dois portoes da Policia Federal pelo comando ou pela tecla F
+// Abre somente o portao da Policia Federal que estiver proximo do jogador.
 stock AbrirPortaoPF(playerid, bool:aviso = true)
 {
     if(PlayerInfo[playerid][pMembro] != 25 && PlayerInfo[playerid][pLider] != 25)
@@ -876,28 +876,40 @@ stock AbrirPortaoPF(playerid, bool:aviso = true)
         return 0;
     }
 
-    if(!IsPlayerInRangeOfPoint(playerid, 8.0, 2904.641425, -811.967776, 10.051276))
+    // Portao externo: abre para baixo, igual ao sistema do Exercito.
+    if(IsPlayerInRangeOfPoint(playerid, 4.0, 2904.673542, -806.329012, 11.442633))
     {
-        if(aviso) SendClientMessage(playerid, 0xFF5252FF, "[ERRO] Voce precisa estar perto dos portoes da Policia Federal!");
-        return 0;
+        MoveDynamicObject(portao_pf, 2904.673542, -806.329012, 4.442633, 3.0);
+        if(timerPortaoPF[0]) KillTimer(timerPortaoPF[0]);
+        timerPortaoPF[0] = SetTimerEx("FecharPortaoPF", 8000, false, "i", 1);
+        if(aviso) SendClientMessage(playerid, 0x00E676FF, "[POLICIA FEDERAL] Portao externo aberto!");
+        return 1;
+    }
+    // Porta interna: possui uma area de acionamento separada.
+    else if(IsPlayerInRangeOfPoint(playerid, 4.0, 2904.641425, -811.967776, 10.051276))
+    {
+        MoveDynamicObject(porta_pf, 2904.641425, -811.967776, 3.051276, 3.0);
+        if(timerPortaoPF[1]) KillTimer(timerPortaoPF[1]);
+        timerPortaoPF[1] = SetTimerEx("FecharPortaoPF", 8000, false, "i", 2);
+        if(aviso) SendClientMessage(playerid, 0x00E676FF, "[POLICIA FEDERAL] Porta interna aberta!");
+        return 1;
     }
 
-    MoveDynamicObject(portao_pf, 2904.673542, -806.329012, 17.442633, 3.0);
-    MoveDynamicObject(porta_pf, 2904.641425, -811.967776, 16.051276, 3.0);
-
-    if(timerPortaoPF) KillTimer(timerPortaoPF);
-    timerPortaoPF = SetTimer("FecharPortaoPF", 8000, false);
-
-    if(aviso) SendClientMessage(playerid, 0x00E676FF, "[POLICIA FEDERAL] Portoes abertos! Fecharao automaticamente em 8 segundos.");
-    return 1;
+    if(aviso) SendClientMessage(playerid, 0xFF5252FF, "[ERRO] Voce nao esta perto de um portao da Policia Federal!");
+    return 0;
 }
 
-forward FecharPortaoPF();
-public FecharPortaoPF()
+forward FecharPortaoPF(idportao);
+public FecharPortaoPF(idportao)
 {
-    timerPortaoPF = 0;
-    MoveDynamicObject(portao_pf, 2904.673542, -806.329012, 11.442633, 3.0);
-    MoveDynamicObject(porta_pf, 2904.641425, -811.967776, 10.051276, 3.0);
+    if(idportao < 1 || idportao > 2) return 0;
+
+    timerPortaoPF[idportao - 1] = 0;
+    switch(idportao)
+    {
+        case 1: MoveDynamicObject(portao_pf, 2904.673542, -806.329012, 11.442633, 3.0);
+        case 2: MoveDynamicObject(porta_pf, 2904.641425, -811.967776, 10.051276, 3.0);
+    }
     return 1;
 }
 
@@ -907,13 +919,13 @@ CMD:portaopf(playerid, params[])
     return 1;
 }
 
-// Hook para abrir com a buzina (KEY_CROUCH / H ou CapsLock) dentro de um veiculo
+// Tecla F abre o portao PF mais proximo; H/CapsLock mantem os portoes do EB e PCC.
 public OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 {
     if((newkeys & KEY_SECONDARY_ATTACK) && !(oldkeys & KEY_SECONDARY_ATTACK))
     {
         if(GetPlayerState(playerid) == PLAYER_STATE_ONFOOT)
-            AbrirPortaoPF(playerid, false);
+            AbrirPortaoPF(playerid, true);
     }
 
     if((newkeys & KEY_CROUCH) && !(oldkeys & KEY_CROUCH))
