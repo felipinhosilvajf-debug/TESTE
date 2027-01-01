@@ -8,6 +8,10 @@ forward FecharPortaoeb(idportao);
 new portaopcc;
 new timerPortaoEB[2], timerPortaoPCC;
 
+// Portoes da Policia Federal
+new portao_pf, porta_pf;
+new timerPortaoPF;
+
 stock mapas1()
 {
 	// Concessionaria NAO ESQUECE DO REMOVE
@@ -686,9 +690,9 @@ stock mapas1()
 	hq_federal = CreateDynamicObject(19327, 2904.492995, -818.487834, 12.422927, 0.000000, 0.000000, 270.000000, -1, -1, -1, 300.00, 0.00);
 	SetDynamicObjectMaterialText(hq_federal, 0, "FEDERAL", 140, "Arial", 100, 1, 0xFFFFFFFF, 0x00000000, 1);
 	
-	// PORTAPF
+	// PORTOES DA POLICIA FEDERAL
 	portao_pf = CreateDynamicObject(19377, 2904.673542, -806.329012, 11.442633, 0.000000, 0.000000, 0.000000, -1, -1, -1, 300.00, 0.00);
-	SetDynamicObjectMaterial(hq_federal, 0, 985, "gategen", "Gen_Meshfencing", 0x00000000);
+	SetDynamicObjectMaterial(portao_pf, 0, 985, "gategen", "Gen_Meshfencing", 0x00000000);
 	porta_pf = CreateDynamicObject(1495, 2904.641425, -811.967776, 10.051276, 0.000000, 0.000000, 270.000000, -1, -1, -1, 300.00, 0.00);
 	
 	// LETREIRO SPAWN
@@ -863,9 +867,55 @@ CMD:portaopcc(playerid, params[])
     return 1;
 }
 
+// Abre os dois portoes da Policia Federal pelo comando ou pela tecla F
+stock AbrirPortaoPF(playerid, bool:aviso = true)
+{
+    if(PlayerInfo[playerid][pMembro] != 25 && PlayerInfo[playerid][pLider] != 25)
+    {
+        if(aviso) SendClientMessage(playerid, 0xFF5252FF, "[ERRO] Voce nao faz parte da Policia Federal!");
+        return 0;
+    }
+
+    if(!IsPlayerInRangeOfPoint(playerid, 8.0, 2904.641425, -811.967776, 10.051276))
+    {
+        if(aviso) SendClientMessage(playerid, 0xFF5252FF, "[ERRO] Voce precisa estar perto dos portoes da Policia Federal!");
+        return 0;
+    }
+
+    MoveDynamicObject(portao_pf, 2904.673542, -806.329012, 17.442633, 3.0);
+    MoveDynamicObject(porta_pf, 2904.641425, -811.967776, 16.051276, 3.0);
+
+    if(timerPortaoPF) KillTimer(timerPortaoPF);
+    timerPortaoPF = SetTimer("FecharPortaoPF", 8000, false);
+
+    if(aviso) SendClientMessage(playerid, 0x00E676FF, "[POLICIA FEDERAL] Portoes abertos! Fecharao automaticamente em 8 segundos.");
+    return 1;
+}
+
+forward FecharPortaoPF();
+public FecharPortaoPF()
+{
+    timerPortaoPF = 0;
+    MoveDynamicObject(portao_pf, 2904.673542, -806.329012, 11.442633, 3.0);
+    MoveDynamicObject(porta_pf, 2904.641425, -811.967776, 10.051276, 3.0);
+    return 1;
+}
+
+CMD:portaopf(playerid, params[])
+{
+    AbrirPortaoPF(playerid, true);
+    return 1;
+}
+
 // Hook para abrir com a buzina (KEY_CROUCH / H ou CapsLock) dentro de um veiculo
 public OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 {
+    if((newkeys & KEY_SECONDARY_ATTACK) && !(oldkeys & KEY_SECONDARY_ATTACK))
+    {
+        if(GetPlayerState(playerid) == PLAYER_STATE_ONFOOT)
+            AbrirPortaoPF(playerid, false);
+    }
+
     if((newkeys & KEY_CROUCH) && !(oldkeys & KEY_CROUCH))
     {
         if(GetPlayerState(playerid) == PLAYER_STATE_DRIVER)
