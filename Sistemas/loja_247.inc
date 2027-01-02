@@ -37,9 +37,9 @@ static
     Text:gTd247PagAnt = Text:INVALID_TEXT_DRAW,
     Text:gTd247PagProx = Text:INVALID_TEXT_DRAW,
     Text:gTd247Comprar = Text:INVALID_TEXT_DRAW,
-    PlayerText:td247Info[MAX_PLAYERS],
     Text:gTd247BtnDin = Text:INVALID_TEXT_DRAW,
     Text:gTd247BtnDeb = Text:INVALID_TEXT_DRAW,
+    PlayerText:td247Info[MAX_PLAYERS],
     PlayerText:td247Box[MAX_PLAYERS][L247_ITENS_POR_PAGINA],
     PlayerText:td247Mod[MAX_PLAYERS][L247_ITENS_POR_PAGINA],
     PlayerText:td247Txt[MAX_PLAYERS][L247_ITENS_POR_PAGINA],
@@ -107,8 +107,8 @@ stock Loja247_Init()
     TextDrawBoxColor(gTd247Comprar, 0x28A745FF);
     TextDrawTextSize(gTd247Comprar, 13.0, 74.0);
     TextDrawSetSelectable(gTd247Comprar, 1);
-	
-	gTd247BtnDin = TextDrawCreate(382.0, 302.0, "DINHEIRO");
+
+    gTd247BtnDin = TextDrawCreate(382.0, 302.0, "DINHEIRO");
     TextDrawAlignment(gTd247BtnDin, 2);
     TextDrawFont(gTd247BtnDin, 2);
     TextDrawLetterSize(gTd247BtnDin, 0.20, 1.0);
@@ -130,10 +130,8 @@ stock Loja247_Init()
     TextDrawTextSize(gTd247BtnDeb, 13.0, 76.0);
     TextDrawSetSelectable(gTd247BtnDeb, 1);
 
-
     return 1;
 }
-
 
 stock AbrirLoja247TD(playerid)
 {
@@ -180,7 +178,6 @@ stock FecharLoja247TD(playerid)
     return 1;
 }
 
-
 static stock CriarTextDraws247(playerid)
 {
     for(new i = 0; i < L247_ITENS_POR_PAGINA; i++)
@@ -205,28 +202,14 @@ static stock CriarTextDraws247(playerid)
         PlayerTextDrawLetterSize(playerid, td247Txt[playerid][i], 0.18, 0.85);
     }
 
-    td247Info[playerid] = CreatePlayerTextDraw(playerid, 340.0, 291.0, "Selecione");
+    td247Info[playerid] = CreatePlayerTextDraw(playerid, 425.0, 291.0, "Selecione");
     PlayerTextDrawFont(playerid, td247Info[playerid], 2);
     PlayerTextDrawSetShadow(playerid, td247Info[playerid], 0);
     PlayerTextDrawAlignment(playerid, td247Info[playerid], 2);
     PlayerTextDrawLetterSize(playerid, td247Info[playerid], 0.17, 0.85);
     PlayerTextDrawColor(playerid, td247Info[playerid], -1);
     PlayerTextDrawShow(playerid, td247Info[playerid]);
-
-    td247ModoPag[playerid] = CreatePlayerTextDraw(playerid, 340.0, 302.0, "~g~PAGAR: DINHEIRO");
-    PlayerTextDrawAlignment(playerid, td247ModoPag[playerid], 2);
-    PlayerTextDrawFont(playerid, td247ModoPag[playerid], 2);
-    PlayerTextDrawLetterSize(playerid, td247ModoPag[playerid], 0.18, 0.9);
-    PlayerTextDrawColor(playerid, td247ModoPag[playerid], -1);
-    PlayerTextDrawSetShadow(playerid, td247ModoPag[playerid], 0);
-    PlayerTextDrawUseBox(playerid, td247ModoPag[playerid], 1);
-    PlayerTextDrawBoxColor(playerid, td247ModoPag[playerid], 0x2B3038FF);
-    PlayerTextDrawTextSize(playerid, td247ModoPag[playerid], 13.0, 118.0);
-    PlayerTextDrawSetSelectable(playerid, td247ModoPag[playerid], 1);
-    PlayerTextDrawShow(playerid, td247ModoPag[playerid]);
 }
-
-
 
 static stock AtualizarPagina247(playerid)
 {
@@ -249,13 +232,12 @@ static stock AtualizarPagina247(playerid)
     new s = pLoja247Sel[playerid];
     format(msg, sizeof(msg), "%s - R$%d", Loja247Itens[s][l247Nome], Loja247Itens[s][l247Preco]);
     PlayerTextDrawSetString(playerid, td247Info[playerid], msg);
-	return 1;
+    return 1;
 }
 
 static stock DestruirTextDraws247(playerid)
 {
     PlayerTextDrawDestroy(playerid, td247Info[playerid]);
-    PlayerTextDrawDestroy(playerid, td247ModoPag[playerid]);
     for(new i = 0; i < L247_ITENS_POR_PAGINA; i++)
     {
         PlayerTextDrawDestroy(playerid, td247Box[playerid][i]);
@@ -292,7 +274,7 @@ stock Loja247_ClickTextDraw(playerid, Text:clickedid)
         OnPlayerComprar247TD(playerid, k, Loja247Itens[k][l247ItemID], Loja247Itens[k][l247Qtd], Loja247Itens[k][l247Preco], pLoja247Cartao[playerid], Loja247Itens[k][l247Nome]);
         return 1;
     }
-	if(clickedid == gTd247BtnDin)
+    if(clickedid == gTd247BtnDin)
     {
         pLoja247Cartao[playerid] = 1;
         TextDrawHideForPlayer(playerid, gTd247BtnDin);
@@ -312,12 +294,6 @@ stock Loja247_ClickTextDraw(playerid, Text:clickedid)
 stock Loja247_ClickPlayerTD(playerid, PlayerText:playertextid)
 {
     if(!pLoja247Aberta[playerid]) return 0;
-    if(playertextid == td247ModoPag[playerid])
-    {
-        pLoja247Cartao[playerid] = !pLoja247Cartao[playerid];
-        PlayerTextDrawSetString(playerid, td247ModoPag[playerid], pLoja247Cartao[playerid] ? "~b~PAGAMENTO: CARTAO" : "~g~PAGAMENTO: DINHEIRO");
-        return 1;
-    }
     for(new i = 0; i < L247_ITENS_POR_PAGINA; i++)
     {
         if(playertextid == td247Box[playerid][i])
